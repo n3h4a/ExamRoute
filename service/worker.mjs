@@ -1,6 +1,7 @@
 // The build injects the public venue and facility allowlists only.
 const {venues,facilities}=/*CATALOG*/{venues:{},facilities:{}}
 const home='https://n3h4a.github.io/ExamRoute/'
+/*DASHBOARD*/
 const today=()=>new Date(Date.now()+19800000).toISOString().slice(0,10)
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const headers={'Cache-Control':'private, no-store','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",'Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'}
@@ -18,11 +19,12 @@ const fail=(code,message)=>page('Request unavailable',`<p>${message}</p><a href=
 async function handle(req,env){
   const url=new URL(req.url),path=url.pathname
   const db=env.DB
+  if(path==='/count')return recordAction(req,db)
   if(path==='/summary'&&req.method==='GET'){
     const {results}=await db.prepare("SELECT venue,facility,observation,MAX(observed) AS observed,MAX(reviewed) AS reviewed FROM observations WHERE status='approved' GROUP BY venue,facility,observation ORDER BY observed DESC").all()
     return Response.json(results,{headers:{...headers,'Access-Control-Allow-Origin':'https://n3h4a.github.io'}})
   }
-  if(!['/','/admin','/mine','/submit','/decision'].includes(path))return fail(404,'Page not found.')
+  if(!['/','/admin','/dashboard','/mine','/submit','/decision'].includes(path))return fail(404,'Page not found.')
   const id=req.headers.get('oai-authenticated-user-id')
   const admin=!!id && !!env.REVIEWER_EMAIL && req.headers.get('oai-authenticated-user-email')?.toLowerCase()===env.REVIEWER_EMAIL
   const selected=url.searchParams.get('venue')
@@ -31,9 +33,10 @@ async function handle(req,env){
     const target=path==='/'&&Object.hasOwn(venues,selected)?'/?venue='+selected:path
     return page('Exam centre reports',`<section><p>Sign in to submit an observation or manage your reports. The reviewer sees the venue, facility, availability and date. Approved observations are public without a profile or name.</p><a class="cta" target="_top" href="/signin-with-chatgpt?return_to=${encodeURIComponent(target)}">Sign in with ChatGPT</a></section>`)
   }
-  if(path==='/admin'&&!admin)return fail(403,'Owner access required.')
+  if((path==='/admin'||path==='/dashboard')&&!admin)return fail(403,'Owner access required.')
+  if(path==='/dashboard')return req.method==='GET'?dashboard(db,url):fail(405,'Read only.')
   const author=await identity(id)
-  const nav=`<nav><a href="/">Report a visit</a><a href="/mine">My reports</a>${admin?'<a href="/admin">Review queue</a>':''}<a target="_top" href="/signout-with-chatgpt?return_to=/">Sign out</a></nav>`
+  const nav=`<nav><a href="/">Report a visit</a><a href="/mine">My reports</a>${admin?'<a href="/dashboard">Analytics</a><a href="/admin">Review queue</a>':''}<a target="_top" href="/signout-with-chatgpt?return_to=/">Sign out</a></nav>`
   if(req.method==='POST'){
     if(req.headers.get('origin')!==url.origin||req.headers.get('content-type')?.split(';')[0]!=='application/x-www-form-urlencoded')return fail(403,'Submit directly from the reporting page.')
     if(Number(req.headers.get('content-length')||Infinity)>2048)return fail(413,'Invalid form size.')

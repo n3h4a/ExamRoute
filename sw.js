@@ -1,5 +1,5 @@
-const version = 'examroute-shell-6'
-const shell = ['./','./index.html','./style.css','./directory.js','./facilities.js','./app.js','./planner.js','./guide.js','./exams.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
+const version = 'examroute-shell-7'
+const shell = ['./','./index.html','./style.css','./directory.js','./facilities.js','./activity.js','./app.js','./planner.js','./guide.js','./exams.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 const assets = new Set(shell.map(path => new URL(path,self.registration.scope).href))
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(version).then(cache=>cache.addAll(shell)))

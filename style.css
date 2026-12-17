@@ -1,4 +1,7 @@
 *{box-sizing:border-box}
+#activityChoice,.consent{padding:16px;background:#e4f3ed;border-radius:16px;margin:16px 0}
+#activityChoice p{margin-top:0}
+.consent input{display:inline-block;vertical-align:middle;accent-color:#105448;width:20px;height:20px;margin:0 5px 0 0}
 .facilityPanel{padding:16px;border:1px solid #dce6df;border-radius:14px;margin:16px 0;background:#fafcf9}
 .facilityPanel strong,.facilityPanel small{display:block;margin:8px 0}
 .facilityPanel small{font-size:12px;color:#465f59}

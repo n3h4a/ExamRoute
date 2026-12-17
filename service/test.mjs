@@ -3,10 +3,11 @@ import fs from 'node:fs'
 import {DatabaseSync} from 'node:sqlite'
 const catalog=JSON.parse(fs.readFileSync('directory.js','utf8').slice('const publicDirectory='.length))
 const venues=Object.fromEntries(catalog.venues.map(v=>[v[9],v[0]]))
-const code=fs.readFileSync('service/worker.mjs','utf8').replace('/*CATALOG*/{venues:{},facilities:{}}',JSON.stringify({venues,facilities:catalog.facilities}))
+import code from './build.cjs'
 const worker=(await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))).default
 const db=new DatabaseSync(':memory:')
 db.exec(fs.readFileSync('service/0001.sql','utf8'))
+db.exec(fs.readFileSync('service/0002.sql','utf8'))
 const env={REVIEWER_EMAIL:'owner@example.test',DB:{prepare(sql){const query=db.prepare(sql);return {bind(...args){return {all:()=>({results:query.all(...args)}),run:()=>({meta:query.run(...args)})}},all:()=>({results:query.all()})}}}}
 const site='https://example.test'
 function call(path,user,values,origin=site){
@@ -35,3 +36,20 @@ assert.equal((await call('/decision','b',decision)).status,409)
 assert.equal((await call('/decision','a',decision)).status,303)
 assert.deepEqual(await (await call('/summary')).json(),[])
 console.log('Account isolation, origin, review, summary and withdrawal passed')
+const origin='https://n3h4a.github.io'
+const view={event:'view',venue:submit.venue}
+assert.equal((await call('/dashboard','a')).status,403)
+assert.equal((await call('/dashboard?download=csv','b')).status,403)
+assert.match(await (await call('/dashboard')).text(),/Sign in with ChatGPT/)
+assert.equal((await call('/count',null,view)).status,403)
+assert.equal((await call('/count',null,{...view,venue:'private address'},origin)).status,400)
+assert.equal((await call('/count',null,{...view,extra:'extra'},origin)).status,400)
+for(let i=0;i<2;i++)assert.equal((await call('/count',null,view,origin)).status,204)
+const csv=await (await call('/dashboard?days=7&download=csv','owner')).text()
+assert.match(csv,/,0,2,0,0,1/)
+const html=await (await call('/dashboard?days=7','owner')).text()
+assert.match(html,/1 of 53 viewed/)
+assert.match(html,/Contributors/)
+assert(!html.includes('owner@example.test'))
+if(process.env.DASH_PREVIEW)fs.writeFileSync(process.env.DASH_PREVIEW,html)
+console.log('Owner analytics, CSV, origin and aggregate counter tests passed')

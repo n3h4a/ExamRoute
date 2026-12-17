@@ -111,8 +111,10 @@ function render(){
     document.querySelectorAll('.card').forEach(card=>{
       const details=card.querySelector('details')
       details.ontoggle=()=>{
+        if(details.open)recordActivity('view',venues[card.dataset.id][9])
         if(details.open&&!details.querySelector('.facilityPanel')){
           details.querySelector('.preview').after(facilityPanel(venues[card.dataset.id]))
+          askForCounts(details.querySelector('.extras'))
         }
       }
     })
@@ -143,6 +145,7 @@ byId('results').onclick=event=>{
     return
   }
   const card=button.closest('.card')
+  if(!card||button.id==='skipCounts'||button.id==='allowCounts')return
   const [name,area]=venues[card.dataset.id]
   if(button.matches('.plan,.share,.driver,.report'))return
   if(button.className==='bookmark'){

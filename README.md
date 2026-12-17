@@ -54,6 +54,12 @@ The Jaipur pilot includes 53 records grouped into 30 areas, including nearby tow
 
 ## Community report moderation
 
+[Owner analytics](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/dashboard) uses the same owner check as the review queue. Choose a 7, 30 or 90 day period and a metric, or download the daily CSV. Dates use India time. The first collection day is 17 December 2026 and the current day is incomplete. Report counts use submission date and current status. Contributors are distinct submitting accounts within the period, including withdrawn reports. The pending queue and recent coverage figures are independent of the selected period.
+
+Directory counts are optional and disabled until consent. They count actions rather than unique visitors, exclude private trip saves and may undercount offline activity. Anonymous browser events can be repeated or fabricated. Do not use them for payments or audited numbers. Only daily totals grouped by action and public centre are stored in daily_activity. Users can change their choice in Privacy & device data.
+
+Run node service/test.mjs to test the bundled Worker with in-memory SQLite. Run node service/build.cjs with the Sites checkout available to bundle the dashboard and copy all SQL migrations. The second migration adds daily counters without changing observation records.
+
 [Report a visit](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/) · [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine) · [Owner dashboard](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/admin)
 
 The GitHub Pages directory remains available without login. The separate reporting site uses Sites authentication and a Cloudflare D1 database. Reporters sign in with ChatGPT, choose a venue, facility, availability and observation date. No free text or document upload is accepted. The app stores a hashed site-specific identifier for account isolation, a submission date, status and review date. Hashing is pseudonymisation, not encryption. The platform handles authentication. Owner access is checked on every moderation request using the platform-provided identity and a server secret. Never deploy behind a proxy that accepts client-supplied identity headers.

@@ -17,6 +17,11 @@ async function check(){
       const page=await browser.newPage({viewport:{width,height:850},timezoneId:'America/Chicago'})
       page.setDefaultTimeout(12000)
       const errors=[]
+      const counts=[]
+      await page.route('https://examroute-jaipur-reports.modestcondor4.chatgpt.site/count',route=>{
+        counts.push(route.request().postData())
+        return route.fulfill({status:204,headers:{'Access-Control-Allow-Origin':'*'}})
+      })
       page.on('pageerror',e=>errors.push(e.message))
       if(!process.argv[2]){
         await page.route('https://examroute-jaipur-reports.modestcondor4.chatgpt.site/summary',route=>
@@ -54,6 +59,11 @@ async function check(){
       await page.click('.chips button')
       assert.equal(await page.locator('.card').count(),9)
       await page.click('summary')
+      assert.equal(counts.length,0)
+      if(!process.argv[2]){
+        await Promise.all([page.waitForResponse(r=>r.url().endsWith('/count')),page.click('#allowCounts')])
+        assert.deepEqual(counts,['event=load&venue='])
+      }
       assert.match(await page.innerText('details[open] .examEvidence'),/Historical evidence/)
       await page.selectOption('#origin','Jaipur Junction')
       await page.selectOption('#mode','transit')
@@ -85,6 +95,12 @@ async function check(){
       assert.match(await page.innerText('#leave'),/31 Dec,? 2029/)
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && planner.scrollWidth<=planner.clientWidth))
       await page.click('#planner .close')
+      if(!process.argv[2]){
+        await page.click('#privacy')
+        await page.uncheck('.consent input')
+        await page.click('#tool .close')
+        assert.deepEqual(counts,['event=load&venue=','event=plan&venue=ion-digital-zone-idz-sitapura-2'])
+      }
       await page.context().setOffline(true)
       await page.reload()
       await page.fill('#query','कूकस')
@@ -120,6 +136,7 @@ async function check(){
       await page.click('#toolBody button')
       assert.equal(await page.evaluate(()=>localStorage.getItem('examroute.trips.v1')),null)
       assert.deepEqual(errors,[])
+      assert.equal(counts.length,process.argv[2]?0:2)
       console.log(width,'px passed including offline reload and shared link')
       await page.close()
     }

@@ -138,6 +138,7 @@ function initPlanner(){
     }
     plans.set(current,{...read(),exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Trip and checklist saved on this device.')
+    if(!privateAddress)recordActivity('plan',venues.find(v=>v[0]===current)[9])
   }
   byId('clearPlan').onclick=()=>{
     if(confirm('Clear the timing and checklist for this centre?')){
@@ -194,6 +195,15 @@ function initPlanner(){
   byId('privacy').onclick=()=>{
     const body=tool('Privacy & device data')
     const clear=element('button','Clear saved centres and trips')
+    const consent=element('label',' Share daily usage counts')
+    const check=document.createElement('input')
+    check.type='checkbox'
+    check.checked=countActionsEnabled()
+    check.disabled=!!navigator.globalPrivacyControl
+    check.onchange=()=>{if(!chooseActivity(check.checked))check.checked=false}
+    consent.prepend(check)
+    consent.className='consent'
+    body.append(consent,element('p','Optional counts include directory loads and actions on public centres. Only the day, action, centre code and count are stored in the analytics table. Turning this off stops future counting.'))
     body.append(element('p','Your saved centres, plans and checklists use browser storage. Anyone with access to this browser profile may read them. Never enter ID numbers or sensitive information.'),
       element('p','GitHub hosts this site. Facility reports use ChatGPT sign-in on a separate site. The service stores a hashed account identifier. Only approved venue details, facility observations and dates appear publicly. Withdraw via My reports. Loading a map sends the venue to Google.'),
       element('p','Clearing this browser does not delete GitHub posts, exported files, calendar events or plans on other devices.'),clear)
@@ -202,6 +212,7 @@ function initPlanner(){
       try{
         localStorage.removeItem(key)
         localStorage.removeItem(storageKey)
+        chooseActivity(false)
         plans.clear()
         saved.clear()
         onlySaved=false
