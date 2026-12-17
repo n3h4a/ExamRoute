@@ -2,21 +2,25 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ExamRoute · Jaipur centre guide</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#143c37;font:16px/1.5 system-ui}main{max-width:940px;margin:auto;padding:22px 5%}header,summary,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:21px;letter-spacing:-.6px}small,label{font-size:13px;letter-spacing:.2px}section{margin:24px 0;background:#104b43;color:white;border-radius:24px;padding:clamp(20px,5vw,46px);position:relative;overflow:hidden}svg{position:absolute;right:-25px;top:0;width:35%;opacity:.8}h1{font-size:clamp(30px,5vw,49px);line-height:1.07;letter-spacing:-1.7px;margin:12px 0 25px;position:relative}input,select,a.action{font:inherit;background:white;color:#143c37;border:1px solid #cad6ce;border-radius:12px;padding:13px;max-width:100%}input{position:relative;width:100%;margin-top:6px}nav{margin-bottom:14px}select{padding:9px;font-size:14px}details{background:white;border:1px solid #dedfd6;margin:10px 0;border-radius:16px;padding:0 18px}summary{cursor:pointer;padding:17px 0;font-weight:650;list-style:none}summary:after{content:'+';font-size:24px}details[open] summary:after{content:'−'}summary small{display:block;color:#586c67;font-weight:400;margin-top:4px}article{padding:0 0 20px;border-top:1px solid #eee}a{color:#08675b}a.action{display:inline-block;text-decoration:none;background:#12594d;color:white;margin:6px 6px 0 0;font-size:14px}footer{margin:22px 0;font-size:14px}mark{background:#ffe3be;color:#633807;border-radius:5px;padding:3px 6px;font-size:13px}#count{font-size:14px}
-</style>
+<link rel="stylesheet" href="style.css">
 <main>
-<header><b>◉ ExamRoute</b><small>Jaipur · Rajasthan</small></header>
+<header><b><i>↗</i> ExamRoute</b><button id="saved" aria-pressed="false">Saved (0)</button></header>
 <section>
-<svg viewBox="0 0 220 180" fill="none" stroke="#f7b68b" stroke-width="4" aria-hidden="true"><path d="M12 146h98q37 0 37-33t-37-33H86q-29 0-29-28t29-28h125" stroke-dasharray="6 7"/><circle cx="12" cy="146" r="8"/><path d="M147 105Q95 43 147 41Q199 43 147 105" fill="#f7b68b"/><circle cx="147" cy="64" r="9" fill="#104b43"/></svg>
-<small>JAIPUR CENTRE GUIDE</small>
-<h1>Find your<br>exam centre.</h1>
+<svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="#fab987" stroke-width="4">
+<circle cx="212" cy="103" r="86" fill="#ffce91" opacity=".12" stroke="none"/>
+<path d="M5 163H170Q201 163 201 136T170 109H109Q80 109 80 81T109 53H300" stroke-dasharray="7 8"/>
+<circle cx="12" cy="163" r="8" fill="#134941"/>
+<path d="M210 140Q151 81 177 55C215 10 292 56 210 140Z" fill="#fab987"/>
+<circle cx="211" cy="78" r="17" fill="#134941"/>
+</svg>
+<small>JAIPUR &nbsp; / &nbsp; RAJASTHAN</small>
+<h1>Find your exam centre</h1>
 <label for="query">Search by venue, area or landmark</label>
 <input type="search" id="query" placeholder="Try सीतापुरा, JLN Marg or LBS">
 </section>
-<p>Match the full address and gate with your admit card. Listings include past exams. Map results can point to a different entrance.</p>
-<nav><b id="count" role="status"></b><select id="origin" aria-label="Start directions from"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></nav>
-<div id="results"></div>
+<aside>Match the address and gate with your admit card. Past listings and map results may show a different entrance.</aside>
+<nav><b id="count" role="status"></b><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label></nav>
+<div id="notice" role="status"></div><div id="results"></div>
 <footer>Independent student project · Sources reviewed 17 Dec 2026. Bag storage, entry rules and bus timings are unconfirmed. Check your exam authority’s latest instructions. <a href="https://transport.rajasthan.gov.in/content/transportportal/en/jaipur-bus/contact-us/contact.html">Jaipur city bus enquiry</a></footer>
 </main>
 <script>
@@ -67,20 +71,85 @@ function route(name,area){
   if(byId('origin').value)params.set('origin',byId('origin').value+', Jaipur')
   return 'https://www.google.com/maps/dir/?'+params
 }
+const storageKey='examroute.saved.v1'
+let saved=new Set()
+let onlySaved=false
+try {
+  const stored=JSON.parse(localStorage.getItem(storageKey)||'[]')
+  saved=new Set(venues.map(v=>v[0]).filter(name=>stored.includes(name)))
+} catch {
+  byId('notice').textContent='Saved centres are available for this session only.'
+}
+function updateSaved(){
+  byId('saved').textContent='Saved ('+saved.size+')'
+  byId('saved').setAttribute('aria-pressed',onlySaved)
+}
 function render(){
-  const list=search(byId('query').value)
-  byId('count').textContent=list.length+' centre'+(list.length===1?'':'s')
+  updateSaved()
+  const list=search(byId('query').value).filter(([name])=>!onlySaved||saved.has(name))
+  byId('count').textContent=list.length+(onlySaved?' saved':' centre'+(list.length===1?'':'s'))
   byId('results').innerHTML=list.map(([name,area,type,url,note])=>
-    '<details><summary><span>'+name+'<small>'+area+'</small></span></summary><article><p><mark>'+type+'</mark> · <a href="'+url+'">View source</a></p><p>'+ (note||'Compare this listing with your current exam notice before travelling.')+'</p><a class="action" href="'+route(name,area)+'">Directions in Google Maps ↗</a></article></details>'
-  ).join('')||'<p>No matches in this ten-centre pilot. Try a shorter name or check the address supplied by your exam organiser.</p>'
+    `<div class="card" data-id="${venues.findIndex(v=>v[0]===name)}">
+      <details>
+        <summary>${name}<small>${area}</small></summary>
+        <article>
+          <a href="${url}">${type} ↗</a>
+          <p>${note||'Compare this listing with your current exam notice before travelling.'}</p>
+          <div class="actions">
+            <button class="map" aria-expanded="false">Show map</button>
+            <a class="action" href="${route(name,area)}">Directions ↗</a>
+          </div>
+          <div class="preview"></div>
+        </article>
+      </details>
+      <button class="bookmark" aria-label="Save ${name}" aria-pressed="${saved.has(name)}">${saved.has(name)?'Saved':'Save'}</button>
+    </div>`
+  ).join('')||'<p>'+(onlySaved&&!saved.size?'No saved centres yet. Tap Save beside a venue.':'No matches. Try a shorter name or check your exam notice.')+'</p><button class="reset">Show all centres</button>'
+}
+byId('saved').onclick=()=>{
+  onlySaved=!onlySaved
+  byId('query').value=''
+  render()
 }
 byId('query').oninput=render
 byId('origin').onchange=()=>{
-  const list=search(byId('query').value)
-  document.querySelectorAll('details').forEach((el,i)=>{
-    const [name,area]=list[i]
-    el.querySelector('.action').href=route(name,area)
+  document.querySelectorAll('.card').forEach(card=>{
+    card.querySelector('.action').href=route(...venues[card.dataset.id])
   })
+}
+byId('results').onclick=event=>{
+  const button=event.target.closest('button')
+  if(!button)return
+  if(button.className==='reset'){
+    onlySaved=false
+    byId('query').value=''
+    render()
+    return
+  }
+  const card=button.closest('.card')
+  const [name,area]=venues[card.dataset.id]
+  if(button.className==='bookmark'){
+    if(saved.has(name))saved.delete(name)
+    else saved.add(name)
+    try { localStorage.setItem(storageKey,JSON.stringify([...saved])) }
+    catch { byId('notice').textContent='Changes will be lost when you reload.' }
+    button.setAttribute('aria-pressed',saved.has(name))
+    button.textContent=saved.has(name)?'Saved':'Save'
+    if(onlySaved)render()
+    else updateSaved()
+    return
+  }
+  const preview=card.querySelector('.preview')
+  const show=!preview.childElementCount
+  button.textContent=show?'Hide map':'Show map'
+  button.setAttribute('aria-expanded',show)
+  preview.replaceChildren()
+  if(show){
+    const frame=document.createElement('iframe')
+    frame.title='Map search for '+name
+    frame.src='https://maps.google.com/maps?output=embed&q='+encodeURIComponent(name+', '+area+', Jaipur, Rajasthan')
+    preview.append('Google Maps search result. Confirm the gate independently.',frame)
+  }
 }
 render()
 </script></html>

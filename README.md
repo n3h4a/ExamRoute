@@ -24,3 +24,7 @@ Try typing Sitapura. Two records remain. Select Jaipur Junction and expand each 
 ## Before public release
 
 Check every record against a current primary source. A historical centre list, directory or student report cannot establish a current assignment. Keep unconfirmed gate, storage and route claims out of directions. Test real map destinations separately from URL syntax. No usage or revenue has been measured.
+
+## Saved centres and map previews
+
+Use Save next to a centre, then open Saved in the header. Bookmarks use localStorage in the current browser. Clearing site data removes them. They do not store maps offline. Show map sends the venue address to Google Maps. Directions opens a separate route with the chosen origin. Both require network access and neither verifies the exam gate.

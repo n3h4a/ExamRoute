@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict')
 const html = require('node:fs').readFileSync('index.html','utf8')
 const fields = Object.create(null)
-const document = { getElementById(id){return fields[id] ??= {value:''}} }
+const document = { getElementById(id){return fields[id] ??= {value:'',setAttribute(){}}} }
 const {search,route} = new Function('document',html.split('<script>')[1].split('</script>')[0]+';return {search,route}')(document)
 assert.equal(search('').length,10)
 assert.equal(search('sitapura').length,2)
@@ -25,3 +25,19 @@ for (const [name,area,,source] of search('')){
   assert.ok(params.get('origin').includes('Jaipur Junction'))
 }
 console.log('Search, source URL format and route parameters passed')
+
+const capture = new Function('document','localStorage',html.split('<script>')[1].split('</script>')[0])
+const storage = {getItem(){return this.value},setItem(key,value){this.value=value}}
+const start=()=>capture(document,storage)
+start()
+const card={dataset:{id:1}}
+const button={className:'bookmark',closest:()=>card,setAttribute(){}}
+const click=()=>fields.results.onclick({target:{closest:()=>button}})
+click()
+start()
+fields.saved.onclick()
+assert.match(fields.results.innerHTML,/Pooja Seva/)
+assert.doesNotMatch(fields.results.innerHTML,/LBS P.G./)
+click()
+assert.match(fields.results.innerHTML,/No saved centres/)
+console.log('Saved filter, persistence and removal passed')
