@@ -21,9 +21,9 @@ function cardFields(raw){
 }
 
 // Bounded single-edit comparison, including a neighbouring letter swap.
-function nearWord(a,b){
-  if(Math.min(a.length,b.length)<5||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false
-  if(a.length<b.length)return nearWord(b,a)
+function nearWord(a,b,minLength=5){
+  if(Math.min(a.length,b.length)<minLength||Math.abs(a.length-b.length)>1||/\d/.test(a+b))return false
+  if(a.length<b.length)return nearWord(b,a,minLength)
   let i=0
   while(i<a.length&&a[i]===b[i])i++
   if(a.length>b.length)return a.slice(i+1)===b.slice(i)
@@ -31,30 +31,44 @@ function nearWord(a,b){
     (a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2))
 }
 function buildMatcher(rows){
+  const tokens=s=>normalize(s).match(/[\p{L}\p{M}\d]+/gu)||[]
+  const phrase=s=>' '+tokens(s).join(' ')+' '
+  const areas=[...new Set(rows.map(v=>v[5]))].filter(a=>a!=='University of Rajasthan')
   const words=value=>[...new Set(normalize(value).match(/[\p{L}\p{M}\d]+/gu)||[])]
     .filter(w=>w.length>1&&!/^(of|the|and|in|on|at|gate|phase|plot|sector|road|area|jaipur|rajasthan|no|sp|\d{6})$/.test(w))
   const freq=new Map()
-  const index=rows.map(([name,address,,,,area,alias])=>{
+  const index=rows.map(([name,address,source,url,note,area,alias,,pins,,checked])=>{
     const names=words(name+' '+(alias||''))
     const all=words([name,address,area,alias].join(' '))
     for(const w of all)freq.set(w,(freq.get(w)||0)+1)
-    return {name,address,names,all,ids:identifiers(address)}
+    return {name,address,names,all,ids:identifiers(address),area,source,url,note,pins,checked,title:tokens(name)}
   })
   return value=>{
     const query=words(value),ids=identifiers(value)
-    const repeated=Object.keys(ids).filter(key=>{
-      const re={Gate:/\bgate\s*(?:no\.?\s*)?\d+[a-z]?/gi,Phase:/\bphase[\s:-]*(?:\d+|[ivx]+)/gi,PIN:/\b\d{6}\b/g,Sector:/\bsector\s*\d+[a-z]?/gi,'Plot (SP)':/\bsp[\s-]*\d+/gi}[key]
-      return new Set((normalize(value).match(re)||[]).map(v=>identifiers(v)[key])).size>1
-    })
+    const repeated=Object.keys(ids).filter(key=>ids[key]?.includes(' / '))
+    const input=tokens(value),line=phrase(value)
+    const places=areas.filter(a=>line.includes(phrase(a)))
     return index.map(row=>{
       const conflicts=[...repeated],unknown=[],confirmed=[]
       for(const key of Object.keys(ids)){
-        if(!ids[key])continue
-        if(!row.ids[key])unknown.push(key)
-        else if(ids[key].replace(/^0+(?=\d)/,'')!==row.ids[key].replace(/^0+(?=\d)/,''))conflicts.push(key)
+        if(!ids[key]||repeated.includes(key))continue
+        if(key==='PIN'&&row.pins&&!row.pins.includes(ids.PIN))conflicts.push(key)
+        else if(!row.ids[key])unknown.push(key)
+        else if(ids[key]!==row.ids[key])conflicts.push(key)
         else confirmed.push(key)
       }
-      let score=normalize(value).includes(normalize(row.name))?50:0,strong=score>0
+      // Compare the full name in order, retaining city and state words.
+      const exact=line.includes(' '+row.title.join(' ')+' ')
+      const similar=!exact&&input.some((_,i)=>{
+        if(i+row.title.length>input.length)return false
+        let edits=0
+        return row.title.every((word,j)=>word===input[i+j]||
+          (++edits===1&&nearWord(word,input[i+j],row.title.length>1&&word.length===5?4:5)))
+      })
+      const prefix=row.title.length>3&&line.includes(' '+row.title.slice(0,3).join(' ')+' ')
+      let score=(exact||similar)?(exact?50:42)+row.title.length*3:prefix?14:0,strong=score>0
+      if(places.includes(row.area)){score+=24;confirmed.push('Area')}
+      else if(places.length&&!places.some(a=>phrase(row.address).includes(phrase(a))))conflicts.push('Area')
       const hits=[]
       for(const q of query){
         const w=row.all.includes(q)?q:row.all.find(x=>nearWord(q,x))
@@ -64,8 +78,9 @@ function buildMatcher(rows){
         if(row.names.includes(w)&&freq.get(w)<=5&&(!/^\d+$/.test(w)||w.length>=3))strong=true
         score+=weight*(w===q?1:.65)*(row.names.includes(w)?2:1)
       }
-      return {...row,hits,score,strong,conflicts:[...new Set(conflicts)],unknown,confirmed}
-    }).filter(r=>r.strong||r.hits.filter(w=>! /^\d+$/.test(w)).length>=2).sort((a,b)=>b.score-a.score).slice(0,4)
+      return {...row,hits,score,strong,exact,similar,conflicts:[...new Set(conflicts)],unknown,confirmed}
+    }).filter(r=>r.strong||r.hits.some(w=>freq.get(w)<=5)&&r.hits.length>=2)
+      .sort((a,b)=>b.score-a.score).slice(0,4)
   }
 }
 
@@ -120,20 +135,44 @@ function setupReader(open){
   function render(){
     output.replaceChildren()
     const list=match(field.value)
+    const close=list.length>1&&list[1].score>=list[0].score*.8&&!list[1].conflicts.length
     byId('matchCount').textContent=!field.value.trim()?'':list.length?
+      close?'Several names match. Compare the locality and full institution name before choosing.':
       'Compare every detail with your card. Suggestions are not verified assignments.':
       'No clear match. Add the institution name or use the manual planner.'
     for(const row of list){
       const box=element('article','')
-      box.append(element('strong',row.name),element('p',row.address),element('small','Matched words · '+row.hits.join(', ')))
+      const source=element('a',row.source+' ↗')
+      source.href=row.url
+      source.target='_blank'
+      source.rel='noopener noreferrer'
+      box.append(element('small',row.area+' · '+(row.exact?'Full name found':row.similar?'Possible spelling correction':'Partial match')),
+        element('strong',row.name),element('p',row.address),source,element('small','Source checked '+row.checked))
+      if(row.pins){
+        const warning=element('p',row.note)
+        warning.className='mismatch'
+        box.append(warning)
+      }
       if(row.confirmed.length)box.append(element('p','Agrees on '+row.confirmed.join(', ')))
       if(row.unknown.length)box.append(element('p','Check separately · '+row.unknown.join(', ')))
       if(row.conflicts.length){
-        const warning=element('p','Mismatch · '+row.conflicts.join(', ')+'. Check the original notice.')
+        const entered=identifiers(field.value)
+        const details=row.conflicts.map(k=>k==='Area'?'Area':k+' ('+entered[k]+' vs '+(row.ids[k]||row.pins?.join(' / ')||'unknown')+')')
+        const warning=element('p','Mismatch · '+details.join(', ')+'. Check the original notice.')
         warning.className='mismatch'
         box.append(warning)
       }else{
         const button=element('button','I checked this centre · Review trip')
+        if(close||row.pins||row.unknown.length||row!==list[0]){
+          const check=document.createElement('input')
+          check.type='checkbox'
+          const label=element('label','')
+          label.append(check,' I verified the full address against my official notice.')
+          button.disabled=true
+          button.textContent='Review trip'
+          check.onchange=()=>{button.disabled=!check.checked}
+          box.append(label)
+        }
         button.onclick=()=>{
           const draft=report
           reset()

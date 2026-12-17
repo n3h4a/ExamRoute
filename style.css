@@ -196,3 +196,9 @@ textarea{padding:13px;background:#fff;border:1px solid #abbfb9;border-radius:12p
 #journeyActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
 #journeyActions button{flex:1 1 130px;white-space:normal}
 #day [hidden]{display:none}
+#matches strong,#matches small{display:block;margin:6px 0;overflow-wrap:anywhere}
+#matches strong{font-size:18px;line-height:1.25}
+#matches a{color:#12594d;font-weight:650}
+#matches label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#matches label input{flex:none;height:20px;width:20px;accent-color:#12594d}
+.nearbyNames{background:#10483f;color:white;margin:6px 0;white-space:normal}

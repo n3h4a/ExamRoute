@@ -1,16 +1,21 @@
 // Compare only explicit identifiers. Matching text is never proof of the venue.
 function identifiers(value){
   const text=value.toLowerCase().replace(/[०-९]/g,d=>String(d.charCodeAt(0)-2406))
-    .replace(/गेट/g,'gate').replace(/फेज़?/g,'phase').replace(/नंबर/g,'no')
+    .replace(/गेट/g,'gate').replace(/फेज़?/g,'phase').replace(/नंबर|नम्बर|number/g,'no')
+    .replace(/सेक्टर/g,'sector').replace(/\b(\d+)(?:st|nd|rd|th)\s+phase\b/g,'phase $1')
+    .replace(/\b(\d{3})[ \t]+(\d{3})\b/g,'$1$2')
+    .replace(/\bgates?[\s:#.-]*(?:no[\s:#.-]*)?(\d+[a-z]?)\s*(?:\/|&|or|and)\s*(\d+[a-z]?)\b/g,'gate $1 gate $2')
   const roman={i:'1',ii:'2',iii:'3',iv:'4',v:'5',vi:'6',vii:'7',viii:'8',ix:'9',x:'10'}
-  const phase=text.match(/\bphase[\s:.-]*(\d+|[ivx]+)\b/)?.[1]||
-    text.match(/\b(\d+)(?:st|nd|rd|th)\s+phase\b/)?.[1]
+  function values(pattern){
+    const found=[...text.matchAll(pattern)].map(m=>roman[m[1]]||m[1].replace(/^0+(?=\d)/,''))
+    return [...new Set(found)].join(' / ')||undefined
+  }
   return {
-    Gate:text.match(/\bgate[\s:.-]*(?:no[\s:.-]*)?(\d+[a-z]?)\b/)?.[1],
-    Phase:roman[phase]||phase,
-    PIN:text.match(/\b\d{6}\b/)?.[0],
-    Sector:text.match(/\bsector[\s:.-]*(\d+[a-z]?)\b/)?.[1],
-    'Plot (SP)':text.match(/\bsp[\s-]*(\d+)\b/)?.[1]
+    Gate:values(/\bgate[\s:#.-]*(?:no[\s:#.-]*)?(\d+[a-z]?)\b/g),
+    Phase:values(/\bphase[\s:.-]*(\d+|[ivx]+)\b/g),
+    PIN:values(/\b(\d{6})\b/g),
+    Sector:values(/\bsector[\s:.-]*(\d+[a-z]?)\b/g),
+    'Plot (SP)':values(/\bs\.?\s*p\.?[\s:-]*(\d+)\b/g)
   }
 }
 if(typeof module!=='undefined')module.exports={identifiers}
@@ -162,16 +167,16 @@ function setupGuide(plans,openPlan,format,openDay){
       for(const key of Object.keys(reference)){
         const a=reference[key], b=entered[key]
         if(!a&&!b)continue
-        const status=!a||!b?'Unknown':a===b?'Matches':'Different'
+        const status=b?.includes(' / ')?'Multiple values':!a||!b?'Unknown':a===b?'Matches':'Different'
         const row=element('p',key+' · '+status)
-        row.className='comparison'+(status==='Different'?' late':'')
+        row.className='comparison'+(status==='Different'||status==='Multiple values'?' late':'')
         row.append(element('small','Listing: '+(a||'—')+'   /   Your card: '+(b||'—')))
         results.append(row)
       }
       if(!results.childElementCount)results.append(element('p','No supported identifiers found. Compare the full address manually.'))
     }
     select.onchange=input.oninput=compare
-    body.append(label,address,second,results,element('p','Local text check only. Compares the first recognised number per field. It cannot confirm an entrance or assignment. Follow your exam authority’s instructions.'))
+    body.append(label,address,second,results,element('p','Local text check only. Resolve multiple values against the official notice. This cannot confirm an entrance or assignment.'))
     compare()
   }
 }

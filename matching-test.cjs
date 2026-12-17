@@ -29,3 +29,27 @@ for(const [name] of venues){
 console.log({total:venues.length,exact,changed,first,top})
 assert.equal(exact,venues.length)
 assert.ok(changed>=50&&first>=changed*.90)
+for(const input of ['Gate 2/1','Gate 02 or 3','Gate number 1','गेट २ गेट १','Phase III 4th Phase','302 022 302017'])
+  assert.ok(match('iDZ Sitapura '+input)[0].conflicts.length,input)
+assert.ok(match('JECRC Kukas')[0].conflicts.includes('Area'))
+assert.ok(match('JECRC 302999')[0].conflicts.includes('PIN'))
+assert.deepEqual(match('JECRC 302022')[0].unknown,['PIN'])
+assert.deepEqual(match('engineering college'),[])
+assert.equal(match('SS Jain Subodh Girls College Sanganer')[0].area,'Sanganer')
+let variants=0,correct=0
+for(const [name,address] of venues){
+  const result=match(name+', '+address)[0]
+  assert.equal(result.name,name)
+  assert.deepEqual(result.conflicts,[],name)
+  const word=name.match(/[a-z]{5,}/i)
+  if(!word)continue
+  const i=word.index+2
+  for(const edit of ['',name[i]+name[i],name[i]==='x'?'z':'x']){
+    const query=name.slice(0,i)+edit+name.slice(i+1)
+    variants++
+    if(match(query)[0]?.name===name)correct++
+  }
+}
+console.log({variants,correct})
+assert.equal(first,changed)
+assert.equal(correct,variants)

@@ -8,7 +8,7 @@
 
 1. **Choose your exam** to see the official link and two preparation prompts. A guide doesn't mean ExamRoute has a current list of assigned venues.
 2. Search using part of the name, locality or PIN. Try `SKIT`, `कूकस` or `मानसरोवर`. Use **All centres** to clear filters. Hindi support covers selected spellings.
-3. **Compare with admit card** checks the first recognised gate, phase, PIN, sector and SP plot number. Enter only the address. An unknown field needs a manual check. If a number differs, check the latest exam notice before travelling.
+3. **Compare with admit card** checks recognised gate, phase, PIN, sector and SP plot numbers. Enter only the address. Resolve multiple values and missing details against the latest notice before travelling.
 4. Choose **Save** to bookmark the venue. **Plan trip** separately saves the reporting time and checklist under **My trips**. Add the walk from your drop-off point to your estimate.
 
 Can't find the venue? Choose **Add your own centre**. Use a distinct label for each visit, such as “North campus, morning paper”. One saved plan per label is kept. A second save replaces its timing.
