@@ -8,7 +8,7 @@ function calendarText(name,plan){
   return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ExamRoute//Jaipur//EN','BEGIN:VEVENT',
     'UID:'+start+'-'+slug(name)+'@examroute','DTSTAMP:'+stamp(Date.now()),
     'DTSTART:'+start,'DTEND:'+stamp(Date.parse(plan.report+':00+05:30')),
-    'SUMMARY:Leave for '+name.replace(/,/g,'\\,'),'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+    'SUMMARY:Leave for '+name.replace(/[\\;,]/g,c=>'\\'+c).replace(/[\r\n]+/g,' '),'END:VEVENT','END:VCALENDAR',''].join('\r\n')
 }
 function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
 if(typeof module!=='undefined')module.exports={departure,calendarText}
@@ -29,7 +29,8 @@ function initPlanner(){
   let current
   try{
     for(const [name,plan] of JSON.parse(localStorage.getItem(key)||'[]')){
-      if(venues.some(v=>v[0]===name)&&Number.isFinite(departure(plan))&&Array.isArray(plan.done))plans.set(name,plan)
+      if((venues.some(v=>v[0]===name)||typeof plan.privateAddress==='string')&&
+         (plan.report===''||Number.isFinite(departure(plan)))&&Array.isArray(plan.done))plans.set(name,plan)
     }
   }catch{byId('notice').textContent='Could not restore trip plans.'}
   function upcoming(){
@@ -44,7 +45,10 @@ function initPlanner(){
     open.onclick=()=>openPlan(name)
     const title=document.createElement('b')
     title.textContent='Leave by '+format(departure(plan))+' IST'
-    box.replaceChildren(open,title,document.createElement('br'),name)
+    const remaining=Math.ceil((departure(plan)-Date.now())/60000)
+    const meta=document.createElement('small')
+    meta.textContent=(remaining>0?Math.floor(remaining/60)+'h '+remaining%60+'m until departure':'Departure time reached')+' · '+plan.done.length+'/'+tasks.length+' checks'
+    box.replaceChildren(open,title,document.createElement('br'),name,document.createElement('br'),meta)
   }
   function persist(message){
     try{
@@ -59,13 +63,35 @@ function initPlanner(){
     byId('leave').textContent=valid?'Leave by '+format(time)+' IST'+(time<=Date.now()?' · Departure time has passed':''):'Enter the reporting time and journey duration.'
     byId('calendar').disabled=!valid
     byId('printPlan').disabled=!valid
+    byId('scenario').hidden=!valid
+    if(valid)updateScenario()
     byId('planStatus').textContent=''
   }
-  function openPlan(name){
+  function updateScenario(){
+    const extra=Number(byId('delay').value)
+    const spare=Number(byId('buffer').value)-extra
+    const arrival=departure(read())+(Number(byId('travel').value)+extra)*60000
+    byId('delayLabel').textContent=extra+' min'
+    byId('forecast').textContent='Arrival · '+format(arrival)+' IST · '+(spare<0?-spare+' min late':spare+' min before reporting')
+    byId('forecast').classList.toggle('late',spare<=0)
+    byId('protect').disabled=!extra||Number(byId('buffer').value)+extra>720
+  }
+  byId('delay').oninput=updateScenario
+  byId('protect').onclick=()=>{
+    byId('buffer').value=Number(byId('buffer').value)+Number(byId('delay').value)
+    byId('delay').value=0
+    preview()
+  }
+  let privateAddress
+  function openPlan(name,customAddress){
     current=name
     const plan=plans.get(name)||{report:'',travel:'',buffer:'30',done:[]}
     byId('planHeading').textContent=name
-    byId('address').textContent=venues.find(v=>v[0]===name)[1]+', Jaipur. Confirm the entrance on your admit card.'
+    privateAddress=customAddress||plan.privateAddress
+    const address=privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'
+    byId('address').textContent=address+'. Confirm the entrance on your admit card.'
+    byId('driver').onclick=()=>driverCard(name,address)
+    byId('delay').value=15
     fields.forEach(f=>byId(f).value=plan[f])
     byId('tasks').replaceChildren(...tasks.map((text,i)=>{
       const label=document.createElement('label')
@@ -86,7 +112,7 @@ function initPlanner(){
     return done
   }
   byId('tasks').onchange=()=>{
-    plans.set(current,{...plans.get(current)||{report:'',travel:'',buffer:'30'},done:progress()})
+    plans.set(current,{...plans.get(current)||{report:'',travel:'',buffer:'30'},privateAddress,done:progress()})
     persist('Checklist updated. Use Save trip to keep time changes.')
   }
   form.oninput=preview
@@ -96,13 +122,13 @@ function initPlanner(){
       byId('planStatus').textContent='Choose a future reporting time.'
       return
     }
-    plans.set(current,{...read(),done:progress()})
+    plans.set(current,{...read(),privateAddress,done:progress()})
     persist('Trip and checklist saved on this device.')
   }
   byId('clearPlan').onclick=()=>{
     if(confirm('Clear the timing and checklist for this centre?')){
       plans.delete(current)
-      openPlan(current)
+      openPlan(current,privateAddress)
       persist('Plan cleared.')
     }
   }
@@ -121,10 +147,12 @@ function initPlanner(){
     render()
   })
   byId('results').addEventListener('click',async e=>{
-    const button=e.target.closest('.share,.plan')
+    const button=e.target.closest('.share,.plan,.driver,.report')
     if(!button)return
     const card=button.closest('.card')
     const [name,area]=venues[card.dataset.id]
+    if(button.classList.contains('report'))return correction(name)
+    if(button.classList.contains('driver'))return driverCard(name,area+', Jaipur')
     if(button.classList.contains('plan'))return openPlan(name)
     const link=location.protocol.startsWith('http')?location.href.split('#')[0]+'#'+slug(name):''
     const text=name+' — '+area+', Jaipur. Confirm the gate on your admit card. '+link
@@ -147,6 +175,7 @@ function initPlanner(){
     row.open=true
     row.scrollIntoView({block:'center'})
   }
+  setupGuide(plans,openPlan,format)
   shared()
   window.addEventListener('hashchange',shared)
   upcoming()

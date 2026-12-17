@@ -40,3 +40,16 @@ Map previews and nearby printing searches use Google. Check the actual gate inde
 ## Test the application
 
 Run node test.cjs for unit tests. For browser tests install playwright-core with npm install --no-save --package-lock=false playwright-core and have Chrome installed. Run node browser-test.cjs locally or node browser-test.cjs https://n3h4a.github.io/ExamRoute/ against production. The suite uses disposable browser profiles and temporarily simulates network loss.
+
+## Exam-day tools
+
+- Compare with admit card checks the first explicit gate, phase, six-digit PIN, sector and SP plot number in typed text. Missing fields stay unknown. No document upload or authority lookup occurs. A number match cannot establish that two addresses refer to the same entrance.
+- For other cities or repeat visits, add a private centre with a distinct label per exam. Save the time or check an item to retain it. My trips reopens each entry. Clear this plan removes the entry. Device data is accessible to anyone using the same browser profile.
+- The delay slider holds the departure fixed. Remaining margin equals buffer minus extra travel. Adding the delay to the buffer moves departure earlier. Save to persist. The countdown refreshes roughly once per minute while open.
+- Show driver displays a Hindi and English request with the original address. The offline PNG is generated on the device. It contains no exam time. Do not put personal details in the centre name or address.
+- Directory directions pass the selected origin and travel mode to Google Maps. Availability depends on Google. The Jaipur city bus phone link comes from the [transport department](https://transport.rajasthan.gov.in/content/transportportal/en/jaipur-bus/contact-us/contact.html).
+- Suggest an update builds a GitHub issue draft. Reports are public on submission. Check the original source, observed date and relevance to other exams before updating a listing. Never infer guaranteed locker availability from a single visit.
+
+## Design references
+
+[CBSE’s locator announcement](https://www.cbse.gov.in/cbsenew/documents/Exam%20Centre%20Locator.pdf) describes route and venue identification. [StateGovtJobs](https://stategovtjobs.com/exam-centers) covers facilities and travel. ExamRoute focuses on what students can check and carry offline, including destinations missing from the directory.

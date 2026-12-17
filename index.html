@@ -8,16 +8,19 @@
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 <main>
-<header><b><i>↗</i> ExamRoute</b><button id="saved" aria-pressed="false">Saved (0)</button></header>
+<header><b><i>↗</i> ExamRoute</b><div><button id="myTrips">My trips</button> <button id="saved" aria-pressed="false">Saved (0)</button></div></header>
 <div class="utility"><span id="network" role="status">Checking offline access…</span><button id="install">Install app</button></div>
 <div id="nextTrip" hidden></div>
 <section>
-<svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="#fab987" stroke-width="4">
-<circle cx="212" cy="103" r="86" fill="#ffce91" opacity=".12" stroke="none"/>
-<path d="M5 163H170Q201 163 201 136T170 109H109Q80 109 80 81T109 53H300" stroke-dasharray="7 8"/>
-<circle cx="12" cy="163" r="8" fill="#134941"/>
-<path d="M210 140Q151 81 177 55C215 10 292 56 210 140Z" fill="#fab987"/>
-<circle cx="211" cy="78" r="17" fill="#134941"/>
+<svg viewBox="0 0 320 185" aria-hidden="true">
+<defs>
+<g id="tower"><path fill="#ed9675" d="M0 0v-61h36V0z"/><path fill="#ffcc99" d="M-3-61h42v-5H-3zm4-7q0-12 17-21 17 9 17 21z"/><path fill="#87483f" d="M10-34v-13q8-15 16 0v13zm0 29v-13q8-15 16 0v13z"/></g>
+</defs>
+<circle cx="199" cy="89" r="72" fill="#ffd293"/>
+<path d="M0 147Q42 83 113 133T320 68V185H0Z" fill="#277266"/>
+<use href="#tower" x="66" y="181"/><use href="#tower" x="104" y="157"/><use href="#tower" x="142" y="133"/><use href="#tower" x="180" y="112"/><use href="#tower" x="218" y="133"/><use href="#tower" x="256" y="157"/><use href="#tower" x="294" y="181"/>
+<path fill="#d77660" d="M97 185v-28h39v-24h124v24h40v28z"/><path fill="#10483f" d="M0 185q81-27 171-7v-14q27-49 54 0v14q60-14 95-7v14Z"/>
+<path stroke="#fff2c5" stroke-width="2" fill="none" d="M44 52l12 6 9-12m10-19 11 6 9-11"/>
 </svg>
 <small>JAIPUR &nbsp; / &nbsp; RAJASTHAN</small>
 <h1>Find your exam centre</h1>
@@ -25,13 +28,15 @@
 <input type="search" id="query" placeholder="Try सीतापुरा, JLN Marg or LBS">
 <div class="chips"><button>Sitapura</button><button>Mansarovar</button><button>JLN Marg</button><button>All centres</button></div>
 </section>
-<aside>Match the address and gate with your admit card. Past listings and map results may show a different entrance.</aside>
-<nav><b id="count" role="status"></b><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label></nav>
+<div class="tools"><button id="compare">Compare with admit card <span>Check gate, phase and PIN</span></button><button id="custom">＋ Add your own centre <span>Plan from any Indian address</span></button></div>
+<aside>Check your admit card. Past listings and map results may show a different gate.</aside>
+<nav><b id="count" role="status"></b><div class="actions"><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label><select id="mode" aria-label="Travel mode"><option value="">Best route</option><option value="transit">Public transit</option><option value="walking">Walk</option><option value="driving">Drive</option></select></div></nav>
 <div id="notice" role="status"></div><div id="results"></div>
 <dialog id="planner" aria-labelledby="planHeading">
 <div class="dialogTop"><strong>EXAM DAY · IST</strong><button class="close" aria-label="Close planner">×</button></div>
 <h2 id="planHeading">Plan your trip</h2>
 <p id="address"></p>
+<button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
 <form id="timing">
 <label>Reporting date and time on your admit card
 <input id="report" required type="datetime-local" min="2025-01-01T00:00" max="2100-12-31T23:59"></label>
@@ -41,6 +46,12 @@
 </div>
 <p class="hint">Enter your own travel estimate. Include the walk to the gate. No live traffic or alarms.</p>
 <output id="leave"></output>
+<div id="scenario" hidden>
+<label for="delay">What if travel takes <b id="delayLabel"></b> longer?</label>
+<input type="range" min="0" max="120" step="5" value="15" id="delay">
+<p id="forecast" aria-live="polite"></p>
+<button type="button" id="protect">Add this delay to my buffer</button>
+</div>
 <button class="action">Save trip on device</button>
 </form>
 <div id="planStatus" role="status"></div>
@@ -48,6 +59,10 @@
 <h3>Before you leave <span id="progress"></span></h3>
 <div id="tasks"></div>
 <button id="clearPlan">Clear this plan</button>
+</dialog>
+<dialog id="tool" aria-labelledby="toolTitle">
+<div class="dialogTop"><strong>EXAMROUTE</strong><button class="close" aria-label="Close">×</button></div>
+<h2 id="toolTitle"></h2><div id="toolBody"></div>
 </dialog>
 <dialog id="info" aria-labelledby="infoHeading"><div class="dialogTop"><h2 id="infoHeading">Install ExamRoute</h2><button class="close" aria-label="Close">×</button></div>
 <p>Open this site in Chrome on Android. In the browser menu select Add to Home screen, then Install if shown. On iPhone, use Safari’s Share menu and Add to Home Screen.</p>
@@ -101,6 +116,7 @@ const byId=id=>document.getElementById(id)
 function route(name,area){
   const params=new URLSearchParams({api:1,destination:name+', '+area+', Jaipur, Rajasthan'})
   if(byId('origin').value)params.set('origin',byId('origin').value+', Jaipur')
+  if(byId('mode').value)params.set('travelmode',byId('mode').value)
   return 'https://www.google.com/maps/dir/?'+params
 }
 const storageKey='examroute.saved.v1'
@@ -123,20 +139,22 @@ function render(){
   byId('results').innerHTML=list.map(([name,area,type,url,note])=>
     `<div class="card" data-id="${venues.findIndex(v=>v[0]===name)}">
       <details>
-        <summary>${name}<small>${area}</small></summary>
+        <summary>${name}<small>${area}</small><em>${type}</em></summary>
         <article>
           <a href="${url}">${type} ↗</a>
           <p>${note||'Compare this listing with your current exam notice before travelling.'}</p>
           <div class="actions">
             <button class="plan action">Plan trip</button>
+            <button class="driver">Show driver</button>
             <button class="map" aria-expanded="false">Show map</button>
             <a class="action" href="${route(name,area)}">Directions ↗</a>
             <button class="share">Share</button>
           </div>
           <div class="preview"></div>
           <div class="extras">
+            <a href="tel:+917726010937">Call Jaipur city bus control room</a>
             <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('print shop near '+name+', '+area+', Jaipur')}">Printing nearby ↗</a>
-            <a href="https://github.com/n3h4a/ExamRoute/issues/new?title=${encodeURIComponent('Venue correction - '+name)}&body=${encodeURIComponent('Public report. Do not attach admit cards or personal information.\nWhat changed?\nDate observed:\nPublic source:')}">Report a correction (public) ↗</a>
+            <button class="report">Suggest an update</button>
           </div>
           <small class="feedback" role="status"></small>
         </article>
@@ -151,9 +169,9 @@ byId('saved').onclick=()=>{
   render()
 }
 byId('query').oninput=render
-byId('origin').onchange=()=>{
+byId('mode').onchange=byId('origin').onchange=()=>{
   document.querySelectorAll('.card').forEach(card=>{
-    card.querySelector('.action').href=route(...venues[card.dataset.id])
+    card.querySelector('a.action').href=route(...venues[card.dataset.id])
   })
 }
 byId('results').onclick=event=>{
@@ -167,7 +185,7 @@ byId('results').onclick=event=>{
   }
   const card=button.closest('.card')
   const [name,area]=venues[card.dataset.id]
-  if(button.matches('.plan,.share'))return
+  if(button.matches('.plan,.share,.driver,.report'))return
   if(button.className==='bookmark'){
     if(saved.has(name))saved.delete(name)
     else saved.add(name)
@@ -198,4 +216,5 @@ byId('results').onclick=event=>{
 }
 render()
 </script>
+<script src="guide.js"></script>
 <script src="planner.js"></script></html>
