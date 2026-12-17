@@ -9,6 +9,8 @@
 
 # ExamRoute
 
+**On the way to an exam?** Open **Exam day view** from a timed trip. See your departure countdown, check the address, update your remaining journey estimate and tick off the essentials offline.
+
 **Changing phones?** Open **My trips → Back up or restore**. Download a passphrase-protected file, transfer it privately and preview the restore on your new device. [Backup and recovery guide](docs/STUDENT-GUIDE.md#moving-to-another-device).
 
 **[Try the on-device admit card reader](https://n3h4a.github.io/ExamRoute/)** · Choose **Find my centre** and try the example without sharing a document. Compare suggestions, check conflicting gates and review a draft reporting time before saving. [See how matching works and where it can fail](docs/READER.md).

@@ -47,3 +47,10 @@ Save a trip, then select **Another exam at this centre**. Only the saved travel 
 4. Verify your saved centres, times and checklists before clearing the old device. This is a snapshot. Make another backup after changes.
 
 The file includes manual addresses. The app encrypts the exported file with AES-GCM and derives the key from the passphrase using PBKDF2-SHA256. Local browser storage remains readable by anyone using your browser profile. Card images, reports, sign-in information and consent settings are excluded. Imports support up to 2 MB and 1,000 trips. Files with incompatible venue names or unsupported exam options are rejected.
+## Exam day view
+
+Open **Exam day view** from the next trip banner or any timed entry under **My trips**. The countdown uses the device clock and displays the trip in Indian Standard Time. Check your phone clock and verify the gate and time against the latest official instructions.
+
+Enter your estimated **remaining** journey in minutes, including the walk from the drop-off point. The view checks arrival against reporting and warns when your planned buffer is running low. The number of minutes stays fixed until you change it, so update it as you travel. Reopening starts from the original travel estimate. Your saved travel time is unchanged.
+
+Checklist updates carry over to your trip. **Show driver** displays the destination without the exam schedule. The view works offline once the app is cached. **Directions** opens Google Maps and sends the destination to Google.

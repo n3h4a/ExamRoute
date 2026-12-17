@@ -2,6 +2,15 @@
 function departure({report, travel, buffer}){
   return Date.parse(report+':00+05:30')-(Number(travel)+Number(buffer))*60000
 }
+function dayTiming(plan,now,minutes){
+  const report=Date.parse(plan.report+':00+05:30')
+  const left=Math.ceil((departure(plan)-now)/60000)
+  const days=Math.floor(left/1440)
+  const duration=(days?days+'d ':'')+Math.floor(left%1440/60)+'h '+left%60+'m'
+  const arrival=now+minutes*60000
+  return {arrival,margin:Math.floor((report-arrival)/60000),
+    label:now>=report?'Reporting time reached':left>0?duration+' to departure':'Departure time reached'}
+}
 function endTime(plan){
   return Date.parse((plan.finish||plan.report)+':00+05:30')
 }
@@ -39,7 +48,7 @@ function agendaText(entries){
   }).join('\r\n')
 }
 function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
-if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps}
+if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming}
 else initPlanner()
 
 function initPlanner(){
@@ -77,6 +86,11 @@ function initPlanner(){
     const meta=document.createElement('small')
     meta.textContent=(remaining>0?Math.floor(remaining/60)+'h '+remaining%60+'m until departure':'Departure time reached')+' · '+plan.done.length+'/'+(tasks.length+(examGuides.has(plan.exam)?2:0))+' checks'
     box.replaceChildren(open,title,document.createElement('br'),plan.venue||name,document.createElement('br'),meta)
+    const day=element('button','Exam day view')
+    day.id='openDay'
+    day.className='action'
+    day.onclick=()=>openDay(name)
+    box.append(day)
   }
   function persist(message){
     try{
@@ -236,7 +250,71 @@ function initPlanner(){
     row.open=true
     row.scrollIntoView({block:'center'})
   }
-  setupGuide(plans,openPlan,format)
+  function openDay(id){
+    const plan=plans.get(id)
+    const modal=byId('day'),input=byId('minutesLeft'),estimate=byId('dayEstimate')
+    const name=plan.venue||id
+    const address=plan.privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'
+    const guide=examGuides.get(plan.exam)
+    byId('dayVenue').textContent=name
+    byId('dayAddress').textContent=address
+    byId('dayExam').textContent=guide?.[0]||'Saved trip'
+    byId('dayLeave').textContent='Leave by '+format(departure(plan))
+    byId('dayReport').textContent='Report by '+format(Date.parse(plan.report+':00+05:30'))
+    byId('dayMap').href='https://www.google.com/maps/dir/?'+new URLSearchParams({
+      api:1,destination:plan.privateAddress||name+', '+address
+    })
+    byId('dayDriver').onclick=()=>driverCard(name,address)
+    byId('editDay').onclick=()=>{modal.close();openPlan(id)}
+    input.value=plan.travel
+    function tick(){
+      const state=dayTiming(plan,Date.now(),input.valueAsNumber)
+      byId('countdown').textContent=state.label
+      estimate.classList.remove('risk')
+      if(!input.checkValidity()){
+        estimate.textContent='Enter 0 to 2,880 whole minutes.'
+        return
+      }
+      const m=state.margin
+      estimate.classList.toggle('risk',m<=0||m<Number(plan.buffer))
+      const margin=m>=1440?Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h':m+' min'
+      estimate.textContent='Estimated arrival · '+format(state.arrival)+' IST · '+
+        (m<0?-m+' min late':m===0?'Less than a minute to spare':margin+' before reporting'+
+        (m<Number(plan.buffer)?' · Below your '+plan.buffer+' min buffer':''))
+    }
+    const items=tasks.concat(guide?.slice(2)||[])
+    function update(){
+      byId('dayCount').textContent=plan.done.length+' / '+items.length
+      byId('dayProgress').max=items.length
+      byId('dayProgress').value=plan.done.length
+    }
+    byId('dayStatus').textContent=''
+    byId('dayTasks').replaceChildren(...items.map((text,i)=>{
+      const label=element('label',''),check=document.createElement('input')
+      check.type='checkbox'
+      check.checked=plan.done.includes(i)
+      check.onchange=()=>{
+        plan.done=check.checked?[...plan.done,i]:plan.done.filter(n=>n!==i)
+        persist('Checklist saved on this device.')
+        byId('dayStatus').textContent=byId('planStatus').textContent
+        update()
+      }
+      label.append(check,text)
+      return label
+    }))
+    update()
+    input.oninput=tick
+    tick()
+    const timer=setInterval(tick,15000)
+    document.addEventListener('visibilitychange',tick)
+    modal.addEventListener('close',()=>{
+      clearInterval(timer)
+      document.removeEventListener('visibilitychange',tick)
+    },{once:true})
+    modal.showModal()
+    modal.scrollTop=0
+  }
+  setupGuide(plans,openPlan,format,openDay)
   setupBackup(plans,key,()=>{upcoming();render()})
   setupReader((name,time)=>{
     if(!time)return openPlan(name)

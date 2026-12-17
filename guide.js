@@ -75,7 +75,7 @@ function driverCard(name,address){
   }
   body.append(panel,download,element('p','Only the destination is shown. Your exam time and checklist stay private.'))
 }
-function setupGuide(plans,openPlan,format){
+function setupGuide(plans,openPlan,format,openDay){
   byId('myTrips').onclick=()=>{
     const body=tool('My trips')
     if(!plans.size)body.append(element('p','Open a centre and choose Plan trip, or enter your own address.'))
@@ -107,6 +107,11 @@ function setupGuide(plans,openPlan,format){
         }
         button.onclick=()=>{byId('tool').close();openPlan(name)}
         body.append(button)
+        if(plan.report){
+          const day=element('button','Exam day view')
+          day.onclick=()=>{byId('tool').close();openDay(name)}
+          body.append(day)
+        }
       }
     }
     const create=element('button','＋ Add your own centre')

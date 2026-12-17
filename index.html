@@ -89,6 +89,29 @@
 <button id="another" hidden>＋ Another exam at this centre</button>
 <button id="clearPlan">Clear this plan</button>
 </dialog>
+<dialog id="day" aria-labelledby="dayVenue">
+<div class="dialogTop"><strong>EXAM DAY · IST</strong><button class="close" aria-label="Close exam day">×</button></div>
+<h2 id="dayVenue"></h2>
+<p id="dayAddress"></p>
+<div id="dayClock">
+<small id="dayExam"></small>
+<strong id="countdown"></strong>
+<div id="dayLeave"></div>
+<div id="dayReport"></div>
+</div>
+<div class="actions"><button id="dayDriver">Show driver</button><a class="action" id="dayMap" target="_blank" rel="noopener noreferrer">Directions ↗</a></div>
+<small>Confirm your gate on the admit card. Directions send the destination to Google and need internet.</small>
+<h3>Arrival check</h3>
+<label for="minutesLeft">Travel time from now, including the walk to the gate (minutes)</label>
+<input id="minutesLeft" type="number" inputmode="numeric" min="0" max="2880" required>
+<div id="dayEstimate" role="status"></div>
+<small>Based on your estimate and device clock. Update as you go. No live traffic or GPS.</small>
+<h3>Ready to go? <span id="dayCount"></span></h3>
+<progress id="dayProgress" aria-label="Exam checklist completed"></progress>
+<div id="dayTasks"></div>
+<p id="dayStatus" role="status"></p>
+<button id="editDay">Edit saved trip</button>
+</dialog>
 <dialog id="tool" aria-labelledby="toolTitle">
 <div class="dialogTop"><strong>EXAMROUTE</strong><button class="close" aria-label="Close">×</button></div>
 <h2 id="toolTitle"></h2><div id="toolBody"></div>

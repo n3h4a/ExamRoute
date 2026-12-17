@@ -174,3 +174,18 @@ textarea{padding:13px;background:#fff;border:1px solid #abbfb9;border-radius:12p
 #backupStatus{font-weight:700;color:#10483f}
 #restoreSummary small{display:block;padding:6px 0}
 #restoreSummary p{padding:9px;border-radius:8px;background:#eef5f0}
+#nextTrip #openDay{display:block;float:none;margin:12px 0 0;width:100%}
+#day{overflow-wrap:anywhere}
+#dayClock{border-radius:18px;padding:18px;color:#fff;background:linear-gradient(125deg,#10483f,#176855);font-size:14px;line-height:1.65}
+#dayClock small{color:#ffe1b8;font-weight:700}
+#countdown{display:block;font-size:clamp(22px,5vw,28px);line-height:1.15;margin:8px 0 14px}
+#day h3{font-size:18px;margin:20px 0 10px}
+#day label{font-size:15px}
+#minutesLeft,#dayProgress{width:100%;margin:8px 0;accent-color:#12594d}
+#minutesLeft{border-radius:10px;font-size:18px}
+#dayEstimate{padding:12px;border-radius:12px;background:#dcefe6;margin-bottom:8px;font-weight:650}
+#dayEstimate.risk{background:#ffe4cd;color:#882e09}
+#dayTasks label{display:flex;align-items:center;gap:12px;border-bottom:1px solid #dde5de;padding:13px 0}
+#dayTasks input{flex:none;width:21px;height:21px;accent-color:#12594d}
+#dayTasks label:has(:checked){color:#44645c}
+#dayCount{float:right;color:#12594d}
