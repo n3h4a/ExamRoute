@@ -51,6 +51,8 @@ The file includes manual addresses. The app encrypts the exported file with AES-
 
 Open **Exam day view** from the next trip banner or any timed entry under **My trips**. The countdown uses the device clock and displays the trip in Indian Standard Time. Check your phone clock and verify the gate and time against the latest official instructions.
 
-Enter your estimated **remaining** journey in minutes, including the walk from the drop-off point. The view checks arrival against reporting and warns when your planned buffer is running low. The number of minutes stays fixed until you change it, so update it as you travel. Reopening starts from the original travel estimate. Your saved travel time is unchanged.
+Enter your estimated **remaining** journey in minutes, including the walk from the drop-off point. Tap **Start journey** when you leave. The countdown resumes after a reload using your device clock. It cannot detect actual movement or traffic. Use **+10 min delay** or enter a fresh estimate and tap **Update remaining time**. Neither changes your saved travel allowance.
+
+Tap **Mark arrived** at the gate. The trip leaves the next departure banner and stays in **My trips**. **Reset journey** clears the timer and recorded arrival. Changing the reporting time also clears them. Journey timestamps stay in this browser and are excluded from encrypted backups.
 
 Checklist updates carry over to your trip. **Show driver** displays the destination without the exam schedule. The view works offline once the app is cached. **Directions** opens Google Maps and sends the destination to Google.

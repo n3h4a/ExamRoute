@@ -2,12 +2,21 @@
 function departure({report, travel, buffer}){
   return Date.parse(report+':00+05:30')-(Number(travel)+Number(buffer))*60000
 }
+function journeyState(plan,now){
+  const j=plan.journey
+  if(!j||![j.start,j.eta].every(v=>Number.isSafeInteger(v)&&v>0&&v<9e12)||j.eta<j.start)return null
+  const arrived=Number.isSafeInteger(j.end)&&j.end>=j.start&&j.end<9e12
+  const minutes=Math.ceil((j.eta-now)/60000)
+  const elapsed=Math.max(0,Math.floor(((arrived?j.end:now)-j.start)/60000))
+  return {arrived,elapsed,minutes,arrival:arrived?j.end:j.eta,
+    label:arrived?'Arrived at gate':minutes>0?minutes+' min remaining':'Estimate reached · update time or confirm arrival'}
+}
 function dayTiming(plan,now,minutes){
   const report=Date.parse(plan.report+':00+05:30')
   const left=Math.ceil((departure(plan)-now)/60000)
   const days=Math.floor(left/1440)
   const duration=(days?days+'d ':'')+Math.floor(left%1440/60)+'h '+left%60+'m'
-  const arrival=now+minutes*60000
+  const arrival=journeyState(plan,now)?.arrival??now+minutes*60000
   return {arrival,margin:Math.floor((report-arrival)/60000),
     label:now>=report?'Reporting time reached':left>0?duration+' to departure':'Departure time reached'}
 }
@@ -48,7 +57,7 @@ function agendaText(entries){
   }).join('\r\n')
 }
 function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
-if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming}
+if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming,journeyState}
 else initPlanner()
 
 function initPlanner(){
@@ -71,7 +80,7 @@ function initPlanner(){
     }
   }catch{byId('notice').textContent='Could not restore trip plans.'}
   function upcoming(){
-    const next=[...plans].filter(([,p])=>Date.parse(p.report+':00+05:30')>Date.now())
+    const next=[...plans].filter(([,p])=>!journeyState(p,Date.now())?.arrived&&Date.parse(p.report+':00+05:30')>Date.now())
       .sort((a,b)=>departure(a[1])-departure(b[1]))[0]
     const box=byId('nextTrip')
     box.hidden=!next
@@ -85,6 +94,11 @@ function initPlanner(){
     const remaining=Math.ceil((departure(plan)-Date.now())/60000)
     const meta=document.createElement('small')
     meta.textContent=(remaining>0?Math.floor(remaining/60)+'h '+remaining%60+'m until departure':'Departure time reached')+' · '+plan.done.length+'/'+(tasks.length+(examGuides.has(plan.exam)?2:0))+' checks'
+    const journey=journeyState(plan,Date.now())
+    if(journey){
+      title.textContent=journey.label
+      meta.textContent='Report by '+format(Date.parse(plan.report+':00+05:30'))+' IST'
+    }
     box.replaceChildren(open,title,document.createElement('br'),plan.venue||name,document.createElement('br'),meta)
     const day=element('button','Exam day view')
     day.id='openDay'
@@ -188,7 +202,9 @@ function initPlanner(){
       byId('planStatus').textContent='Choose a future reporting time.'
       return
     }
-    plans.set(tripKey,{...read(),venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
+    const previous=plans.get(tripKey)
+    const journey=previous?.report===read().report?previous.journey:undefined
+    plans.set(tripKey,{...read(),journey,venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Trip and checklist saved on this device.')
     if(!privateAddress)recordActivity('plan',venues.find(v=>v[0]===current)[9])
   }
@@ -266,19 +282,55 @@ function initPlanner(){
     })
     byId('dayDriver').onclick=()=>driverCard(name,address)
     byId('editDay').onclick=()=>{modal.close();openPlan(id)}
-    input.value=plan.travel
+    input.value=journeyState(plan,Date.now())?'':plan.travel
+    const start=byId('startJourney'),delay=byId('addDelay'),arrive=byId('arrive'),reset=byId('resetJourney')
+    function saveJourney(journey){
+      plan.journey=journey
+      if(journey)input.value=''
+      persist(journey?'Journey saved on this device.':'Timer cleared. Your plan is unchanged.')
+      byId('dayStatus').textContent=byId('planStatus').textContent
+      tick()
+    }
+    start.onclick=()=>{
+      if(!input.reportValidity())return
+      const now=Date.now()
+      saveJourney({start:Math.min(plan.journey?.start??now,now),eta:now+input.valueAsNumber*60000})
+    }
+    delay.onclick=()=>saveJourney({...plan.journey,eta:Math.max(Date.now(),plan.journey.eta)+600000})
+    arrive.onclick=()=>saveJourney({...plan.journey,end:Date.now()})
+    reset.onclick=()=>{
+      if(!confirm('Clear this journey timer and arrival record? Your saved trip will stay.'))return
+      input.value=plan.travel
+      saveJourney(undefined)
+    }
     function tick(){
-      const state=dayTiming(plan,Date.now(),input.valueAsNumber)
-      byId('countdown').textContent=state.label
+      const now=Date.now(),j=journeyState(plan,now)
+      const state=dayTiming(plan,now,input.valueAsNumber)
+      byId('countdown').textContent=j?(j.arrived?'Arrived at gate':'Journey in progress'):state.label
+      byId('journeyPanel').hidden=reset.hidden=!j
+      delay.hidden=arrive.hidden=!j||j.arrived
+      start.hidden=input.hidden=byId('minutesLabel').hidden=!!j?.arrived
+      start.textContent=j?'Update remaining time':'Start journey'
+      byId('minutesLabel').textContent=j?'New estimate from now (minutes)':'Travel time from now, including the walk to the gate (minutes)'
+      if(j){
+        byId('journeyLabel').textContent=j.label
+        byId('journeyStart').textContent='Started '+format(plan.journey.start)+' IST · '+j.elapsed+' min elapsed'
+        byId('journeyMeter').value=j.arrived?1:Math.min(1,Math.max(0,(now-plan.journey.start)/Math.max(1,plan.journey.eta-plan.journey.start)))
+      }
       estimate.classList.remove('risk')
-      if(!input.checkValidity()){
+      if(!j&&!input.checkValidity()){
         estimate.textContent='Enter 0 to 2,880 whole minutes.'
+        return
+      }
+      if(j&&!j.arrived&&j.minutes<=0){
+        estimate.classList.add('risk')
+        estimate.textContent='Estimated time passed. Enter the minutes still needed or mark arrival.'
         return
       }
       const m=state.margin
       estimate.classList.toggle('risk',m<=0||m<Number(plan.buffer))
       const margin=m>=1440?Math.floor(m/1440)+'d '+Math.floor(m%1440/60)+'h':m+' min'
-      estimate.textContent='Estimated arrival · '+format(state.arrival)+' IST · '+
+      estimate.textContent=(j?.arrived?'Recorded arrival':'Estimated arrival')+' · '+format(state.arrival)+' IST · '+
         (m<0?-m+' min late':m===0?'Less than a minute to spare':margin+' before reporting'+
         (m<Number(plan.buffer)?' · Below your '+plan.buffer+' min buffer':''))
     }

@@ -62,7 +62,7 @@ function setupBackup(plans,key,refresh){
     const body=tool('Back up or restore')
     if(!crypto.subtle)return body.append(element('p','Open ExamRoute over HTTPS to use encrypted backups.'))
     const directory=new Set(venues.map(v=>v[0]))
-    const contents=()=>({saved:[...saved],trips:[...plans]})
+    const contents=()=>({saved:[...saved],trips:[...plans].map(([id,{journey,...trip}])=>[id,trip])})
     const preview=data=>restorePreview(data,plans,saved,directory,examGuides)
     const form=element('div','')
     form.id='vault'

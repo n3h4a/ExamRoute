@@ -9,7 +9,7 @@
 
 # ExamRoute
 
-**On the way to an exam?** Open **Exam day view** from a timed trip. See your departure countdown, check the address, update your remaining journey estimate and tick off the essentials offline.
+**On the way to an exam?** Open **Exam day view** and tap **Start journey**. The offline timer resumes after a reload. Add delays, check your remaining buffer and record your arrival at the gate.
 
 **Changing phones?** Open **My trips → Back up or restore**. Download a passphrase-protected file, transfer it privately and preview the restore on your new device. [Backup and recovery guide](docs/STUDENT-GUIDE.md#moving-to-another-device).
 

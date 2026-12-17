@@ -189,3 +189,10 @@ textarea{padding:13px;background:#fff;border:1px solid #abbfb9;border-radius:12p
 #dayTasks input{flex:none;width:21px;height:21px;accent-color:#12594d}
 #dayTasks label:has(:checked){color:#44645c}
 #dayCount{float:right;color:#12594d}
+#journeyPanel{padding:14px 16px;background:#e4f2ec;border-radius:14px;margin-bottom:14px}
+#journeyLabel{font-size:19px}
+#journeyMeter{width:100%;display:block;accent-color:#12594d;margin:6px 0}
+#journeyStart{font-size:13px}
+#journeyActions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#journeyActions button{flex:1 1 130px;white-space:normal}
+#day [hidden]{display:none}

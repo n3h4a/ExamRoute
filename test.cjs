@@ -64,6 +64,17 @@ assert.match(calendarText('LBS',trip),/DTSTART:20291231T173000Z/)
 assert.match(calendarText('LBS',trip),/DTEND:20291231T190000Z/)
 console.log('IST midnight crossover and calendar export passed')
 const {dayTiming}=require('./planner.js')
+const {journeyState}=require('./planner.js')
+{
+const start=departure(trip)
+const active={...trip,journey:{start,eta:start+70*60000}}
+assert.equal(journeyState(active,start+45*60000).minutes,25)
+assert.equal(dayTiming(active,start+45*60000,NaN).margin,20)
+assert.equal(journeyState(active,start+72*60000).arrived,false)
+active.journey.end=start+73*60000
+assert.equal(journeyState(active,start+90*60000).elapsed,73)
+assert.equal(dayTiming(active,start+90*60000,0).margin,17)
+}
 assert.equal(dayTiming(trip,departure(trip)-86400000,70).label,'1d 0h 0m to departure')
 assert.equal(dayTiming(trip,departure(trip),70).margin,20)
 assert.equal(dayTiming(trip,departure(trip),90).margin,0)

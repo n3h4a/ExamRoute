@@ -108,7 +108,8 @@ function setupGuide(plans,openPlan,format,openDay){
         button.onclick=()=>{byId('tool').close();openPlan(name)}
         body.append(button)
         if(plan.report){
-          const day=element('button','Exam day view')
+          const journey=journeyState(plan,Date.now())
+          const day=element('button',journey?.arrived?'Arrived · View journey':journey?'Resume journey':'Exam day view')
           day.onclick=()=>{byId('tool').close();openDay(name)}
           body.append(day)
         }
