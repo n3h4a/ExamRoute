@@ -75,27 +75,6 @@ function driverCard(name,address){
   }
   body.append(panel,download,element('p','Only the destination is shown. Your exam time and checklist stay private.'))
 }
-function correction(name){
-  const body=tool('Report a facility')
-  body.append(element('strong',name))
-  const form=document.createElement('form')
-  form.innerHTML='<label>Facility<select required><option value="">Choose a facility</option></select></label>'+
-    '<label>What did you observe?<select required><option value="">Choose one</option><option value="available">Available on my visit</option><option value="unavailable">Unavailable on my visit</option></select></label>'+
-    '<label>Date observed<input type="date" min="2020-01-01" required></label>'+
-    '<p>GitHub sign-in required. If you submit, your GitHub username, venue, observation and date will be public immediately. Keep the generated report unchanged. Never attach an admit card or personal details. Only reviewed reports appear in ExamRoute.</p>'+
-    '<button class="action">Review on GitHub ↗</button>'
-  const [topic,observation,date]=form.elements
-  for(const [code,label] of Object.entries(publicDirectory.facilities))topic.add(new Option(label,code))
-  const venue=venues.find(row=>row[0]===name)[9]
-  date.max=new Date(Date.now()+19800000).toISOString().slice(0,10)
-  form.onsubmit=e=>{
-    e.preventDefault()
-    const params=new URLSearchParams({title:'Facility · '+publicDirectory.facilities[topic.value]+' · '+name,
-      body:['EXAMROUTE1',venue,topic.value,observation.value,date.value].join('|')})
-    window.open('https://github.com/n3h4a/ExamRoute/issues/new?'+params,'_blank','noopener,noreferrer')
-  }
-  body.append(form)
-}
 function setupGuide(plans,openPlan,format){
   byId('myTrips').onclick=()=>{
     const body=tool('My trips')

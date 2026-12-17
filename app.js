@@ -78,7 +78,7 @@ function render(){
     return (!onlySaved||saved.has(name))&&(!locality||area===locality)&&(!kind||kind===group)
   })
   byId('count').textContent=list.length+(onlySaved?' saved':' listing'+(list.length===1?'':'s'))
-  byId('results').innerHTML=list.map(([name,area,type,url,note,,,campus,pins])=>
+  byId('results').innerHTML=list.map(([name,area,type,url,note,,,campus,pins,venueId])=>
     `<div class="card" data-id="${venues.findIndex(v=>v[0]===name)}">
       <details>
         <summary>${name}<small>${area}</small><em>${type}</em>${pins?'<em class="conflict">PIN conflict</em>':campus?'<em>Campus source</em>':''}</summary>
@@ -98,8 +98,8 @@ function render(){
           <div class="extras">
             <a href="tel:+917726010937">Call Jaipur city bus control room</a>
             <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('print shop near '+name+', '+area+', Jaipur')}">Printing nearby ↗</a>
-            <button class="report">Report a facility</button>
-            <a href="https://github.com/n3h4a/ExamRoute/issues/new?title=${encodeURIComponent('Check address or directions · '+name)}&body=${encodeURIComponent('Please check the venue address and directions. Public issue — never add personal details or admit cards.')}">Flag address (public) ↗</a>
+            <a class="report" target="_blank" rel="noopener noreferrer" href="${reportsOrigin}/?venue=${venueId}">Report a facility</a>
+            <a href="https://github.com/n3h4a/ExamRoute/issues/new?title=${encodeURIComponent('Check address · '+name)}&body=Please+review+the+address.+This+issue+is+public.+Do+not+include+personal+details.">Flag address (public GitHub issue)</a>
           </div>
           <small class="feedback" role="status"></small>
         </article>

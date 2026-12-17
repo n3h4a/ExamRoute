@@ -162,11 +162,10 @@ function initPlanner(){
     render()
   })
   byId('results').addEventListener('click',async e=>{
-    const button=e.target.closest('.share,.plan,.driver,.report')
+    const button=e.target.closest('.share,.plan,.driver')
     if(!button)return
     const card=button.closest('.card')
     const [name,area]=venues[card.dataset.id]
-    if(button.classList.contains('report'))return correction(name)
     if(button.classList.contains('driver'))return driverCard(name,area+', Jaipur')
     if(button.classList.contains('plan'))return openPlan(name)
     const link=location.protocol.startsWith('http')?location.href.split('#')[0]+'#'+slug(name):''
@@ -196,7 +195,7 @@ function initPlanner(){
     const body=tool('Privacy & device data')
     const clear=element('button','Clear saved centres and trips')
     body.append(element('p','Your saved centres, plans and checklists use browser storage. Anyone with access to this browser profile may read them. Never enter ID numbers or sensitive information.'),
-      element('p','GitHub hosts this site. Submitting an issue makes its contents and your GitHub username public. Loading a map sends the venue to Google.'),
+      element('p','GitHub hosts this site. Facility reports use ChatGPT sign-in on a separate site. The service stores a hashed account identifier. Only approved venue details, facility observations and dates appear publicly. Withdraw via My reports. Loading a map sends the venue to Google.'),
       element('p','Clearing this browser does not delete GitHub posts, exported files, calendar events or plans on other devices.'),clear)
     clear.onclick=()=>{
       if(!confirm('Delete all ExamRoute bookmarks, trips and checklist progress in this browser?'))return

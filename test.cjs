@@ -1,5 +1,5 @@
 const assert = require('node:assert/strict')
-const app = ['directory.js','app.js'].map(file=>require('node:fs').readFileSync(file,'utf8')).join('\n')
+const app = "const reportsOrigin='https://example.test';"+['directory.js','app.js'].map(file=>require('node:fs').readFileSync(file,'utf8')).join('\n')
 const fields = Object.create(null)
 const document = { getElementById(id){return fields[id] ??= {value:'',setAttribute(){}}} }
 const {search,route} = new Function('document',app+';return {search,route}')(document)

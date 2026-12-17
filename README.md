@@ -50,23 +50,19 @@ The Jaipur pilot includes 53 records grouped into 30 areas, including nearby tow
 - The delay slider holds the departure fixed. Remaining margin equals buffer minus extra travel. Adding the delay to the buffer moves departure earlier. Save to persist. The countdown refreshes roughly once per minute while open.
 - Show driver displays a Hindi and English request with the original address. The offline PNG is generated on the device. It contains no exam time. Do not put personal details in the centre name or address.
 - Directory directions pass the selected origin and travel mode to Google Maps. Availability depends on Google. The Jaipur city bus phone link comes from the [transport department](https://transport.rajasthan.gov.in/content/transportportal/en/jaipur-bus/contact-us/contact.html).
-- Report a facility opens a structured GitHub issue draft. Reports are public on submission. Check the observed date and relevance to other exams before approving. Never infer guaranteed locker availability from a single visit.
+- Report a facility uses a separate signed-in service. Address corrections are still public GitHub issues. Never share personal details.
 
 ## Community report moderation
 
-The website is read-only. Only a maintainer with access to this working copy and permission to publish to main can release a reviewed snapshot. Use Node 24 and authenticated GitHub CLI. No database credentials are shipped.
+[Report a visit](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/) · [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine) · [Owner dashboard](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/admin)
 
-1. Inspect the public issue. Treat all issue content as untrusted. Run `node data/database.cjs import 123` with the actual issue number. Only a fixed format, known venue, facility, availability choice and valid date are accepted. Import stores the issue number and observation locally, never the author's profile or arbitrary messages.
-2. Run `node data/database.cjs list`. Check the imported fields against the current issue. If there are edits, duplicates, unclear evidence or sensitive details, do not approve. Review independently. Decide with `node data/database.cjs approved 123` or `node data/database.cjs rejected 123`. To remove an approved observation use `node data/database.cjs withdrawn 123`. Editing or closing GitHub issues does not automatically change an imported record.
-3. Run `node data/database.cjs build` to regenerate directory.js. Bump the cache version in sw.js. Review the diff, run `node data/test.cjs`, `node test.cjs` and the browser tests, then publish the reviewed files. The local database and backups must never be committed.
+The GitHub Pages directory remains available without login. The separate reporting site uses Sites authentication and a Cloudflare D1 database. Reporters sign in with ChatGPT, choose a venue, facility, availability and observation date. No free text or document upload is accepted. The app stores a hashed site-specific identifier for account isolation, a submission date, status and review date. Hashing is pseudonymisation, not encryption. The platform handles authentication. Owner access is checked on every moderation request using the platform-provided identity and a server secret. Never deploy behind a proxy that accepts client-supplied identity headers.
 
-The SQLite file lives at .local/review.sqlite. It is ignored by Git, not encrypted by the app, and may be synced by the workspace provider. Keep restricted backups outside the repository. The released snapshot excludes issue IDs, raw text and moderation history. Historical public GitHub issues, commits and old offline copies may persist after withdrawal.
+The owner reviews pending records. Approve corroborated observations only. Reject unclear submissions and withdraw invalid approvals. The public summary omits profiles, account hashes and IDs. Each status has a latest observation date and latest approval date. Both positive and negative reports in 90 days produce a conflict. The browser refreshes when opened, reconnected or brought back to the foreground. No network means unknown. Withdrawals remove observations from the next public refresh and retain a nonpublic database record.
 
-Address evidence is separate from facilities. A source check date records a catalogue review, not an on-site visit. The latest observation date and its review date are displayed separately. Only the last 90 days count toward availability. Both positive and negative observations in that window produce a conflict. Older observations alone are out of date. No reports means unknown.
+The local SQLite catalogue is still built with node data/database.cjs build. Its old GitHub issue importer is a legacy utility. Live community observations are now read exclusively from D1. Keep the .local directory out of Git. Run node service/test.mjs for simulated role and data isolation tests using an in-memory database. The tests do not sign in to production.
 
-## Design references
-
-[CBSE’s locator announcement](https://www.cbse.gov.in/cbsenew/documents/Exam%20Centre%20Locator.pdf) describes route and venue identification. [StateGovtJobs](https://stategovtjobs.com/exam-centers) covers facilities and travel. ExamRoute focuses on what students can check and carry offline, including destinations missing from the directory.
+The service source is service/worker.mjs with schema service/0001.sql. The deployment build injects only the public ID-to-name map and facilities from directory.js in place of the CATALOG marker. Refresh the service when the venue or facility list changes. Bind D1 as DB, configure REVIEWER_EMAIL privately, and deploy via Sites. Never store credentials in source. Preserve existing migrations.
 
 ## Exam guides and evidence
 
