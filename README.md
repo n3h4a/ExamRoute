@@ -7,7 +7,7 @@ Open index.html in a browser. No packages, API keys or paid services required. R
 Try typing Sitapura. Two records remain. Select Jaipur Junction and expand each result. Compare the phase and gate before opening Maps.
 
 1. Each row of `venues` stores a name, address, evidence label, source link and optional caution. Only add trusted, reviewed records. The renderer currently assumes the data is safe HTML.
-2. `clean` removes punctuation and spaces. This lets JD match J.D. English letters and digits are supported. Hindi search still needs work.
+2. normalize converts common Hindi locality names and digits to their English equivalents. Try सीतापुरा गेट २. The alias list is limited. Standalone numbers must match a full number, so 17 won't match 302017.
 3. `search` keeps a venue only if every search word matches. It scans all rows, reasonable for ten venues. For a fixed query and similar row lengths the work grows linearly with the number of venues.
 4. `render` creates expandable results. `route` encodes the address and starting point for Google Maps. Maps decides the destination pin. ExamRoute does not verify it or track your location.
 

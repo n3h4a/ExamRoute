@@ -12,7 +12,7 @@
 <small>JAIPUR CENTRE GUIDE</small>
 <h1>Find your<br>exam centre.</h1>
 <label for="query">Search by venue, area or landmark</label>
-<input type="search" id="query" placeholder="Try Sitapura, JLN Marg or LBS">
+<input type="search" id="query" placeholder="Try सीतापुरा, JLN Marg or LBS">
 </section>
 <p>Match the full address and gate with your admit card. Listings include past exams. Map results can point to a different entrance.</p>
 <nav><b id="count" role="status"></b><select id="origin" aria-label="Start directions from"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></nav>
@@ -34,9 +34,32 @@ const venues=[
 ['MM Queens College','Near LIS School, Shipra Path, Mansarovar','ExamStay directory',directory+'MM+Queens+College+Jaipur'],
 ['Maharishi Arvind Institute of Engineering & Technology','Sector 7, Mansarovar','ExamStay directory',directory+'Maharishi+Arvind+Institute+Of+Engineering+%26+Technology']
 ]
-const clean=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+const aliases={
+  'सीतापुरा':'sitapura','जयपुर':'jaipur','गेट':'gate',
+  'मानसरोवर':'mansarovar','मालवीय':'malviya','नगर':'nagar','तिलक':'tilak',
+  'जवाहर':'jawahar','सर्किल':'circle','मार्ग':'marg','गोनेर':'goner',
+  'राजस्थान':'rajasthan','विश्वविद्यालय':'university','एलबीएस':'lbs',
+  'जेएलएन':'jln','कॉलेज':'college','स्कूल':'school','पूजा':'pooja'
+}
+function normalize(text){
+  return text.toLowerCase()
+    .replace(/[०-९]/g,d=>String(d.charCodeAt(0)-0x966))
+    .replace(/[\u0900-\u097f]+/g,w=>aliases[w]||w)
+    .replace(/\bgate\s*(?:no\.?\s*)?(\d+)\b/g,'gate $1')
+    .replace(/\bsita pura\b/g,'sitapura')
+}
+const clean=s=>s.replace(/[^\p{L}\p{N}]/gu,'')
 function search(q){
-  return venues.filter(([name,area])=>q.split(/\s+/).every(word=>clean(name+area+' Jaipur').includes(clean(word))))
+  const query=normalize(q)
+  const gate=query.match(/\bgate (\d+)\b/)
+  const terms=query.split(/\s+/).map(clean).filter(Boolean)
+  return venues.filter(([name,area])=>{
+    const text=normalize(name+' '+area+' Jaipur')
+    if(gate && text.match(/\bgate (\d+)\b/)?.[1]!==gate[1])return false
+    const letters=clean(text)
+    const numbers=text.match(/\d+/g)||[]
+    return terms.every(term=>/^\d+$/.test(term)?numbers.includes(term):letters.includes(term))
+  })
 }
 const byId=id=>document.getElementById(id)
 function route(name,area){
@@ -53,7 +76,11 @@ function render(){
 }
 byId('query').oninput=render
 byId('origin').onchange=()=>{
-  document.querySelectorAll('details').forEach((el,i)=>{const [name,area]=search(byId('query').value)[i];el.querySelector('.action').href=route(name,area)})
+  const list=search(byId('query').value)
+  document.querySelectorAll('details').forEach((el,i)=>{
+    const [name,area]=list[i]
+    el.querySelector('.action').href=route(name,area)
+  })
 }
 render()
 </script></html>
