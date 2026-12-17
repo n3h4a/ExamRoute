@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ExamRoute · Jaipur centre guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#143c37;font:16px/1.5 system-ui}main{max-width:940px;margin:auto;padding:22px 5%}header,summary,nav{display:flex;align-items:center;justify-content:space-between;gap:12px}header{font-size:21px;letter-spacing:-.6px}small,label{font-size:13px;letter-spacing:.2px}section{margin:24px 0;background:#104b43;color:white;border-radius:24px;padding:clamp(20px,5vw,46px);position:relative;overflow:hidden}svg{position:absolute;right:-25px;top:0;width:35%;opacity:.8}h1{font-size:clamp(30px,5vw,49px);line-height:1.07;letter-spacing:-1.7px;margin:12px 0 25px;position:relative}input,select,a.action{font:inherit;background:white;color:#143c37;border:1px solid #cad6ce;border-radius:12px;padding:13px;max-width:100%}input{position:relative;width:100%;margin-top:6px}nav{margin-bottom:14px}select{padding:9px;font-size:14px}details{background:white;border:1px solid #dedfd6;margin:10px 0;border-radius:16px;padding:0 18px}summary{cursor:pointer;padding:17px 0;font-weight:650;list-style:none}summary:after{content:'+';font-size:24px}details[open] summary:after{content:'−'}summary small{display:block;color:#586c67;font-weight:400;margin-top:4px}article{padding:0 0 20px;border-top:1px solid #eee}a{color:#08675b}a.action{display:inline-block;text-decoration:none;background:#12594d;color:white;margin:6px 6px 0 0;font-size:14px}footer{margin:22px 0;font-size:14px}mark{background:#ffe3be;color:#633807;border-radius:5px;padding:3px 6px;font-size:13px}#count{font-size:14px}
+</style>
+<main>
+<header><b>◉ ExamRoute</b><small>Jaipur · Rajasthan</small></header>
+<section>
+<svg viewBox="0 0 220 180" fill="none" stroke="#f7b68b" stroke-width="4" aria-hidden="true"><path d="M12 146h98q37 0 37-33t-37-33H86q-29 0-29-28t29-28h125" stroke-dasharray="6 7"/><circle cx="12" cy="146" r="8"/><path d="M147 105Q95 43 147 41Q199 43 147 105" fill="#f7b68b"/><circle cx="147" cy="64" r="9" fill="#104b43"/></svg>
+<small>JAIPUR CENTRE GUIDE</small>
+<h1>Find your<br>exam centre.</h1>
+<label for="query">Search by venue, area or landmark</label>
+<input type="search" id="query" placeholder="Try Sitapura, JLN Marg or LBS">
+</section>
+<p>Match the full address and gate with your admit card. Listings include past exams. Map results can point to a different entrance.</p>
+<nav><b id="count" role="status"></b><select id="origin" aria-label="Start directions from"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></nav>
+<div id="results"></div>
+<footer>Independent student project · Sources reviewed 17 Dec 2026. Bag storage, entry rules and bus timings are unconfirmed. Check your exam authority’s latest instructions. <a href="https://transport.rajasthan.gov.in/content/transportportal/en/jaipur-bus/contact-us/contact.html">Jaipur city bus enquiry</a></footer>
+</main>
+<script>
+const vm='https://vmou.ac.in/sites/default/files/2024-08-notices-temp/Examination.pdf'
+const directory='https://www.examstay.com/CenterDetails.php?center='
+const venues=[
+['iON Digital Zone iDZ Sitapura 2','Gate 2, SP-1013 B (i), Phase III, Sitapura Industrial Area','Candidate report','https://www.reddit.com/r/jaipur/comments/1qr4mxm/exam_center_query_pl_help_jaipur/','Check the centre number AND gate. Do not assume every Sitapura exam uses Gate 2.'],
+['Pooja Seva Shiksha Samiti Institute of College','IP Phase IV, Goner Road, Sitapura','ExamStay directory',directory+'Pooja+Seva+Shiksha+Samiti+Institute+Of+College','Check for Phase IV on your card. This is a different venue from iDZ.'],
+['LBS P.G. College','Tilak Nagar','VMOU archive',vm],
+['J.D. PG College','D-859, Siddharth Nagar, Sawai Gatore, behind NWR Railway Office, Malviya Nagar','VMOU archive',vm],
+['PG School of Commerce','University of Rajasthan, JLN Marg','VMOU archive',vm,'Check the department name before choosing a campus map result.'],
+['School of Humanities','University of Rajasthan','VMOU archive',vm,'Confirm the building with the university. A campus pin alone is insufficient.'],
+['VMOU Regional Centre','JLN Marg','VMOU archive',vm],
+['Prem Niketan Senior Secondary School','Jawahar Circle, 302017','JVBI January 2026','https://www.jvbi.ac.in/dde/pdf/exam/2025/DISTANCE_EXAM_CENTRE_CODE_LIST_JANUARY_2026.pdf'],
+['MM Queens College','Near LIS School, Shipra Path, Mansarovar','ExamStay directory',directory+'MM+Queens+College+Jaipur'],
+['Maharishi Arvind Institute of Engineering & Technology','Sector 7, Mansarovar','ExamStay directory',directory+'Maharishi+Arvind+Institute+Of+Engineering+%26+Technology']
+]
+const clean=s=>s.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+function search(q){
+  return venues.filter(([name,area])=>q.split(/\s+/).every(word=>clean(name+area+' Jaipur').includes(clean(word))))
+}
+const byId=id=>document.getElementById(id)
+function route(name,area){
+  const params=new URLSearchParams({api:1,destination:name+', '+area+', Jaipur, Rajasthan'})
+  if(byId('origin').value)params.set('origin',byId('origin').value+', Jaipur')
+  return 'https://www.google.com/maps/dir/?'+params
+}
+function render(){
+  const list=search(byId('query').value)
+  byId('count').textContent=list.length+' centre'+(list.length===1?'':'s')
+  byId('results').innerHTML=list.map(([name,area,type,url,note])=>
+    '<details><summary><span>'+name+'<small>'+area+'</small></span></summary><article><p><mark>'+type+'</mark> · <a href="'+url+'">View source</a></p><p>'+ (note||'Compare this listing with your current exam notice before travelling.')+'</p><a class="action" href="'+route(name,area)+'">Directions in Google Maps ↗</a></article></details>'
+  ).join('')||'<p>No matches in this ten-centre pilot. Try a shorter name or check the address supplied by your exam organiser.</p>'
+}
+byId('query').oninput=render
+byId('origin').onchange=()=>{
+  document.querySelectorAll('details').forEach((el,i)=>{const [name,area]=search(byId('query').value)[i];el.querySelector('.action').href=route(name,area)})
+}
+render()
+</script></html>

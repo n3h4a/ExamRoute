@@ -1,0 +1,19 @@
+const assert = require('node:assert/strict')
+const html = require('node:fs').readFileSync('index.html','utf8')
+const fields = Object.create(null)
+const document = { getElementById(id){return fields[id] ??= {value:''}} }
+const {search,route} = new Function('document',html.split('<script>')[1].split('</script>')[0]+';return {search,route}')(document)
+assert.equal(search('').length,10)
+assert.equal(search('sitapura').length,2)
+assert.equal(search('gate 2 sitapura').length,1)
+assert.equal(search('jd pg').length,1)
+assert.equal(search('jln marg').length,2)
+assert.equal(search('unknown').length,0)
+fields.origin.value = 'Jaipur Junction'
+for (const [name,area,,source] of search('')){
+  assert.equal(new URL(source).protocol,'https:')
+  const params = new URL(route(name,area)).searchParams
+  assert.ok(params.get('destination').startsWith(name+', '+area))
+  assert.ok(params.get('origin').includes('Jaipur Junction'))
+}
+console.log('Search, source URL format and route parameters passed')
