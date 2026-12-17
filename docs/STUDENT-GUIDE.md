@@ -39,3 +39,11 @@ Save a trip, then select **Another exam at this centre**. Only the saved travel 
 **My trips** groups upcoming trips, unfinished plans and past reporting times. Enter an expected finish to check for conflicts through the end of the exam. Without it, checks stop at reporting. Allow extra time to leave the building and reach your next departure point.
 
 **Export upcoming trips** creates one calendar file containing venue names, reporting details and a reminder 30 minutes before each departure. Import it and verify reminders in your calendar app. Changes in ExamRoute do not update imported events automatically.
+## Moving to another device
+
+1. Open **My trips → Back up or restore**. Enter a unique passphrase with at least 12 characters and download the encrypted file. Keep the passphrase separately. There is no reset service.
+2. Select the downloaded file, re-enter the passphrase and choose **Preview restore** to check it opens. On the original device you should see existing trips skipped.
+3. Transfer the file privately. On the new device open ExamRoute and preview it again. Check the list before choosing **Restore new items**. The app skips matching trip IDs and matching venue/time pairs, even if checklist progress differs. Compare skipped trips manually.
+4. Verify your saved centres, times and checklists before clearing the old device. This is a snapshot. Make another backup after changes.
+
+The file includes manual addresses. The app encrypts the exported file with AES-GCM and derives the key from the passphrase using PBKDF2-SHA256. Local browser storage remains readable by anyone using your browser profile. Card images, reports, sign-in information and consent settings are excluded. Imports support up to 2 MB and 1,000 trips. Files with incompatible venue names or unsupported exam options are rejected.

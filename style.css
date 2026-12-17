@@ -166,3 +166,11 @@ textarea{padding:13px;background:#fff;border:1px solid #abbfb9;border-radius:12p
 #clashes p,.tripRow strong{display:block;background:#fff0d6;color:#823610;padding:9px 12px;border-radius:10px;margin:8px 0;font-size:14px}
 #another{margin:14px 0;background:#10483f;color:#fff;white-space:normal}
 #toolBody h3{font-size:15px;color:#10483f;margin:20px 0 8px}
+#vault{overflow-wrap:anywhere}
+#vault label{display:block;font-weight:700;margin-top:14px}
+#vault input{display:block;width:100%;margin:8px 0 12px;font-size:16px;border-radius:10px}
+#vault hr{border:0;border-top:1px solid #c6d6cc;margin:22px 0}
+#vault button{white-space:normal;width:100%}
+#backupStatus{font-weight:700;color:#10483f}
+#restoreSummary small{display:block;padding:6px 0}
+#restoreSummary p{padding:9px;border-radius:8px;background:#eef5f0}

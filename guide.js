@@ -111,7 +111,9 @@ function setupGuide(plans,openPlan,format){
     }
     const create=element('button','＋ Add your own centre')
     create.onclick=()=>byId('custom').click()
-    body.append(create)
+    const backup=element('button','Back up or restore')
+    backup.onclick=()=>byId('backup').click()
+    body.append(create,backup)
   }
   byId('custom').onclick=()=>{
     const body=tool('Add your own centre')

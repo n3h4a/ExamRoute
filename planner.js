@@ -237,6 +237,7 @@ function initPlanner(){
     row.scrollIntoView({block:'center'})
   }
   setupGuide(plans,openPlan,format)
+  setupBackup(plans,key,()=>{upcoming();render()})
   setupReader((name,time)=>{
     if(!time)return openPlan(name)
     const existing=[...plans].find(([id,p])=>!p.privateAddress&&(p.venue||id)===name&&p.report===time)
