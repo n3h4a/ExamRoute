@@ -103,7 +103,8 @@ function setupGuide(plans,openPlan,format){
     for(const [name,plan] of entries){
       const button=element('button',name)
       button.className='tripRow'
-      button.append(element('small',(plan.report?'Leave by '+format(departure(plan))+' IST':'Time not set')+' · '+plan.done.length+'/4 checks'))
+      const exam=examGuides.get(plan.exam)
+      button.append(element('small',(exam?exam[0]+' · ':'')+(plan.report?'Leave by '+format(departure(plan))+' IST':'Time not set')+' · '+plan.done.length+'/'+(exam?6:4)+' checks'))
       button.onclick=()=>{byId('tool').close();openPlan(name)}
       body.append(button)
     }
@@ -148,6 +149,7 @@ function setupGuide(plans,openPlan,format){
       const reference=identifiers(address.textContent)
       const entered=identifiers(input.value)
       results.replaceChildren()
+      if(venues[select.value][8])results.append(element('p',venues[select.value][4]))
       for(const key of Object.keys(reference)){
         const a=reference[key], b=entered[key]
         if(!a&&!b)continue

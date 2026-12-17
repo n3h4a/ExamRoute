@@ -1,4 +1,16 @@
 *{box-sizing:border-box}
+#examHub{background:#fff;border:1px solid #d5dfd8;padding:14px 17px;border-radius:16px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
+#examHub label{font-weight:700;font-size:16px}
+#examChoice{flex:1;min-width:0;margin:0}
+#tripExam{display:block;margin:6px 0 12px;width:100%}
+#examHelp:not(:empty),#tripGuide:not(:empty),.examEvidence:not(:empty){flex-basis:100%;background:#eaf4ef;padding:12px 15px;border-radius:12px;font-size:14px;margin-bottom:10px}
+#examHelp:empty,#tripGuide:empty{display:none}
+#examHelp ul{padding-left:20px;margin:9px 0}
+#examHelp strong{font-size:13px}
+#examHelp button{display:block;margin-top:10px}
+#tripGuide p{margin:5px 0}
+main .conflict{color:#853a17;background:#ffe2cc;border-radius:7px;padding:6px;margin-left:5px}
+@media(max-width:600px){#examChoice{flex-basis:100%}}
 body{margin:0;background:#f6f6f0;color:#133e38;font:16px/1.5 system-ui}
 main{width:min(92%,890px);margin:auto;padding:20px 0}
 header,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}

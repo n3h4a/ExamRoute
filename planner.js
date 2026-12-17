@@ -47,7 +47,7 @@ function initPlanner(){
     title.textContent='Leave by '+format(departure(plan))+' IST'
     const remaining=Math.ceil((departure(plan)-Date.now())/60000)
     const meta=document.createElement('small')
-    meta.textContent=(remaining>0?Math.floor(remaining/60)+'h '+remaining%60+'m until departure':'Departure time reached')+' · '+plan.done.length+'/'+tasks.length+' checks'
+    meta.textContent=(remaining>0?Math.floor(remaining/60)+'h '+remaining%60+'m until departure':'Departure time reached')+' · '+plan.done.length+'/'+(tasks.length+(examGuides.has(plan.exam)?2:0))+' checks'
     box.replaceChildren(open,title,document.createElement('br'),name,document.createElement('br'),meta)
   }
   function persist(message){
@@ -93,26 +93,40 @@ function initPlanner(){
     byId('driver').onclick=()=>driverCard(name,address)
     byId('delay').value=15
     fields.forEach(f=>byId(f).value=plan[f])
-    byId('tasks').replaceChildren(...tasks.map((text,i)=>{
-      const label=document.createElement('label')
-      const input=document.createElement('input')
-      input.type='checkbox'
-      input.checked=plan.done.includes(i)
-      label.append(input,text)
-      return label
-    }))
-    progress()
+    byId('tripExam').value=plan.exam??byId('examChoice').value
+    showTasks(plan.done)
     preview()
     if(!dialog.open)dialog.showModal()
     dialog.scrollTop=0
   }
+  function showTasks(done){
+    const id=byId('tripExam').value
+    const row=privateAddress?null:venues.find(v=>v[0]===current)
+    guidePanel(byId('tripGuide'),id)
+    const message=evidence(id,row)|| (row?.[8]?row[4]:'')
+    if(message)byId('tripGuide').append(element('p',message))
+    const all=tasks.concat(examGuides.get(id)?.slice(2)||[])
+    byId('tasks').replaceChildren(...all.map((text,i)=>{
+      const label=document.createElement('label')
+      const input=document.createElement('input')
+      input.type='checkbox'
+      input.checked=done.includes(i)
+      label.append(input,text)
+      return label
+    }))
+    progress()
+  }
+  byId('tripExam').onchange=()=>{
+    showTasks(progress().filter(i=>i<tasks.length))
+    byId('planStatus').textContent='Save your trip to keep this exam choice.'
+  }
   function progress(){
     const done=[...byId('tasks').children].flatMap((label,i)=>label.firstChild.checked?[i]:[])
-    byId('progress').textContent=done.length+' / '+tasks.length
+    byId('progress').textContent=done.length+' / '+byId('tasks').childElementCount
     return done
   }
   byId('tasks').onchange=()=>{
-    plans.set(current,{...plans.get(current)||{report:'',travel:'',buffer:'30'},privateAddress,done:progress()})
+    plans.set(current,{...plans.get(current)||{report:'',travel:'',buffer:'30'},exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Checklist updated. Use Save trip to keep time changes.')
   }
   form.oninput=preview
@@ -122,7 +136,7 @@ function initPlanner(){
       byId('planStatus').textContent='Choose a future reporting time.'
       return
     }
-    plans.set(current,{...read(),privateAddress,done:progress()})
+    plans.set(current,{...read(),exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Trip and checklist saved on this device.')
   }
   byId('clearPlan').onclick=()=>{

@@ -27,9 +27,14 @@
 <label for="query">Venue, locality, PIN or Uniraj college code</label>
 <input type="search" id="query" placeholder="Try कूकस, SKIT or 302022">
 <div class="chips"><button>Sitapura</button><button>Mansarovar</button><button>Kukas</button><button>All centres</button></div>
-<div class="filters"><select id="locality" aria-label="Filter by Jaipur area"></select><select id="kind" aria-label="Filter by listing type"><option value="">All sources</option><option value="rtu">RTU exam venues</option><option value="ru">Uniraj exam colleges</option><option value="other">Other listings</option></select></div>
+<div class="filters"><select id="locality" aria-label="Filter by Jaipur area"></select><select id="kind" aria-label="Filter by listing type"><option value="">All sources</option><option value="rtu">RTU exam venues</option><option value="ru">Uniraj exam colleges</option><option value="rrb">RRB archive</option><option value="vm">VMOU archive</option><option value="other">Other listings</option></select></div>
 <small id="coverage"></small>
 </section>
+<div id="examHub">
+<label for="examChoice">Which exam are you taking?</label>
+<select id="examChoice"></select>
+<div id="examHelp" aria-live="polite"></div>
+</div>
 <div class="tools"><button id="compare">Compare with admit card <span>Check gate, phase and PIN</span></button><button id="custom">＋ Add your own centre <span>Plan from any Indian address</span></button></div>
 <aside>Check your admit card. Past listings and map results may show a different gate.</aside>
 <nav><b id="count" role="status"></b><div class="actions"><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label><select id="mode" aria-label="Travel mode"><option value="">Best route</option><option value="transit">Public transit</option><option value="walking">Walk</option><option value="driving">Drive</option></select></div></nav>
@@ -40,6 +45,8 @@
 <p id="address"></p>
 <button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
 <form id="timing">
+<label>Exam guide<select id="tripExam"></select></label>
+<div id="tripGuide"></div>
 <label>Reporting date and time on your admit card
 <input id="report" required type="datetime-local" min="2025-01-01T00:00" max="2100-12-31T23:59"></label>
 <div class="pair">
@@ -76,9 +83,9 @@
 const vm='https://vmou.ac.in/sites/default/files/2024-08-notices-temp/Examination.pdf'
 const directory='https://www.examstay.com/CenterDetails.php?center='
 const venues=[
-['iON Digital Zone iDZ Sitapura 2','Gate 2, SP-1013 B (i), Phase III, Sitapura Industrial Area','Candidate report','https://www.reddit.com/r/jaipur/comments/1qr4mxm/exam_center_query_pl_help_jaipur/','Check the centre number AND gate. Do not assume every Sitapura exam uses Gate 2.'],
+['iON Digital Zone iDZ Sitapura 2','Gate 2, SP-1013 B (i), Phase III, Sitapura Industrial Area, 302022','RRB Ajmer · Dec 2025','https://rrbajmer.gov.in/Upload_PDF/Notice%20dated%2021122025-639019415373193197.pdf#page=1','RRB named Gate 2 and centre code 41683 for an affected shift on 21 Dec 2025. Confirm your own gate and shift.',null,'41683'],
 ['Pooja Seva Shiksha Samiti Institute of College','IP Phase IV, Goner Road, Sitapura','ExamStay directory',directory+'Pooja+Seva+Shiksha+Samiti+Institute+Of+College','Check for Phase IV on your card. This is a different venue from iDZ.'],
-['LBS P.G. College','Tilak Nagar','VMOU archive',vm],
+['LBS P.G. College','Devi Shankar Tiwari Marg, Tilak Nagar, near Raja Park, 302004','VMOU archive',vm,null,null,'448','https://lbscollege.com/contact'],
 ['J.D. PG College','D-859, Siddharth Nagar, Sawai Gatore, behind NWR Railway Office, Malviya Nagar','VMOU archive',vm],
 ['PG School of Commerce','University of Rajasthan, JLN Marg','VMOU archive',vm,'Check the department name before choosing a campus map result.'],
 ['School of Humanities','University of Rajasthan','VMOU archive',vm,'Confirm the building with the university. A campus pin alone is insufficient.'],
@@ -99,17 +106,35 @@ const engineering=[
  ['Global Institute of Technology','Sitapura','ITS-1, IT Park, EPIP, 302022','GIT'],
  ['Aayojan School of Architecture','Sitapura','ISI-4, RIICO Institutional Area, 302022','ASA'],
  ['Poornima Institute of Engineering & Technology','Sitapura','ISI-2, Goner Road, RIICO Industrial Area','PIET'],
- ['Jaipur Engineering College & Research Centre','Sitapura','Shri Ram Ki Nangal, via Vatika, Tonk Road, 303905','JECRC'],
+ ['Jaipur Engineering College & Research Centre','Sitapura','Shri Ram Ki Nangal, Tonk Road','JECRC'],
  ['Swami Keshwanand Institute of Technology, Management & Gramothan','Jagatpura','Ramnagaria, 302025','SKIT'],
  ['Yagyavalkya Institute of Technology','Sitapura','IP-1, Phase IV, YIT Lane, opposite Chokhi Dhani, Tonk Road, 302022','YIT'],
- ['Arya College of Engineering & IT','Kukas','SP-42, Industrial Area, Delhi Road, 303101','ACEIT Information Technology'],
+ ['Arya College of Engineering & IT','Kukas','SP-42, Industrial Area, Delhi Road','ACEIT Information Technology'],
  ['Shankara Institute of Technology','Kukas','SP-44, RIICO Industrial Area, Delhi Road, 303101','SIT'],
- ['Jaipur Engineering College','Kukas','SP-43, RIICO Industrial Area, 303101','JEC'],
+ ['Jaipur Engineering College','Kukas','SP-43, RIICO Industrial Area','JEC'],
  ['Arya Institute of Engineering & Technology','Kukas','SP-40, Industrial Area, Delhi Road, 303101','AIET'],
  ['Rajasthan Institute of Engineering & Technology','Bhankrota','Ajmer Road, 302026','RIET']
 ]
+const campuses={
+  CIITM:'https://compucom.ac.in/contact-us.php',
+  AICE:'https://anandice.ac.in/contact-us/',
+  PCE:'https://www.poornima.org/contact-us/',
+  PIET:'https://www.piet.poornima.org/PIET_NAAC_SSR/NAAC/NAAC_Second_Cycle.pdf#page=13',
+  GIT:'https://gitjaipur.com/wp-content/uploads/2023/03/AQAR-2021-22.pdf#page=6',
+  ASA:'https://www.aayojan.edu.in/contact-us/',
+  JECRC:'https://jecrcfoundation.com/contact-us/',
+  SKIT:'https://www.skit.ac.in/images/appliedsciences-flies/REPORT_Induction__Program__Session_2023-24.pdf#page=11',
+  ACEIT:'https://www.aryacollege.in/contact-us/',
+  JEC:'https://www.jeckukas.org.in/brocher.pdf#page=1',
+  RIET:'https://www.rietjaipur.ac.in/wp-content/uploads/2025/03/GRIEVANCE-REDRESSAL-COMMITTEE.pdf#page=1'
+}
+const pinConflicts={JECRC:['303905','302022'],ACEIT:['303101','302028'],JEC:['303101','302028']}
 for(const [name,area,address,alias] of engineering){
-  venues.push([name,area+', '+address,'RTU · 2026–27',rtu,'BTech / BArch odd semester listing. Confirm the campus and building on your admit card.',area,alias])
+  const key=alias.split(' ')[0]
+  const pins=pinConflicts[key]
+  const note=pins?'PIN conflict. RTU lists '+pins[0]+' and the campus lists '+pins[1]+'. Both PINs are omitted from directions. Confirm with the exam authority before travelling.':
+    'BTech / BArch odd semester listing. Confirm the campus and building on your admit card.'
+  venues.push([name,area+', '+address,'RTU · 2026–27',rtu,note,area,alias,campuses[key],pins])
 }
 // The university groups colleges by exam area. Use named localities rather than
 // treating the university's administrative group as a street address.
@@ -179,8 +204,8 @@ function search(q){
   const query=normalize(q)
   const gate=query.match(/\bgate (\d+)\b/)
   const terms=query.split(/\s+/).map(clean).filter(Boolean)
-  return venues.filter(([name,area,,,,locality,alias])=>{
-    const text=normalize([name,area,locality,alias,'Jaipur'].join(' '))
+  return venues.filter(([name,area,,,,locality,alias,,pins])=>{
+    const text=normalize([name,area,locality,alias,...(pins||[]),'Jaipur'].join(' '))
     if(gate && text.match(/\bgate (\d+)\b/)?.[1]!==gate[1])return false
     const letters=clean(text)
     const numbers=text.match(/\d+/g)||[]
@@ -223,18 +248,19 @@ function render(){
   const locality=byId('locality').value
   const kind=byId('kind').value
   const list=search(byId('query').value).filter(([name,,,url,,area])=>{
-    const group=url===ru?'ru':url===rtu?'rtu':'other'
+    const group=url===ru?'ru':url===rtu?'rtu':url===vm?'vm':url.includes('rrbajmer.gov.in')?'rrb':'other'
     return (!onlySaved||saved.has(name))&&(!locality||area===locality)&&(!kind||kind===group)
   })
   byId('count').textContent=list.length+(onlySaved?' saved':' listing'+(list.length===1?'':'s'))
-  byId('results').innerHTML=list.map(([name,area,type,url,note,,,campus])=>
+  byId('results').innerHTML=list.map(([name,area,type,url,note,,,campus,pins])=>
     `<div class="card" data-id="${venues.findIndex(v=>v[0]===name)}">
       <details>
-        <summary>${name}<small>${area}</small><em>${type}</em></summary>
+        <summary>${name}<small>${area}</small><em>${type}</em>${pins?'<em class="conflict">PIN conflict</em>':campus?'<em>Campus source</em>':''}</summary>
         <article>
           <a href="${url}">${type} ↗</a>
           ${campus?'<a class="campus" href="'+campus+'">Campus address ↗</a>':''}
-          <p>${note||'Compare this listing with your current exam notice before travelling.'}</p>
+          <p class="${pins?'conflict':''}">${note||'Compare this listing with your current exam notice before travelling.'}</p>
+          <div class="examEvidence"></div>
           <div class="actions">
             <button class="plan action">Plan trip</button>
             <button class="driver">Show driver</button>
@@ -254,6 +280,7 @@ function render(){
       <button class="bookmark" aria-label="Save ${name}" aria-pressed="${saved.has(name)}">${saved.has(name)?'Saved':'Save'}</button>
     </div>`
   ).join('')||'<p>'+(onlySaved&&!saved.size?'No saved centres yet. Tap Save beside a venue.':'No matches. Check your filters or add your own centre above.')+'</p><button class="reset">Show all centres</button>'
+  if(typeof refreshEvidence==='function')refreshEvidence()
 }
 byId('locality').onchange=byId('kind').onchange=render
 byId('saved').onclick=()=>{
@@ -312,4 +339,5 @@ byId('results').onclick=event=>{
 render()
 </script>
 <script src="guide.js"></script>
+<script src="exams.js"></script>
 <script src="planner.js"></script></html>

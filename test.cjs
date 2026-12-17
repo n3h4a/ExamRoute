@@ -14,6 +14,13 @@ assert.equal(search('GIT').length,1)
 assert.equal(search('SKIT जगतपुरा').length,1)
 assert.equal(search('४२३')[0][0],'Biyani Girls College')
 assert.equal(search('303101').length,4)
+assert.equal(search('41683')[0][0],'iON Digital Zone iDZ Sitapura 2')
+for(const row of search('').filter(row=>row[8])){
+  for(const pin of row[8]){
+    assert(search(pin).includes(row))
+    assert(!route(...row).includes(pin))
+  }
+}
 assert.equal(search('gate 2 sitapura').length,1)
 assert.equal(search('jd pg').length,1)
 assert.equal(search('jln marg').length,3)

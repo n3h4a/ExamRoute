@@ -55,3 +55,13 @@ The Jaipur pilot includes 53 records grouped into 30 areas, including nearby tow
 ## Design references
 
 [CBSE’s locator announcement](https://www.cbse.gov.in/cbsenew/documents/Exam%20Centre%20Locator.pdf) describes route and venue identification. [StateGovtJobs](https://stategovtjobs.com/exam-centers) covers facilities and travel. ExamRoute focuses on what students can check and carry offline, including destinations missing from the directory.
+
+## Exam guides and evidence
+
+Choose an exam on the home screen to see its authority portal and preparation prompts. Sixteen named guides and a general fallback are included. Changing the guide inside a saved trip resets the two exam-specific checklist items. The four general checks are preserved. Selecting a guide never assigns a venue. Private trip labels and exam selections are not included in public centre links.
+
+ExamRoute distinguishes three facts. A campus publishes an address, an authority names a venue for a specific session, and a candidate receives an assignment. Only the candidate’s current exam documents establish the last one. The RTU table covers a specific semester, the Uniraj list identifies colleges, the VMOU archive is historical and the RRB Ajmer notice concerns a December 2025 shift. Other exam guides offer preparation help without implying confirmed centres.
+
+Seventeen records have supplemental campus links. The PINs for JECRC, Arya College of Engineering and IT, and Jaipur Engineering College differ between RTU and institutional sources. Both values remain searchable but neither is passed into map queries. Physical gates, accessibility, travel times and storage have not been verified in person.
+
+For updates, compare the official session notice and campus page before changing addresses. Keep date and source labels explicit. Review annual portals such as GATE 2027 each cycle, increment the service worker cache version and run both test suites.
