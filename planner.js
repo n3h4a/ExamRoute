@@ -2,16 +2,44 @@
 function departure({report, travel, buffer}){
   return Date.parse(report+':00+05:30')-(Number(travel)+Number(buffer))*60000
 }
+function endTime(plan){
+  return Date.parse((plan.finish||plan.report)+':00+05:30')
+}
+function overlaps(id,plan,plans){
+  return [...plans].filter(([key,p])=>key!==id&&departure(p)<endTime(plan)&&departure(plan)<endTime(p))
+    .map(([key,p])=>(p.venue||key)+' · '+p.report.replace('T',' ')+' IST')
+}
 function calendarText(name,plan){
+  return agendaText([[name,plan]])
+}
+function agendaText(entries){
   const stamp=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').slice(0,15)+'Z'
-  const start=stamp(departure(plan))
-  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ExamRoute//Jaipur//EN','BEGIN:VEVENT',
-    'UID:'+start+'-'+slug(name)+'@examroute','DTSTAMP:'+stamp(Date.now()),
-    'DTSTART:'+start,'DTEND:'+stamp(Date.parse(plan.report+':00+05:30')),
-    'SUMMARY:Leave for '+name.replace(/[\\;,]/g,c=>'\\'+c).replace(/[\r\n]+/g,' '),'END:VEVENT','END:VCALENDAR',''].join('\r\n')
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ExamRoute//Jaipur//EN']
+  for(const [id,plan] of entries){
+    if(!Number.isFinite(departure(plan)))continue
+    const start=stamp(departure(plan))
+    const name=(plan.venue||id).replace(/[\\;,]/g,c=>'\\'+c).replace(/[\r\n]+/g,' ')
+    const hash=Array.from(id).reduce((h,c)=>Math.imul(h^c.codePointAt(0),16777619)>>>0,2166136261)
+    lines.push('BEGIN:VEVENT','UID:'+start+'-'+hash+'@examroute','DTSTAMP:'+stamp(Date.now()),
+      'DTSTART:'+start,'DTEND:'+stamp(endTime(plan)),
+      'SUMMARY:Leave for '+name,'DESCRIPTION:Report by '+plan.report.replace('T',' ')+' IST',
+      'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:Leave in 30 minutes',
+      'END:VALARM','END:VEVENT')
+  }
+  const encoder=new TextEncoder()
+  return lines.concat('END:VCALENDAR','').map(line=>{
+    let folded='',length=0
+    for(const c of line){
+      const bytes=encoder.encode(c).length
+      if(length+bytes>75){folded+='\r\n ';length=1}
+      length+=bytes
+      folded+=c
+    }
+    return folded
+  }).join('\r\n')
 }
 function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
-if(typeof module!=='undefined')module.exports={departure,calendarText}
+if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps}
 else initPlanner()
 
 function initPlanner(){
@@ -24,12 +52,12 @@ function initPlanner(){
   const format=ms=>new Date(ms).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',weekday:'short',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})
   const dialog=byId('planner')
   const form=byId('timing')
-  const fields=['report','travel','buffer']
+  const fields=['report','finish','travel','buffer']
   const read=()=>Object.fromEntries(fields.map(f=>[f,byId(f).value]))
-  let current
+  let current,tripKey
   try{
     for(const [name,plan] of JSON.parse(localStorage.getItem(key)||'[]')){
-      if((venues.some(v=>v[0]===name)||typeof plan.privateAddress==='string')&&
+      if((venues.some(v=>v[0]===(plan.venue||name))||typeof plan.privateAddress==='string')&&
          (plan.report===''||Number.isFinite(departure(plan)))&&Array.isArray(plan.done))plans.set(name,plan)
     }
   }catch{byId('notice').textContent='Could not restore trip plans.'}
@@ -48,23 +76,31 @@ function initPlanner(){
     const remaining=Math.ceil((departure(plan)-Date.now())/60000)
     const meta=document.createElement('small')
     meta.textContent=(remaining>0?Math.floor(remaining/60)+'h '+remaining%60+'m until departure':'Departure time reached')+' · '+plan.done.length+'/'+(tasks.length+(examGuides.has(plan.exam)?2:0))+' checks'
-    box.replaceChildren(open,title,document.createElement('br'),name,document.createElement('br'),meta)
+    box.replaceChildren(open,title,document.createElement('br'),plan.venue||name,document.createElement('br'),meta)
   }
   function persist(message){
     try{
       localStorage.setItem(key,JSON.stringify([...plans]))
       byId('planStatus').textContent=message
     }catch{byId('planStatus').textContent='Device storage unavailable. Changes last only until reload.'}
+    byId('another').hidden=!plans.has(tripKey)
     upcoming()
   }
   function preview(){
-    const time=departure(read())
+    const draft=read()
+    byId('finish').setCustomValidity(draft.finish && draft.finish<=draft.report?'Finish must be after reporting.':'')
+    const time=departure(draft)
     const valid=form.checkValidity()&&Number.isFinite(time)
     byId('leave').textContent=valid?'Leave by '+format(time)+' IST'+(time<=Date.now()?' · Departure time has passed':''):'Enter the reporting time and journey duration.'
     byId('calendar').disabled=!valid
     byId('printPlan').disabled=!valid
     byId('scenario').hidden=!valid
-    if(valid)updateScenario()
+    byId('clashes').replaceChildren()
+    if(valid){
+      updateScenario()
+      for(const other of overlaps(tripKey,draft,plans))
+        byId('clashes').append(element('p','Schedule overlap with '+other+'. Check your travel and exam times.'))
+    }
     byId('planStatus').textContent=''
   }
   function updateScenario(){
@@ -83,16 +119,18 @@ function initPlanner(){
     preview()
   }
   let privateAddress
-  function openPlan(name,customAddress){
-    current=name
-    const plan=plans.get(name)||{report:'',travel:'',buffer:'30',done:[]}
+  function openPlan(id,customAddress,fresh){
+    tripKey=id
+    const plan=plans.get(id)||fresh||{report:'',travel:'',buffer:'30',done:[]}
+    const name=current=plan.venue||id
+    byId('another').hidden=!plans.has(id)
     byId('planHeading').textContent=name
     privateAddress=customAddress||plan.privateAddress
     const address=privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'
     byId('address').textContent=address+'. Confirm the entrance on your admit card.'
     byId('driver').onclick=()=>driverCard(name,address)
     byId('delay').value=15
-    fields.forEach(f=>byId(f).value=plan[f])
+    fields.forEach(f=>byId(f).value=plan[f]||'')
     byId('tripExam').value=plan.exam??byId('examChoice').value
     showTasks(plan.done)
     preview()
@@ -126,7 +164,7 @@ function initPlanner(){
     return done
   }
   byId('tasks').onchange=()=>{
-    plans.set(current,{...plans.get(current)||{report:'',travel:'',buffer:'30'},exam:byId('tripExam').value,privateAddress,done:progress()})
+    plans.set(tripKey,{...plans.get(tripKey)||{report:'',travel:'',buffer:'30'},venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Checklist updated. Use Save trip to keep time changes.')
   }
   form.oninput=preview
@@ -136,20 +174,27 @@ function initPlanner(){
       byId('planStatus').textContent='Choose a future reporting time.'
       return
     }
-    plans.set(current,{...read(),exam:byId('tripExam').value,privateAddress,done:progress()})
+    plans.set(tripKey,{...read(),venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Trip and checklist saved on this device.')
     if(!privateAddress)recordActivity('plan',venues.find(v=>v[0]===current)[9])
   }
+  byId('another').onclick=()=>{
+    const stored=plans.get(tripKey)
+    openPlan('trip-'+crypto.randomUUID(),privateAddress,{
+      venue:current,report:'',travel:stored.travel,buffer:stored.buffer,done:[]
+    })
+    byId('planStatus').textContent='New exam. Travel and buffer copied from the saved trip.'
+  }
   byId('clearPlan').onclick=()=>{
-    if(confirm('Clear the timing and checklist for this centre?')){
-      plans.delete(current)
-      openPlan(current,privateAddress)
+    if(confirm('Clear the timing and checklist for this trip?')){
+      plans.delete(tripKey)
+      dialog.close()
       persist('Plan cleared.')
     }
   }
   byId('calendar').onclick=()=>{
     const link=document.createElement('a')
-    link.href=URL.createObjectURL(new Blob([calendarText(current,read())],{type:'text/calendar'}))
+    link.href=URL.createObjectURL(new Blob([agendaText([[tripKey,{...read(),venue:current}]])],{type:'text/calendar'}))
     link.download='examroute.ics'
     link.click()
     setTimeout(()=>URL.revokeObjectURL(link.href),10000)
@@ -193,11 +238,12 @@ function initPlanner(){
   }
   setupGuide(plans,openPlan,format)
   setupReader((name,time)=>{
-    openPlan(name)
-    if(time && !plans.has(name)){
-      byId('report').value=time
-      preview()
-    }
+    if(!time)return openPlan(name)
+    const existing=[...plans].find(([id,p])=>!p.privateAddress&&(p.venue||id)===name&&p.report===time)
+    if(existing)return openPlan(existing[0])
+    const id=plans.has(name)?'trip-'+crypto.randomUUID():name
+    openPlan(id,null,{venue:name,report:time,travel:'',buffer:'30',done:[]})
+    byId('planStatus').textContent='New trip from card. Check the date and time before saving.'
   })
   byId('privacy').onclick=()=>{
     const body=tool('Privacy & device data')

@@ -66,12 +66,14 @@
 <div id="tripGuide"></div>
 <label>Reporting date and time on your admit card
 <input id="report" required type="datetime-local" min="2025-01-01T00:00" max="2100-12-31T23:59"></label>
+<label>Expected exam finish · optional (IST)<input id="finish" type="datetime-local" max="2100-12-31T23:59"></label>
 <div class="pair">
 <label>Travel (minutes)<input id="travel" type="number" min="1" max="2880" required></label>
 <label>Extra time (min)<input id="buffer" type="number" min="0" max="720" required></label>
 </div>
-<p class="hint">Enter your own travel estimate. Include the walk to the gate. No live traffic or alarms.</p>
+<p class="hint">Include the walk to the gate. Overlap checks run from departure until finish, or reporting if finish is blank. Calendar reminders require import. No live traffic.</p>
 <output id="leave"></output>
+<div id="clashes" role="status"></div>
 <div id="scenario" hidden>
 <label for="delay">What if travel takes <b id="delayLabel"></b> longer?</label>
 <input type="range" min="0" max="120" step="5" value="15" id="delay">
@@ -84,6 +86,7 @@
 <div class="actions"><button id="calendar">Add to calendar</button><button id="printPlan">Print / PDF</button></div>
 <h3>Before you leave <span id="progress"></span></h3>
 <div id="tasks"></div>
+<button id="another" hidden>＋ Another exam at this centre</button>
 <button id="clearPlan">Clear this plan</button>
 </dialog>
 <dialog id="tool" aria-labelledby="toolTitle">

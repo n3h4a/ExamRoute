@@ -163,3 +163,6 @@ textarea{padding:13px;background:#fff;border:1px solid #abbfb9;border-radius:12p
 #matches button{display:block;margin-top:12px;background:#10483f;color:white;white-space:normal}
 #matches .mismatch{color:#932913;font-weight:700}
 #scanStatus{color:#105346;font-weight:600}
+#clashes p,.tripRow strong{display:block;background:#fff0d6;color:#823610;padding:9px 12px;border-radius:10px;margin:8px 0;font-size:14px}
+#another{margin:14px 0;background:#10483f;color:#fff;white-space:normal}
+#toolBody h3{font-size:15px;color:#10483f;margin:20px 0 8px}

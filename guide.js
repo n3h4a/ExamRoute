@@ -80,13 +80,34 @@ function setupGuide(plans,openPlan,format){
     const body=tool('My trips')
     if(!plans.size)body.append(element('p','Open a centre and choose Plan trip, or enter your own address.'))
     const entries=[...plans].sort((a,b)=>(departure(a[1])||Infinity)-(departure(b[1])||Infinity))
-    for(const [name,plan] of entries){
-      const button=element('button',name)
-      button.className='tripRow'
-      const exam=examGuides.get(plan.exam)
-      button.append(element('small',(exam?exam[0]+' · ':'')+(plan.report?'Leave by '+format(departure(plan))+' IST':'Time not set')+' · '+plan.done.length+'/'+(exam?6:4)+' checks'))
-      button.onclick=()=>{byId('tool').close();openPlan(name)}
-      body.append(button)
+    const next=entries.filter(([,p])=>Date.parse(p.report+':00+05:30')>Date.now())
+    if(next.length){
+      const download=element('button','Export upcoming trips ('+next.length+')')
+      download.className='action'
+      download.onclick=()=>{
+        const link=document.createElement('a')
+        link.href=URL.createObjectURL(new Blob([agendaText(next)],{type:'text/calendar'}))
+        link.download='examroute-schedule.ics'
+        link.click()
+        setTimeout(()=>URL.revokeObjectURL(link.href),10000)
+      }
+      body.append(download,element('p','Calendar files include venue names and times. Check that your calendar accepted the 30-minute departure reminders.'))
+    }
+    for(const [heading,group] of [['Upcoming',next],['Time not set',entries.filter(([,p])=>!p.report)],['Reporting time passed',entries.filter(e=>e[1].report&&!next.includes(e)).reverse()]]){
+      if(!group.length)continue
+      body.append(element('h3',heading+' · '+group.length))
+      for(const [name,plan] of group){
+        const button=element('button',plan.venue||name)
+        button.className='tripRow'
+        const exam=examGuides.get(plan.exam)
+        button.append(element('small',(exam?exam[0]+' · ':'')+(plan.report?'Leave by '+format(departure(plan))+' IST':'Time not set')+' · '+plan.done.length+'/'+(exam?6:4)+' checks'))
+        if(plan.report){
+          button.append(element('small','Report by '+format(Date.parse(plan.report+':00+05:30'))+' IST'))
+          if(overlaps(name,plan,plans).length)button.append(element('strong','Schedule overlap'))
+        }
+        button.onclick=()=>{byId('tool').close();openPlan(name)}
+        body.append(button)
+      }
     }
     const create=element('button','＋ Add your own centre')
     create.onclick=()=>byId('custom').click()

@@ -32,3 +32,10 @@ On Android, use Chrome's **Add to Home screen** or **Install app**. On iPhone, u
 Select **Report a facility** on a public venue. Sign in with ChatGPT and report only what you personally observed. To withdraw, open [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine). Reports remain private until approved. A public address correction follows a separate [GitHub process](../CONTRIBUTING.md).
 
 [How to read venue evidence](DATA.md) · [What stays on your device](../PRIVACY.md)
+## Multiple exams at one centre
+
+Save a trip, then select **Another exam at this centre**. Only the saved travel estimate and buffer carry over. Set the new reporting time, choose the exam and save. Each trip has its own checklist. A card with a different reporting time opens a separate draft.
+
+**My trips** groups upcoming trips, unfinished plans and past reporting times. Enter an expected finish to check for conflicts through the end of the exam. Without it, checks stop at reporting. Allow extra time to leave the building and reach your next departure point.
+
+**Export upcoming trips** creates one calendar file containing venue names, reporting details and a reminder 30 minutes before each departure. Import it and verify reminders in your calendar app. Changes in ExamRoute do not update imported events automatically.
