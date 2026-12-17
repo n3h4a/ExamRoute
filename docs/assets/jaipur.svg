@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 314" width="1200" height="314" role="img" aria-labelledby="title">
+<title id="title">ExamRoute · Jaipur exam-day planner</title>
+<rect width="1200" height="314" rx="24" fill="#103e37"/>
+<clipPath id="edge"><rect width="1200" height="314" rx="24"/></clipPath>
+<g clip-path="url(#edge)">
+<g transform="translate(678 12) scale(1.65)">
+<defs>
+<g id="tower"><path fill="#ed9675" d="M0 0v-61h36V0z"/><path fill="#ffcc99" d="M-3-61h42v-5H-3zm4-7q0-12 17-21 17 9 17 21z"/><path fill="#87483f" d="M10-34v-13q8-15 16 0v13zm0 29v-13q8-15 16 0v13z"/></g>
+</defs>
+<circle cx="199" cy="89" r="72" fill="#ffd293"/>
+<path d="M0 147Q42 83 113 133T320 68V185H0Z" fill="#277266"/>
+<use xlink:href="#tower" x="66" y="181"/><use xlink:href="#tower" x="104" y="157"/><use xlink:href="#tower" x="142" y="133"/><use xlink:href="#tower" x="180" y="112"/><use xlink:href="#tower" x="218" y="133"/><use xlink:href="#tower" x="256" y="157"/><use xlink:href="#tower" x="294" y="181"/>
+<path fill="#d77660" d="M97 185v-28h39v-24h124v24h40v28z"/><path fill="#10483f" d="M0 185q81-27 171-7v-14q27-49 54 0v14q60-14 95-7v14Z"/>
+<path stroke="#fff2c5" stroke-width="2" fill="none" d="M44 52l12 6 9-12m10-19 11 6 9-11"/>
+</g>
+<path d="M400 272H665Q704 272 704 232T665 192H604Q566 192 566 154T604 116H759" fill="none" stroke="#75aa96" stroke-width="3" stroke-dasharray="8 10"/>
+<circle cx="400" cy="272" r="8" stroke="#ffcc99" stroke-width="4" fill="#103e37"/>
+<path d="M760 121Q703 53 760 49Q817 53 760 121" fill="#ffcc99"/><circle cx="760" cy="76" r="11" fill="#103e37"/>
+</g>
+<g font-family="Segoe UI,Arial,sans-serif" fill="white">
+<text x="61" y="76" fill="#ffcc99" font-size="20" letter-spacing="5" font-weight="700">JAIPUR   /   RAJASTHAN</text>
+<text x="56" y="173" font-size="90" font-weight="700" letter-spacing="-4">ExamRoute</text>
+<text x="61" y="229" font-size="29" fill="#e0f1e8">Plan the journey to your exam.</text>
+</g></svg>

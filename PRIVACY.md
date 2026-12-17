@@ -1,0 +1,32 @@
+[ExamRoute](README.md) / Privacy
+
+# What happens to your information?
+
+You can search venues, compare an address and plan a trip without signing in.
+
+| Action | Where information goes |
+| --- | --- |
+| Search and compare | Text is processed in the browser. No admit card upload is needed. |
+| Save a trip or centre | Your browser profile keeps bookmarks, private destinations, times and checklist progress. Anyone using that profile may be able to read them. |
+| Share or export | A venue link contains its public identifier. A downloaded driver card includes the address. A calendar file includes timing and the trip label. |
+| Open a map | Google receives the location query and selected route details. Its own privacy terms apply. |
+| Submit a facility report | The reporting site uses ChatGPT sign-in. Its database records a hashed account identifier, venue, facility, observation, dates and review status. |
+| Flag an address on GitHub | Submitting an issue publishes the text and GitHub username. Do not include private details. |
+
+## Your controls
+
+- Use **Privacy & device data** to change optional counting or clear saved trips and bookmarks. This cannot remove exported files, calendar entries, data on other devices or posts made elsewhere.
+- Open [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine) to withdraw your pending or approved reports. Withdrawal removes the observation from the next public summary refresh. A nonpublic database record remains.
+- Avoid including names, application numbers, IDs, login details or exam documents in labels, screenshots or reports.
+
+## What becomes public?
+
+Approved summaries include the public venue, facility, availability and dates. Account identifiers are excluded. The service uses a site-specific hash for account checks. This is pseudonymisation, not a guarantee of anonymity. A venue and date could still identify a visit to someone familiar with it.
+
+## Optional activity counts
+
+Counting is off by default. If enabled, the app can send directory loads, public centre views, direction clicks and public trip saves. The analytics table stores day, action, public centre code where relevant and total count. It does not store search text, private destinations, personal travel times or visitor IDs. Turning counting off stops future events. Previously aggregated totals remain.
+
+GitHub Pages and the reporting host process network requests to deliver their services. Application storage is separate from any infrastructure logs those providers maintain.
+
+[View the architecture](docs/ARCHITECTURE.md) · [Review the analytics client](activity.js)

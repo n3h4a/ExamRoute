@@ -1,0 +1,34 @@
+[ExamRoute](../README.md) / Student guide
+
+# From your admit card to the exam gate
+
+[Open ExamRoute](https://n3h4a.github.io/ExamRoute/) in the browser you plan to use on exam day. You can plan without signing in.
+
+## The night before
+
+1. **Choose your exam** to see the official link and two preparation prompts. A guide doesn't mean ExamRoute has a current list of assigned venues.
+2. Search using part of the name, locality or PIN. Try `SKIT`, `कूकस` or `मानसरोवर`. Use **All centres** to clear filters. Hindi support covers selected spellings.
+3. **Compare with admit card** checks the first recognised gate, phase, PIN, sector and SP plot number. Enter only the address. An unknown field needs a manual check. If a number differs, check the latest exam notice before travelling.
+4. Choose **Save** to bookmark the venue. **Plan trip** separately saves the reporting time and checklist under **My trips**. Add the walk from your drop-off point to your estimate.
+
+Can't find the venue? Choose **Add your own centre**. Use a distinct label for each visit, such as “North campus, morning paper”. One saved plan per label is kept. A second save replaces its timing.
+
+## Before leaving
+
+- Use the **reporting time** on your instructions. The app uses India time regardless of your phone's time zone.
+- Test a delay. A 20-minute buffer minus a 35-minute delay leaves you 15 minutes late. Save again after adjusting the plan.
+- **Add to calendar** downloads an event file. Import it and configure reminders yourself. ExamRoute has no background alarm or live traffic feed.
+- Finish the checklist. Changing exam guides resets the two exam-specific checks. Checklist edits save immediately, while timing changes need **Save trip on device**.
+- Download **Show driver** as a PNG. The request is bilingual and the address stays in its original language. Use **Print / PDF** for a paper copy.
+
+## When connectivity is unreliable
+
+Wait for **Offline ready**. Disconnect briefly and reopen **My trips** before you leave. Online maps are separate, so save any route you need in your maps app. Browser storage can be cleared by the device.
+
+On Android, use Chrome's **Add to Home screen** or **Install app**. On iPhone, use Safari's Share menu and **Add to Home Screen**. If you still see an older version, close all open ExamRoute tabs and reopen online.
+
+## After your visit
+
+Select **Report a facility** on a public venue. Sign in with ChatGPT and report only what you personally observed. To withdraw, open [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine). Reports remain private until approved. A public address correction follows a separate [GitHub process](../CONTRIBUTING.md).
+
+[How to read venue evidence](DATA.md) · [What stays on your device](../PRIVACY.md)

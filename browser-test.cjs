@@ -1,14 +1,6 @@
 const {chromium}=require('playwright-core')
-const http=require('node:http')
-const fs=require('node:fs')
+const server=require('./scripts/serve.cjs')
 const assert=require('node:assert/strict')
-const types={js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',webmanifest:'application/manifest+json'}
-const server=http.createServer((req,res)=>{
-  let file=req.url.split('?')[0].replace(/^\/ExamRoute\//,'')||'index.html'
-  if(!/^[\w.-]+$/.test(file)||!types[file.split('.').pop()]||!fs.existsSync(file))return res.writeHead(404).end()
-  res.setHeader('Content-Type',types[file.split('.').pop()])
-  res.end(fs.readFileSync(file))
-})
 async function check(){
   const browser=await chromium.launch({channel:'chrome'})
   try{
