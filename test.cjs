@@ -1,8 +1,8 @@
 const assert = require('node:assert/strict')
-const html = require('node:fs').readFileSync('index.html','utf8')
+const app = ['directory.js','app.js'].map(file=>require('node:fs').readFileSync(file,'utf8')).join('\n')
 const fields = Object.create(null)
 const document = { getElementById(id){return fields[id] ??= {value:'',setAttribute(){}}} }
-const {search,route} = new Function('document',html.split('<script>')[1].split('</script>')[0]+';return {search,route}')(document)
+const {search,route} = new Function('document',app+';return {search,route}')(document)
 assert.equal(search('').length,53)
 assert.equal(new Set(search('').map(row=>row[5])).size,30)
 assert.equal(search('sitapura').length,9)
@@ -42,7 +42,7 @@ for (const [name,area,,source] of search('')){
 }
 console.log('Search, source URL format and route parameters passed')
 
-const capture = new Function('document','localStorage',html.split('<script>')[1].split('</script>')[0])
+const capture = new Function('document','localStorage',app)
 const storage = {getItem(){return this.value},setItem(key,value){this.value=value}}
 const start=()=>capture(document,storage)
 start()

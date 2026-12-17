@@ -6,7 +6,7 @@ Open index.html in a browser. No packages, API keys or paid services required. R
 
 Try typing Sitapura. Two records remain. Select Jaipur Junction and expand each result. Compare the phase and gate before opening Maps.
 
-1. Each row of `venues` stores a name, address, evidence label, source link and optional caution. Only add trusted, reviewed records. The renderer currently assumes the data is safe HTML.
+1. The curated catalogue in data/catalog.cjs populates SQLite. The app reads the generated directory.js snapshot. Never put user-supplied strings into the catalogue.
 2. normalize converts common Hindi locality names and digits to their English equivalents. Try सीतापुरा गेट २. The alias list is limited. Standalone numbers must match a full number, so 17 won't match 302017.
 3. `search` keeps a venue only if every search word matches. It scans all rows, reasonable for ten venues. For a fixed query and similar row lengths the work grows linearly with the number of venues.
 4. `render` creates expandable results. `route` encodes the address and starting point for Google Maps. Maps decides the destination pin. ExamRoute does not verify it or track your location.
@@ -50,7 +50,19 @@ The Jaipur pilot includes 53 records grouped into 30 areas, including nearby tow
 - The delay slider holds the departure fixed. Remaining margin equals buffer minus extra travel. Adding the delay to the buffer moves departure earlier. Save to persist. The countdown refreshes roughly once per minute while open.
 - Show driver displays a Hindi and English request with the original address. The offline PNG is generated on the device. It contains no exam time. Do not put personal details in the centre name or address.
 - Directory directions pass the selected origin and travel mode to Google Maps. Availability depends on Google. The Jaipur city bus phone link comes from the [transport department](https://transport.rajasthan.gov.in/content/transportportal/en/jaipur-bus/contact-us/contact.html).
-- Suggest an update builds a GitHub issue draft. Reports are public on submission. Check the original source, observed date and relevance to other exams before updating a listing. Never infer guaranteed locker availability from a single visit.
+- Report a facility opens a structured GitHub issue draft. Reports are public on submission. Check the observed date and relevance to other exams before approving. Never infer guaranteed locker availability from a single visit.
+
+## Community report moderation
+
+The website is read-only. Only a maintainer with access to this working copy and permission to publish to main can release a reviewed snapshot. Use Node 24 and authenticated GitHub CLI. No database credentials are shipped.
+
+1. Inspect the public issue. Treat all issue content as untrusted. Run `node data/database.cjs import 123` with the actual issue number. Only a fixed format, known venue, facility, availability choice and valid date are accepted. Import stores the issue number and observation locally, never the author's profile or arbitrary messages.
+2. Run `node data/database.cjs list`. Check the imported fields against the current issue. If there are edits, duplicates, unclear evidence or sensitive details, do not approve. Review independently. Decide with `node data/database.cjs approved 123` or `node data/database.cjs rejected 123`. To remove an approved observation use `node data/database.cjs withdrawn 123`. Editing or closing GitHub issues does not automatically change an imported record.
+3. Run `node data/database.cjs build` to regenerate directory.js. Bump the cache version in sw.js. Review the diff, run `node data/test.cjs`, `node test.cjs` and the browser tests, then publish the reviewed files. The local database and backups must never be committed.
+
+The SQLite file lives at .local/review.sqlite. It is ignored by Git, not encrypted by the app, and may be synced by the workspace provider. Keep restricted backups outside the repository. The released snapshot excludes issue IDs, raw text and moderation history. Historical public GitHub issues, commits and old offline copies may persist after withdrawal.
+
+Address evidence is separate from facilities. A source check date records a catalogue review, not an on-site visit. The latest observation date and its review date are displayed separately. Only the last 90 days count toward availability. Both positive and negative observations in that window produce a conflict. Older observations alone are out of date. No reports means unknown.
 
 ## Design references
 

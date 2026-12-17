@@ -76,21 +76,22 @@ function driverCard(name,address){
   body.append(panel,download,element('p','Only the destination is shown. Your exam time and checklist stay private.'))
 }
 function correction(name){
-  const body=tool('Suggest an update')
+  const body=tool('Report a facility')
   body.append(element('strong',name))
   const form=document.createElement('form')
-  form.innerHTML='<label>Topic<select><option>Address or gate</option><option>Transport</option><option>Bag storage</option><option>Accessibility</option><option>Other facilities</option></select></label>'+
-    '<label>Date observed<input type="date" required></label>'+
-    '<label>What did you observe?<textarea rows="3" required maxlength="350" placeholder="Include the gate or landmark if relevant."></textarea></label>'+
-    '<label>Public source (optional)<input type="url" maxlength="300" placeholder="https://"></label>'+
-    '<p>Continue to a public GitHub issue draft. Review before submitting. Do not include contact details, roll numbers or admit cards. Reports need manual review before appearing here.</p>'+
+  form.innerHTML='<label>Facility<select required><option value="">Choose a facility</option></select></label>'+
+    '<label>What did you observe?<select required><option value="">Choose one</option><option value="available">Available on my visit</option><option value="unavailable">Unavailable on my visit</option></select></label>'+
+    '<label>Date observed<input type="date" min="2020-01-01" required></label>'+
+    '<p>GitHub sign-in required. If you submit, your GitHub username, venue, observation and date will be public immediately. Keep the generated report unchanged. Never attach an admit card or personal details. Only reviewed reports appear in ExamRoute.</p>'+
     '<button class="action">Review on GitHub ↗</button>'
-  const [topic,date,description,source]=form.elements
+  const [topic,observation,date]=form.elements
+  for(const [code,label] of Object.entries(publicDirectory.facilities))topic.add(new Option(label,code))
+  const venue=venues.find(row=>row[0]===name)[9]
   date.max=new Date(Date.now()+19800000).toISOString().slice(0,10)
   form.onsubmit=e=>{
     e.preventDefault()
-    const params=new URLSearchParams({title:topic.value+' · '+name,
-      body:['Date observed: '+date.value,description.value.trim(),'Source: '+(source.value||'Personal observation')].join('\n\n')})
+    const params=new URLSearchParams({title:'Facility · '+publicDirectory.facilities[topic.value]+' · '+name,
+      body:['EXAMROUTE1',venue,topic.value,observation.value,date.value].join('|')})
     window.open('https://github.com/n3h4a/ExamRoute/issues/new?'+params,'_blank','noopener,noreferrer')
   }
   body.append(form)

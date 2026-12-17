@@ -1,4 +1,10 @@
 *{box-sizing:border-box}
+.facilityPanel{padding:16px;border:1px solid #dce6df;border-radius:14px;margin:16px 0;background:#fafcf9}
+.facilityPanel strong,.facilityPanel small{display:block;margin:8px 0}
+.facilityPanel small{font-size:12px;color:#465f59}
+.facilityPanel>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;font-size:14px;padding:8px 0;border-top:1px solid #dce6df}
+.facilityPanel>div small{width:100%}
+.facilityPanel b{color:#4d6761;font-size:13px}
 #examHub{background:#fff;border:1px solid #d5dfd8;padding:14px 17px;border-radius:16px;display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}
 #examHub label{font-weight:700;font-size:16px}
 #examChoice{flex:1;min-width:0;margin:0}

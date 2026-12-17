@@ -192,6 +192,26 @@ function initPlanner(){
     row.scrollIntoView({block:'center'})
   }
   setupGuide(plans,openPlan,format)
+  byId('privacy').onclick=()=>{
+    const body=tool('Privacy & device data')
+    const clear=element('button','Clear saved centres and trips')
+    body.append(element('p','Your saved centres, plans and checklists use browser storage. Anyone with access to this browser profile may read them. Never enter ID numbers or sensitive information.'),
+      element('p','GitHub hosts this site. Submitting an issue makes its contents and your GitHub username public. Loading a map sends the venue to Google.'),
+      element('p','Clearing this browser does not delete GitHub posts, exported files, calendar events or plans on other devices.'),clear)
+    clear.onclick=()=>{
+      if(!confirm('Delete all ExamRoute bookmarks, trips and checklist progress in this browser?'))return
+      try{
+        localStorage.removeItem(key)
+        localStorage.removeItem(storageKey)
+        plans.clear()
+        saved.clear()
+        onlySaved=false
+        upcoming()
+        render()
+        body.replaceChildren(element('p','Saved centres and trips cleared in this browser.'))
+      }catch{body.append(element('p','Browser storage was unavailable. Check your browser’s site data settings.'))}
+    }
+  }
   shared()
   window.addEventListener('hashchange',shared)
   upcoming()
