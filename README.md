@@ -28,3 +28,15 @@ Check every record against a current primary source. A historical centre list, d
 ## Saved centres and map previews
 
 Use Save next to a centre, then open Saved in the header. Bookmarks use localStorage in the current browser. Clearing site data removes them. They do not store maps offline. Show map sends the venue address to Google Maps. Directions opens a separate route with the chosen origin. Both require network access and neither verifies the exam gate.
+
+## Installable web app
+
+Visit https://n3h4a.github.io/ExamRoute/ in Chrome. Wait for Offline ready, then use Install app. Opening index.html directly works for basic navigation but cannot install the offline cache. The service worker caches the static app and centre directory. Increment the shell version in sw.js on every release that changes these files. Close old tabs to activate an update.
+
+Select a centre and choose Plan trip. Enter the reporting date in India time plus your journey and buffer in minutes. Departure is the reporting instant minus both durations. Download the calendar event and import it to a calendar app. There are no automatic alarms. One plan per centre is stored in this browser. Saving another time for the same centre replaces the earlier one. Checklist edits save immediately. Sharing sends the venue only. Clearing site data removes bookmarks and plans.
+
+Map previews and nearby printing searches use Google. Check the actual gate independently. Corrections open a public GitHub issue draft for review. Never submit private documents. This directory is an independent pilot with historical sources, not a current exam assignment service.
+
+## Test the application
+
+Run node test.cjs for unit tests. For browser tests install playwright-core with npm install --no-save --package-lock=false playwright-core and have Chrome installed. Run node browser-test.cjs locally or node browser-test.cjs https://n3h4a.github.io/ExamRoute/ against production. The suite uses disposable browser profiles and temporarily simulates network loss.

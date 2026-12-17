@@ -2,9 +2,15 @@
 <html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ExamRoute · Jaipur centre guide</title>
+<meta name="theme-color" content="#10483f">
+<meta name="description" content="Search Jaipur exam centres, plan when to leave and save your exam-day checklist offline.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 <main>
 <header><b><i>↗</i> ExamRoute</b><button id="saved" aria-pressed="false">Saved (0)</button></header>
+<div class="utility"><span id="network" role="status">Checking offline access…</span><button id="install">Install app</button></div>
+<div id="nextTrip" hidden></div>
 <section>
 <svg viewBox="0 0 320 200" aria-hidden="true" fill="none" stroke="#fab987" stroke-width="4">
 <circle cx="212" cy="103" r="86" fill="#ffce91" opacity=".12" stroke="none"/>
@@ -17,10 +23,36 @@
 <h1>Find your exam centre</h1>
 <label for="query">Search by venue, area or landmark</label>
 <input type="search" id="query" placeholder="Try सीतापुरा, JLN Marg or LBS">
+<div class="chips"><button>Sitapura</button><button>Mansarovar</button><button>JLN Marg</button><button>All centres</button></div>
 </section>
 <aside>Match the address and gate with your admit card. Past listings and map results may show a different entrance.</aside>
 <nav><b id="count" role="status"></b><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label></nav>
 <div id="notice" role="status"></div><div id="results"></div>
+<dialog id="planner" aria-labelledby="planHeading">
+<div class="dialogTop"><strong>EXAM DAY · IST</strong><button class="close" aria-label="Close planner">×</button></div>
+<h2 id="planHeading">Plan your trip</h2>
+<p id="address"></p>
+<form id="timing">
+<label>Reporting date and time on your admit card
+<input id="report" required type="datetime-local" min="2025-01-01T00:00" max="2100-12-31T23:59"></label>
+<div class="pair">
+<label>Travel (minutes)<input id="travel" type="number" min="1" max="2880" required></label>
+<label>Extra time (min)<input id="buffer" type="number" min="0" max="720" required></label>
+</div>
+<p class="hint">Enter your own travel estimate. Include the walk to the gate. No live traffic or alarms.</p>
+<output id="leave"></output>
+<button class="action">Save trip on device</button>
+</form>
+<div id="planStatus" role="status"></div>
+<div class="actions"><button id="calendar">Add to calendar</button><button id="printPlan">Print / PDF</button></div>
+<h3>Before you leave <span id="progress"></span></h3>
+<div id="tasks"></div>
+<button id="clearPlan">Clear this plan</button>
+</dialog>
+<dialog id="info" aria-labelledby="infoHeading"><div class="dialogTop"><h2 id="infoHeading">Install ExamRoute</h2><button class="close" aria-label="Close">×</button></div>
+<p>Open this site in Chrome on Android. In the browser menu select Add to Home screen, then Install if shown. On iPhone, use Safari’s Share menu and Add to Home Screen.</p>
+<p>Wait for “Offline ready” before disconnecting. Maps, external sources and directions need internet access.</p>
+</dialog>
 <footer>Independent student project · Sources reviewed 17 Dec 2026. Bag storage, entry rules and bus timings are unconfirmed. Check your exam authority’s latest instructions. <a href="https://transport.rajasthan.gov.in/content/transportportal/en/jaipur-bus/contact-us/contact.html">Jaipur city bus enquiry</a></footer>
 </main>
 <script>
@@ -96,10 +128,17 @@ function render(){
           <a href="${url}">${type} ↗</a>
           <p>${note||'Compare this listing with your current exam notice before travelling.'}</p>
           <div class="actions">
+            <button class="plan action">Plan trip</button>
             <button class="map" aria-expanded="false">Show map</button>
             <a class="action" href="${route(name,area)}">Directions ↗</a>
+            <button class="share">Share</button>
           </div>
           <div class="preview"></div>
+          <div class="extras">
+            <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('print shop near '+name+', '+area+', Jaipur')}">Printing nearby ↗</a>
+            <a href="https://github.com/n3h4a/ExamRoute/issues/new?title=${encodeURIComponent('Venue correction - '+name)}&body=${encodeURIComponent('Public report. Do not attach admit cards or personal information.\nWhat changed?\nDate observed:\nPublic source:')}">Report a correction (public) ↗</a>
+          </div>
+          <small class="feedback" role="status"></small>
         </article>
       </details>
       <button class="bookmark" aria-label="Save ${name}" aria-pressed="${saved.has(name)}">${saved.has(name)?'Saved':'Save'}</button>
@@ -128,6 +167,7 @@ byId('results').onclick=event=>{
   }
   const card=button.closest('.card')
   const [name,area]=venues[card.dataset.id]
+  if(button.matches('.plan,.share'))return
   if(button.className==='bookmark'){
     if(saved.has(name))saved.delete(name)
     else saved.add(name)
@@ -140,6 +180,11 @@ byId('results').onclick=event=>{
     return
   }
   const preview=card.querySelector('.preview')
+  if(!preview.childElementCount && !navigator.onLine){
+    card.querySelector('.feedback').textContent='Reconnect to load Google Maps. The centre address and trip planner work offline.'
+    return
+  }
+  card.querySelector('.feedback').textContent=''
   const show=!preview.childElementCount
   button.textContent=show?'Hide map':'Show map'
   button.setAttribute('aria-expanded',show)
@@ -152,4 +197,5 @@ byId('results').onclick=event=>{
   }
 }
 render()
-</script></html>
+</script>
+<script src="planner.js"></script></html>

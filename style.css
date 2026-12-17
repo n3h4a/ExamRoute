@@ -29,3 +29,45 @@ a{color:#126657}
 iframe{width:100%;height:320px;border:0;border-radius:12px;display:block;margin-top:8px}
 footer{margin:26px 0;color:#526860}
 @media(max-width:500px){nav,select{font-size:13px}svg{top:14px}summary{padding-left:30px}summary:before{left:10px}section small{letter-spacing:1px}}
+
+.utility,.dialogTop,.pair,.chips,.extras{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.utility,.hint,#planStatus,.feedback,.extras{font-size:13px;color:#42645f}
+.utility button,.extras a,#clearPlan{background:none;border:0;text-decoration:underline;padding:0}
+.chips,.extras{justify-content:flex-start;flex-wrap:wrap;margin-top:15px}
+.chips button{min-height:38px;font-size:13px;padding:7px 12px;border-radius:24px;background:#235950;color:#fff;border-color:#61847d}
+.chips button:hover{background:#ffca98;color:#10483f}
+#nextTrip,output{background:#dcefe6;display:block;border-radius:14px;padding:15px;margin:10px 0;overflow-wrap:anywhere}
+#nextTrip[hidden]{display:none}
+#nextTrip button{float:right;margin:0 0 4px 6px}
+#nextTrip{display:flow-root}
+.feedback{overflow-wrap:anywhere}
+dialog{color:inherit;background:#fffef9;border:0;border-radius:22px;padding:24px;width:min(92%,510px);max-height:90dvh;box-shadow:0 15px 60px #10252333}
+dialog::backdrop{background:#102f2ad1}
+body:has(dialog[open]){overflow:hidden}
+.dialogTop strong{font-size:12px;letter-spacing:2px}
+dialog h2{line-height:1.15;margin:10px 0}
+dialog p{font-size:14px}
+dialog input{min-width:0;border:1px solid #abbfb9;padding:11px}
+.pair{margin-top:12px}
+.pair label{flex:1;min-width:0}
+output{font-weight:700}
+form button{width:100%}
+dialog .actions{margin:12px 0}
+#tasks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:10px 0;border-top:1px solid #dfe8e5}
+#tasks input{flex:0 0 20px;width:20px;height:20px;margin:1px 0;accent-color:#155348}
+#progress{float:right}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #db873e;outline-offset:2px}
+@media(max-width:480px){
+  .chips{gap:6px}
+  .chips button{padding:5px 8px;font-size:12px}
+  .utility{font-size:11px}
+  dialog{padding:17px}
+  .actions>*{flex:auto;text-align:center}
+}
+@media print{
+  main:has(#planner[open])>:not(#planner),button,dialog .actions{display:none!important}
+  body:has(dialog[open]){overflow:visible}
+  dialog[open]{position:static;max-height:none;width:100%;max-width:none;overflow:visible;box-shadow:none}
+  dialog::backdrop{background:white}
+}

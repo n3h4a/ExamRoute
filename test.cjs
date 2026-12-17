@@ -31,7 +31,7 @@ const storage = {getItem(){return this.value},setItem(key,value){this.value=valu
 const start=()=>capture(document,storage)
 start()
 const card={dataset:{id:1}}
-const button={className:'bookmark',closest:()=>card,setAttribute(){}}
+const button={className:'bookmark',matches:()=>false,closest:()=>card,setAttribute(){}}
 const click=()=>fields.results.onclick({target:{closest:()=>button}})
 click()
 start()
@@ -41,3 +41,9 @@ assert.doesNotMatch(fields.results.innerHTML,/LBS P.G./)
 click()
 assert.match(fields.results.innerHTML,/No saved centres/)
 console.log('Saved filter, persistence and removal passed')
+const {departure,calendarText}=require('./planner.js')
+const trip={report:'2030-01-01T00:30',travel:'70',buffer:'20'}
+assert.equal(new Date(departure(trip)).toISOString(),'2029-12-31T17:30:00.000Z')
+assert.match(calendarText('LBS',trip),/DTSTART:20291231T173000Z/)
+assert.match(calendarText('LBS',trip),/DTEND:20291231T190000Z/)
+console.log('IST midnight crossover and calendar export passed')
