@@ -9,6 +9,8 @@
 
 # ExamRoute
 
+**[Try the on-device admit card reader](https://n3h4a.github.io/ExamRoute/)** · Choose **Find my centre** and try the example without sharing a document. Compare suggestions, check conflicting gates and review a draft reporting time before saving. [See how matching works and where it can fail](docs/READER.md).
+
 ExamRoute helps students in Jaipur **check an exam address, decide when to leave and carry directions offline**. You can use the directory and planner without an account. If your venue is missing, add a private destination anywhere in India.
 
 | Jaipur directory | Coverage | Preparation | Community |

@@ -192,6 +192,13 @@ function initPlanner(){
     row.scrollIntoView({block:'center'})
   }
   setupGuide(plans,openPlan,format)
+  setupReader((name,time)=>{
+    openPlan(name)
+    if(time && !plans.has(name)){
+      byId('report').value=time
+      preview()
+    }
+  })
   byId('privacy').onclick=()=>{
     const body=tool('Privacy & device data')
     const clear=element('button','Clear saved centres and trips')

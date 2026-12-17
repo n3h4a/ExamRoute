@@ -32,6 +32,21 @@
 <div class="filters"><select id="locality" aria-label="Filter by Jaipur area"></select><select id="kind" aria-label="Filter by listing type"><option value="">All sources</option><option value="rtu">RTU exam venues</option><option value="ru">Uniraj exam colleges</option><option value="rrb">RRB archive</option><option value="vm">VMOU archive</option><option value="other">Other listings</option></select></div>
 <small id="coverage"></small>
 </section>
+<button id="readCard">Find my centre from an admit card <span>PDF · Photo · Text →</span></button>
+<dialog id="reader" aria-labelledby="readerTitle">
+<button id="exitReader" aria-label="Close reader">×</button>
+<h2 id="readerTitle">Match your centre</h2>
+<p>Use a crop of the venue block for best results. Files stay on this device. Reader software downloads on first use.</p>
+<label for="cardFile">PDF (first page), PNG or JPEG · up to 10 MB</label>
+<input id="cardFile" type="file" accept="image/jpeg,image/png,application/pdf">
+<label><input type="checkbox" id="hindiOCR"> Include Hindi when scanning images</label>
+<p id="scanStatus" role="status"></p>
+<label for="venueBlock">Or enter the venue name and address</label>
+<textarea id="venueBlock" maxlength="500" rows="3" autocomplete="off" spellcheck="false" placeholder="Try iDZ Sitapura, Gate 2"></textarea>
+<button id="sampleCard">Try an example</button>
+<p id="matchCount" aria-live="polite"></p>
+<div id="matches"></div>
+</dialog>
 <div id="examHub">
 <label for="examChoice">Which exam are you taking?</label>
 <select id="examChoice"></select>
@@ -88,5 +103,6 @@
 <script src="activity.js"></script>
 <script src="app.js"></script>
 <script src="guide.js"></script>
+<script src="reader.js"></script>
 <script src="exams.js"></script>
 <script src="planner.js"></script></html>

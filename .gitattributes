@@ -1,0 +1,5 @@
+vendor/*.js binary
+vendor/*.mjs binary
+vendor/*.gz binary
+vendor/*.txt -text -whitespace
+vendor/*.md -text -whitespace

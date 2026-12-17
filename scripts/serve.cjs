@@ -3,9 +3,9 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 const root = path.resolve(__dirname, '..')
-const types = { js: 'text/javascript', html: 'text/html', css: 'text/css', png: 'image/png', webmanifest: 'application/manifest+json' }
+const types = { mjs:'text/javascript', gz:'application/gzip', js: 'text/javascript', html: 'text/html', css: 'text/css', png: 'image/png', webmanifest: 'application/manifest+json' }
 const assets = new Set(['sw.js', ...Array.from(fs.readFileSync(path.join(root, 'sw.js'), 'utf8')
-  .matchAll(/'\.\/([\w.-]+)'/g), match => match[1])])
+  .matchAll(/'\.\/((?:vendor\/)?[\w.-]+)'/g), match => match[1])])
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0]
   if (url === '/' || url === '/ExamRoute') return res.writeHead(302, { Location: '/ExamRoute/' }).end()
