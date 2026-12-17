@@ -143,6 +143,7 @@ function initPlanner(){
   document.querySelectorAll('.close').forEach(btn=>btn.onclick=()=>btn.closest('dialog').close())
   document.querySelectorAll('.chips button').forEach((btn,i)=>btn.onclick=()=>{
     onlySaved=false
+    resetFilters()
     byId('query').value=i===3?'':btn.textContent
     render()
   })
@@ -169,6 +170,7 @@ function initPlanner(){
     const id=venues.findIndex(v=>slug(v[0])===location.hash.slice(1))
     if(id<0)return
     onlySaved=false
+    resetFilters()
     byId('query').value=''
     render()
     const row=document.querySelector('[data-id="'+id+'"] details')

@@ -43,6 +43,8 @@ Run node test.cjs for unit tests. For browser tests install playwright-core with
 
 ## Exam-day tools
 
+The Jaipur pilot includes 53 records grouped into 30 areas, including nearby towns. The [RTU BTech/BArch table](https://www.rtu.ac.in/index/viewdata.php?page=BTech--B-Arch-Exam-Centres22) supplies 14 distinct venues from its examination-centre column. The [University of Rajasthan exam list](https://examportal.uniraj.ac.in/circular/notice/471-28oct26.pdf#page=8) supplies 29 additional colleges. College codes identify institutions, not candidate assignments. The other ten listings retain their original links. Area filters describe the primary locality used in this directory, not administrative boundaries. Some records only identify a campus or neighbourhood. Always confirm the full address and entrance independently.
+
 - Compare with admit card checks the first explicit gate, phase, six-digit PIN, sector and SP plot number in typed text. Missing fields stay unknown. No document upload or authority lookup occurs. A number match cannot establish that two addresses refer to the same entrance.
 - For other cities or repeat visits, add a private centre with a distinct label per exam. Save the time or check an item to retain it. My trips reopens each entry. Clear this plan removes the entry. Device data is accessible to anyone using the same browser profile.
 - The delay slider holds the departure fixed. Remaining margin equals buffer minus extra travel. Adding the delay to the buffer moves departure earlier. Save to persist. The countdown refreshes roughly once per minute while open.

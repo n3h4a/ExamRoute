@@ -1,4 +1,4 @@
-const version = 'examroute-shell-2'
+const version = 'examroute-shell-3'
 const shell = ['./','./index.html','./style.css','./planner.js','./guide.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 const assets = new Set(shell.map(path => new URL(path,self.registration.scope).href))
 self.addEventListener('install',event=>{

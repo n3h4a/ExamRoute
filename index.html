@@ -24,9 +24,11 @@
 </svg>
 <small>JAIPUR &nbsp; / &nbsp; RAJASTHAN</small>
 <h1>Find your exam centre</h1>
-<label for="query">Search by venue, area or landmark</label>
-<input type="search" id="query" placeholder="Try सीतापुरा, JLN Marg or LBS">
-<div class="chips"><button>Sitapura</button><button>Mansarovar</button><button>JLN Marg</button><button>All centres</button></div>
+<label for="query">Venue, locality, PIN or Uniraj college code</label>
+<input type="search" id="query" placeholder="Try कूकस, SKIT or 302022">
+<div class="chips"><button>Sitapura</button><button>Mansarovar</button><button>Kukas</button><button>All centres</button></div>
+<div class="filters"><select id="locality" aria-label="Filter by Jaipur area"></select><select id="kind" aria-label="Filter by listing type"><option value="">All sources</option><option value="rtu">RTU exam venues</option><option value="ru">Uniraj exam colleges</option><option value="other">Other listings</option></select></div>
+<small id="coverage"></small>
 </section>
 <div class="tools"><button id="compare">Compare with admit card <span>Check gate, phase and PIN</span></button><button id="custom">＋ Add your own centre <span>Plan from any Indian address</span></button></div>
 <aside>Check your admit card. Past listings and map results may show a different gate.</aside>
@@ -85,7 +87,76 @@ const venues=[
 ['MM Queens College','Near LIS School, Shipra Path, Mansarovar','ExamStay directory',directory+'MM+Queens+College+Jaipur'],
 ['Maharishi Arvind Institute of Engineering & Technology','Sector 7, Mansarovar','ExamStay directory',directory+'Maharishi+Arvind+Institute+Of+Engineering+%26+Technology']
 ]
+// Extra fields: neighbourhood, search aliases, optional campus address source.
+const rtu='https://www.rtu.ac.in/index/viewdata.php?page=BTech--B-Arch-Exam-Centres22'
+const ru='https://examportal.uniraj.ac.in/circular/notice/471-28oct26.pdf#page=8'
+const originalAreas=['Sitapura','Sitapura','Tilak Nagar','Malviya Nagar','JLN Marg','University of Rajasthan','JLN Marg','Jawahar Circle','Mansarovar','Mansarovar']
+venues.forEach((row,i)=>row[5]=originalAreas[i])
+const engineering=[
+ ['Compucom Institute of Information Technology & Management','Sitapura','SP-5, 5-A, EPIP, RIICO Industrial Area, 302022','CIITM'],
+ ['Anand International College of Engineering','Kanota','Agra Road, near Kanota, 303012','AICE'],
+ ['Poornima College of Engineering','Sitapura','ISI-6, Goner Road, near Mahatma Gandhi Hospital, 302022','PCE'],
+ ['Global Institute of Technology','Sitapura','ITS-1, IT Park, EPIP, 302022','GIT'],
+ ['Aayojan School of Architecture','Sitapura','ISI-4, RIICO Institutional Area, 302022','ASA'],
+ ['Poornima Institute of Engineering & Technology','Sitapura','ISI-2, Goner Road, RIICO Industrial Area','PIET'],
+ ['Jaipur Engineering College & Research Centre','Sitapura','Shri Ram Ki Nangal, via Vatika, Tonk Road, 303905','JECRC'],
+ ['Swami Keshwanand Institute of Technology, Management & Gramothan','Jagatpura','Ramnagaria, 302025','SKIT'],
+ ['Yagyavalkya Institute of Technology','Sitapura','IP-1, Phase IV, YIT Lane, opposite Chokhi Dhani, Tonk Road, 302022','YIT'],
+ ['Arya College of Engineering & IT','Kukas','SP-42, Industrial Area, Delhi Road, 303101','ACEIT Information Technology'],
+ ['Shankara Institute of Technology','Kukas','SP-44, RIICO Industrial Area, Delhi Road, 303101','SIT'],
+ ['Jaipur Engineering College','Kukas','SP-43, RIICO Industrial Area, 303101','JEC'],
+ ['Arya Institute of Engineering & Technology','Kukas','SP-40, Industrial Area, Delhi Road, 303101','AIET'],
+ ['Rajasthan Institute of Engineering & Technology','Bhankrota','Ajmer Road, 302026','RIET']
+]
+for(const [name,area,address,alias] of engineering){
+  venues.push([name,area+', '+address,'RTU · 2026–27',rtu,'BTech / BArch odd semester listing. Confirm the campus and building on your admit card.',area,alias])
+}
+// The university groups colleges by exam area. Use named localities rather than
+// treating the university's administrative group as a street address.
+const colleges=[
+ [382,'Gyandeep Mahavidyalaya','Luniyawas','Goner Road'],
+ [829,'Shree Maharaja Vinayak College','Agra Road','Meena Paldi'],
+ [431,'Agrawal College','Agrasen Katla','Maharaja Agrasen Marg','https://www.agrawalpgcollege.in/courses/b-com-college-in-jaipur/'],
+ [847,'Maheshwari College of Commerce and Arts Mahila Mahavidyalaya','Pratap Nagar','S-5'],
+ [439,'DCS PG College','Sanganer','Raghunathpura, Ratalya, Diggi Road'],
+ [421,'SS Jain Subodh Girls College, Sanganer','Sanganer'],
+ [449,'Podar International College','Mansarovar'],
+ [413,'Akashdeep Mahila Mahavidyalaya','Mansarovar'],
+ [414,'Vedic Balika Mahavidyalaya','Mansarovar'],
+ [742,"St. Wilfred's College for Girls",'Mansarovar'],
+ [433,'Stani Memorial College','Mansarovar'],
+ [435,"St. Wilfred's College",'Mansarovar'],
+ [389,'Tagore PG Girls College','Vaishali Nagar'],
+ [679,'Rajasthan Girls College','Murlipura','Keshav Nagar'],
+ [418,'Rawat Mahila Mahavidyalaya','Ajmer Road','Karni Vihar'],
+ [464,'Vivek Mahavidyalaya','Kalwar'],
+ [678,'New Adarsh College','Jhotwara'],
+ [1218,'Bharat College','Hanuman Nagar II'],
+ [388,'Sant Jaya Charya Girls College','Shastri Nagar'],
+ [423,'Biyani Girls College','Vidyadhar Nagar','Sector 3, Mall Road, 302039','https://www.biyanicolleges.org/contact-us/'],
+ [427,'Shri Khandelwal Vaish College','Shastri Nagar'],
+ [399,'Vedic Kanya Mahavidyalaya','Raja Park'],
+ [379,"University Maharani's College",'Ram Singh Road','','https://www.uniraj.ac.in/MaharaniCollege/pages/contact.html'],
+ [394,'Kanoria PG Mahila Mahavidyalaya','Bapu Nagar','JLN Marg, near Gandhi Circle, 302004','https://kanoriacollege.in/wp-content/uploads/NOTICE-BOARDS-PHOTOGRAPHS.pdf#page=3'],
+ [872,'Mahaveer College of Commerce','C-Scheme','Mahaveer Marg'],
+ [409,'Dr BR Ambedkar PG College','Mahesh Nagar'],
+ [459,'SS Jain Subodh PG College','Rambagh','Rambagh Circle, 302004','https://subodhpgcollege.com/Contact_Us'],
+ [419,'SS Jain Subodh Girls College, Rambagh','Rambagh'],
+ [482,'University PG School of Social Sciences','University of Rajasthan']
+]
+for(const [code,name,area,road,source] of colleges){
+  venues.push([name,[area,road].filter(Boolean).join(', '),'Uniraj · College '+code,ru,
+    'University exam college list for 2027. This is a college code, not a gate or confirmed exam assignment. Check your full address.',area,String(code),source])
+}
 const aliases={
+  'कूकस':'kukas','कुकस':'kukas','जगतपुरा':'jagatpura','कानोता':'kanota','भांकरोटा':'bhankrota',
+  'सांगानेर':'sanganer','झोटवाड़ा':'jhotwara','झोटवाडा':'jhotwara','विद्याधर':'vidyadhar',
+  'वैशाली':'vaishali','प्रताप':'pratap','रामबाग':'rambagh','अजमेर':'ajmer','रोड':'road',
+  'शास्त्री':'shastri','मुरलीपुरा':'murlipura','राजा':'raja','पार्क':'park','आगरा':'agra',
+  'बापू':'bapu','महेश':'mahesh','कलवाड़':'kalwar','सी':'c','स्कीम':'scheme','पूर्णिमा':'poornima',
+  'जगत':'jagat','पुरा':'pura','लूणियावास':'luniyawas','हनुमान':'hanuman','राम':'ram',
+  'सिंह':'singh','अग्रसेन':'agrasen','कटला':'katla','जेईसीआरसी':'jecrc',
+  'एसकेआईटी':'skit','आर्य':'arya','आर्या':'arya','सुबोध':'subodh','रामबाघ':'rambagh',
   'सीतापुरा':'sitapura','जयपुर':'jaipur','गेट':'gate',
   'मानसरोवर':'mansarovar','मालवीय':'malviya','नगर':'nagar','तिलक':'tilak',
   'जवाहर':'jawahar','सर्किल':'circle','मार्ग':'marg','गोनेर':'goner',
@@ -98,18 +169,25 @@ function normalize(text){
     .replace(/[\u0900-\u097f]+/g,w=>aliases[w]||w)
     .replace(/\bgate\s*(?:no\.?\s*)?(\d+)\b/g,'gate $1')
     .replace(/\bsita pura\b/g,'sitapura')
+    .replace(/mansarover/g,'mansarovar').replace(/vidhyadhar/g,'vidyadhar')
+    .replace(/mahavidhyalaya/g,'mahavidyalaya').replace(/jhotwada/g,'jhotwara')
+    .replace(/\bagarwal\b/g,'agrawal').replace(/\bcukas\b/g,'kukas')
 }
 const clean=s=>s.replace(/[^\p{L}\p{N}]/gu,'')
+const abbreviations=new Set(engineering.map(row=>row[3].split(' ')[0].toLowerCase()))
 function search(q){
   const query=normalize(q)
   const gate=query.match(/\bgate (\d+)\b/)
   const terms=query.split(/\s+/).map(clean).filter(Boolean)
-  return venues.filter(([name,area])=>{
-    const text=normalize(name+' '+area+' Jaipur')
+  return venues.filter(([name,area,,,,locality,alias])=>{
+    const text=normalize([name,area,locality,alias,'Jaipur'].join(' '))
     if(gate && text.match(/\bgate (\d+)\b/)?.[1]!==gate[1])return false
     const letters=clean(text)
     const numbers=text.match(/\d+/g)||[]
-    return terms.every(term=>/^\d+$/.test(term)?numbers.includes(term):letters.includes(term))
+    return terms.every(term=>{
+      if(abbreviations.has(term))return alias?.split(' ')[0].toLowerCase()===term
+      return /^\d+$/.test(term)?numbers.includes(term):letters.includes(term)
+    })
   })
 }
 const byId=id=>document.getElementById(id)
@@ -132,16 +210,30 @@ function updateSaved(){
   byId('saved').textContent='Saved ('+saved.size+')'
   byId('saved').setAttribute('aria-pressed',onlySaved)
 }
+const areas=[...new Set(venues.map(row=>row[5]))].sort()
+byId('locality').innerHTML='<option value="">All Jaipur areas</option>'+areas.map(area=>
+  `<option value="${area}">${area} (${venues.filter(v=>v[5]===area).length})</option>`).join('')
+byId('coverage').textContent=venues.length+' listings across '+areas.length+' Jaipur areas and nearby towns'
+function resetFilters(){
+  byId('locality').value=''
+  byId('kind').value=''
+}
 function render(){
   updateSaved()
-  const list=search(byId('query').value).filter(([name])=>!onlySaved||saved.has(name))
-  byId('count').textContent=list.length+(onlySaved?' saved':' centre'+(list.length===1?'':'s'))
-  byId('results').innerHTML=list.map(([name,area,type,url,note])=>
+  const locality=byId('locality').value
+  const kind=byId('kind').value
+  const list=search(byId('query').value).filter(([name,,,url,,area])=>{
+    const group=url===ru?'ru':url===rtu?'rtu':'other'
+    return (!onlySaved||saved.has(name))&&(!locality||area===locality)&&(!kind||kind===group)
+  })
+  byId('count').textContent=list.length+(onlySaved?' saved':' listing'+(list.length===1?'':'s'))
+  byId('results').innerHTML=list.map(([name,area,type,url,note,,,campus])=>
     `<div class="card" data-id="${venues.findIndex(v=>v[0]===name)}">
       <details>
         <summary>${name}<small>${area}</small><em>${type}</em></summary>
         <article>
           <a href="${url}">${type} ↗</a>
+          ${campus?'<a class="campus" href="'+campus+'">Campus address ↗</a>':''}
           <p>${note||'Compare this listing with your current exam notice before travelling.'}</p>
           <div class="actions">
             <button class="plan action">Plan trip</button>
@@ -161,9 +253,11 @@ function render(){
       </details>
       <button class="bookmark" aria-label="Save ${name}" aria-pressed="${saved.has(name)}">${saved.has(name)?'Saved':'Save'}</button>
     </div>`
-  ).join('')||'<p>'+(onlySaved&&!saved.size?'No saved centres yet. Tap Save beside a venue.':'No matches. Try a shorter name or check your exam notice.')+'</p><button class="reset">Show all centres</button>'
+  ).join('')||'<p>'+(onlySaved&&!saved.size?'No saved centres yet. Tap Save beside a venue.':'No matches. Check your filters or add your own centre above.')+'</p><button class="reset">Show all centres</button>'
 }
+byId('locality').onchange=byId('kind').onchange=render
 byId('saved').onclick=()=>{
+  resetFilters()
   onlySaved=!onlySaved
   byId('query').value=''
   render()
@@ -178,6 +272,7 @@ byId('results').onclick=event=>{
   const button=event.target.closest('button')
   if(!button)return
   if(button.className==='reset'){
+    resetFilters()
     onlySaved=false
     byId('query').value=''
     render()
