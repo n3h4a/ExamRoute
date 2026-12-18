@@ -9,8 +9,10 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
+<a id="skip" href="#query">Skip to centre search</a>
 <main>
-<header><b><i>↗</i> ExamRoute</b>
+<header><b><i aria-hidden="true">↗</i> ExamRoute</b>
+<button id="language" lang="hi">हिन्दी</button>
 <div id="dock" role="navigation" aria-label="Main">
 <button id="homeLink">Home</button>
 <button id="findLink">Search</button>
@@ -92,7 +94,7 @@
 <p id="address"></p>
 <button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
 <div id="readiness">
-<strong id="readyTitle"></strong>
+<strong id="readyTitle" role="status"></strong>
 <progress id="readyMeter" max="100" aria-label="Preparation checks passed"></progress>
 <small>Each checklist item and timing check counts once. This measures preparation, not arrival odds.</small>
 <details><summary>How this is calculated</summary>
@@ -195,4 +197,5 @@
 <script src="backup.js"></script>
 <script src="exams.js"></script>
 <script src="planner.js"></script>
-<script src="metro.js"></script></html>
+<script src="metro.js"></script>
+<script src="language.js"></script></html>

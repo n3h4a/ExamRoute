@@ -155,7 +155,7 @@ function initPlanner(){
   }
   function preview(preserveStatus=false){
     const draft=read()
-    byId('finish').setCustomValidity(draft.finish && draft.finish<=draft.report?'Finish must be after reporting.':'')
+    byId('finish').setCustomValidity(draft.finish && draft.finish<=draft.report?studentText('Finish must be after reporting.'):'')
     const time=departure(draft)
     const valid=form.checkValidity()&&Number.isFinite(time)
     byId('leave').textContent=valid?'Leave by '+format(time)+' IST'+(time<=Date.now()?' · Departure time has passed':''):'Enter the reporting time and journey duration.'
@@ -302,7 +302,7 @@ function initPlanner(){
     byId('planStatus').textContent='New exam. Travel and buffer copied from the saved trip.'
   }
   byId('clearPlan').onclick=()=>{
-    if(confirm('Clear the timing and checklist for this trip?')){
+    if(confirm(studentText('Clear the timing and checklist for this trip?'))){
       plans.delete(tripKey)
       dialog.close()
       persist('Plan cleared.')
@@ -320,7 +320,7 @@ function initPlanner(){
   document.querySelectorAll('.chips button').forEach((btn,i)=>btn.onclick=()=>{
     onlySaved=false
     resetFilters()
-    byId('query').value=i===3?'':btn.textContent
+    byId('query').value=i===3?'':['Sitapura','Mansarovar','Kukas'][i]
     render()
   })
   byId('results').addEventListener('click',async e=>{
@@ -386,7 +386,7 @@ function initPlanner(){
     delay.onclick=()=>saveJourney({...plan.journey,eta:Math.max(Date.now(),plan.journey.eta)+600000})
     arrive.onclick=()=>saveJourney({...plan.journey,end:Date.now()})
     reset.onclick=()=>{
-      if(!confirm('Clear this journey timer and arrival record? Your saved trip will stay.'))return
+      if(!confirm(studentText('Clear this journey timer and arrival record? Your saved trip will stay.')))return
       input.value=plan.travel
       saveJourney(undefined)
     }
@@ -516,7 +516,7 @@ function initPlanner(){
       element('p','GitHub hosts this site. Facility reports use ChatGPT sign-in on a separate site. The service stores a hashed account identifier. Only approved venue details, facility observations and dates appear publicly. Withdraw via My reports. Loading a map sends the venue to Google.'),
       element('p','Clearing this browser does not delete GitHub posts, exported files, calendar events or plans on other devices.'),clear)
     clear.onclick=()=>{
-      if(!confirm('Delete all ExamRoute bookmarks, trips and checklist progress in this browser?'))return
+      if(!confirm(studentText('Delete all ExamRoute bookmarks, trips and checklist progress in this browser?')))return
       try{
         localStorage.removeItem(key)
         localStorage.removeItem(storageKey)

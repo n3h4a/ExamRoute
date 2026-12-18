@@ -283,3 +283,19 @@ section :focus-visible{outline-color:#ffd196}
 .visitPrompt{background:#edf5ee;margin:12px 0 20px;padding:16px;border-radius:14px}
 .visitPrompt p{margin:6px 0}
 .visitLink{display:inline-block;padding:12px 0;color:#14584d;font-weight:700}
+#skip{position:fixed;left:12px;top:8px;z-index:99;background:white;color:#10483f;padding:12px;transform:translateY(-160%)}
+#skip:focus{transform:none}
+#language{font-size:16px;font-weight:700;padding:8px 14px}
+html[lang=hi] :is(h1,h2,h3,summary,button,label,small,#dayClock,#countdown){line-height:1.5;letter-spacing:normal}
+html[lang=hi] #dock button{font-size:14px}
+html[lang=hi] button{white-space:normal}
+html[lang=hi] header{gap:6px}
+html[lang=hi] section h1{font-size:clamp(26px,4vw,40px)}
+html[lang=hi] .chips{flex-wrap:wrap}
+html[lang=hi] .bookmark{max-width:82px}
+html[lang=hi] .pair{flex-wrap:wrap}
+html[lang=hi] .pair label{min-width:115px;flex:1}
+@media(max-width:960px){header{justify-content:space-between}header #dock{margin-inline:auto}}
+@media(max-width:480px){html[lang=hi] #dock button{font-size:12px}#dock{padding-left:6px;padding-right:6px}}
+@media(forced-colors:active){:focus-visible{outline:3px solid Highlight}button[aria-pressed=true]{border:3px double Highlight}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

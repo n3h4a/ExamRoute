@@ -36,7 +36,8 @@ async function handle(req,env){
   const selected=url.searchParams.get('venue')
   if(!id){
     if(req.method!=='GET')return fail(401,'Sign in first.')
-    const target=path==='/'&&Object.hasOwn(venues,selected)?'/?venue='+selected:path
+    let target=path==='/'&&Object.hasOwn(venues,selected)?'/?venue='+selected:path
+    if(url.searchParams.get('lang')==='hi')target+=(target.includes('?')?'&':'?')+'lang=hi'
     return page('Exam centre reports',`<section><p>Sign in to submit an observation or manage your reports. The reviewer sees the venue, facility, availability and date. Approved observations are public without a profile or name.</p><a class="cta" target="_top" href="/signin-with-chatgpt?return_to=${encodeURIComponent(target)}">Sign in with ChatGPT</a></section>`)
   }
   if((path==='/admin'||path==='/dashboard')&&!admin)return fail(403,'Owner access required.')
@@ -100,4 +101,37 @@ async function handle(req,env){
   }).join('')
   return page(managing?'Review queue':'My reports',nav+(managing?'<p>Approve only corroborated observations. Reject uncertain reports. A single visit cannot establish an exam policy.</p>':'')+(items||'<section>No reports yet.</section>')+(offset?'<a href="?offset='+Math.max(0,offset-30)+'">Previous</a> ':'')+(results.length>30?'<a href="?offset='+(offset+30)+'">Next</a>':''))
 }
-export default {async fetch(req,env){try{return await handle(req,env)}catch{return fail(503,'Service unavailable. Please retry later.')}}}
+const hindiLabels={
+  'Back to directory':'सूची पर लौटें','Exam centre reports':'परीक्षा केंद्र की रिपोर्ट','Sign in with ChatGPT':'ChatGPT से साइन इन करें',
+  'Sign in to submit an observation or manage your reports. The reviewer sees the venue, facility, availability and date. Approved observations are public without a profile or name.':'रिपोर्ट भेजने या देखने के लिए साइन इन करें। समीक्षक केंद्र, सुविधा, उपलब्धता और तारीख देखेंगे। स्वीकृत जानकारी बिना नाम या प्रोफ़ाइल के सार्वजनिक होगी।',
+  'What did you find?':'केंद्र पर क्या मिला?','Report a visit':'अनुभव साझा करें','My reports':'मेरी रिपोर्ट','Sign out':'साइन आउट',
+  'Exam centre':'परीक्षा केंद्र','Select centre':'केंद्र चुनें','Date observed (India)':'केंद्र पर जाने की तारीख (भारत)',
+  'Confirm or dispute a listing with your own visit. Choose at least one answer. Skip anything you did not check. Each answer is reviewed separately. Limit 12 answers per day.':'अपने अनुभव के आधार पर कम से कम एक उत्तर चुनें। जो नहीं देखा उसे छोड़ दें। हर उत्तर की अलग समीक्षा होगी। रोज़ अधिकतम 12 उत्तर भेज सकते हैं।',
+  'Skip · did not check':'छोड़ें · जाँच नहीं की','Available':'उपलब्ध','Unavailable':'अनुपलब्ध','Bag storage':'बैग रखने की जगह','Drinking water':'पीने का पानी','Toilets':'शौचालय','Step-free entrance':'बिना सीढ़ियों वाला प्रवेश','Parking':'पार्किंग','Waiting area':'प्रतीक्षा की जगह',
+  'Submit only what you observed in the last 90 days. The app stores a hashed account identifier for access control. Pending reports are private to you and the reviewer. Approved venue, facility, availability and dates become public. You can withdraw a report from My reports.':'केवल पिछले 90 दिनों की जानकारी दें। पहुँच नियंत्रण के लिए खाते की पहचान हैश के रूप में रखी जाती है। लंबित रिपोर्ट सिर्फ़ आप और समीक्षक देख सकते हैं। मंज़ूरी के बाद केंद्र, सुविधा, उपलब्धता और तारीखें सार्वजनिक होंगी। आप मेरी रिपोर्ट से रिपोर्ट वापस ले सकते हैं।',
+  'Submit for review':'समीक्षा के लिए भेजें','Withdraw':'वापस लें','approved':'स्वीकृत','pending':'लंबित','withdrawn':'वापस ली गई','rejected':'अस्वीकृत',
+  'No reports yet.':'अभी कोई रिपोर्ट नहीं है।','Next':'आगे','Previous':'पीछे','Request unavailable':'अनुरोध पूरा नहीं हुआ','Return to reports':'रिपोर्ट पर लौटें',
+  'Check the venue and enter a real date in the past 90 days.':'केंद्र जाँचें और पिछले 90 दिनों की सही तारीख दें।',
+  'Nothing submitted. A facility was already reported for that date or this visit exceeds 12 answers today. Check My reports and skip duplicates.':'कुछ नहीं भेजा गया। उस तारीख की रिपोर्ट पहले भेजी गई है या आज के 12 उत्तर पूरे हो गए हैं। मेरी रिपोर्ट देखें।',
+  'Invalid visit form.':'रिपोर्ट फ़ॉर्म जाँचें।','No eligible report found.':'कोई योग्य रिपोर्ट नहीं मिली।','Service unavailable. Please retry later.':'सेवा उपलब्ध नहीं है। बाद में प्रयास करें।'
+}
+async function languageResponse(req,response){
+  const url=new URL(req.url)
+  if(url.searchParams.get('lang')!=='hi'||!['/','/mine','/submit','/decision'].includes(url.pathname))return response
+  if(response.status===303&&response.headers.get('Location')==='/mine'){
+    response.headers.set('Location','/mine?lang=hi')
+    return response
+  }
+  if(!response.headers.get('Content-Type')?.includes('text/html'))return response
+  const translate=s=>Object.hasOwn(hindiLabels,s)?hindiLabels[s]:s
+  const html=(await response.text()).replace('<html lang="en">','<html lang="hi">')
+    .replace(/>([^<>]+)</g,(_,text)=>'>'+text.split(' · ').map(s=>translate(s==='available'?'Available':s==='unavailable'?'Unavailable':s)).join(' · ')+'<')
+    .replaceAll('Skip · did not check',hindiLabels['Skip · did not check'])
+    .replace(/(action|href)="(\/(?:mine|submit|decision)?)"/g,'$1="$2?lang=hi"')
+    .replaceAll('href="?offset=','href="?lang=hi&amp;offset=')
+  return new Response(html,{status:response.status,headers:response.headers})
+}
+export default {async fetch(req,env){
+  try{return await languageResponse(req,await handle(req,env))}
+  catch{return languageResponse(req,fail(503,'Service unavailable. Please retry later.'))}
+}}
