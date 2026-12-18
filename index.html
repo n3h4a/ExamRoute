@@ -53,8 +53,28 @@
 <label for="venueBlock">Or enter the venue name and address</label>
 <textarea id="venueBlock" maxlength="500" rows="3" autocomplete="off" spellcheck="false" placeholder="Try iDZ Sitapura, Gate 2"></textarea>
 <button id="sampleCard">Try an example</button>
+<button id="joinStudy">Volunteer for a reader test · रीडर परीक्षण</button>
 <p id="matchCount" aria-live="polite"></p>
 <div id="matches"></div>
+</dialog>
+<dialog id="study" aria-labelledby="studyTitle">
+<button id="leaveStudy">Close &amp; clear · बंद करें</button>
+<h2 id="studyTitle">Test the reader · रीडर जाँचें</h2>
+<p>Adults only. Use one previously untested Jaipur notice from a past exam. Crop to the venue name and address alone. Remove names, IDs, photos and codes. Skip if unsure.</p>
+<p lang="hi">केवल वयस्क। जयपुर की पुरानी परीक्षा की पहली बार जाँची जा रही तस्वीर में सिर्फ़ केंद्र का नाम और पता रखें। निजी जानकारी और कोड हटाएँ।</p>
+<p>Processing stays here. Only share the score code if you want it counted in published totals. GitHub posts and usernames are public. Never send the image or text.</p>
+<p lang="hi">फ़ाइल यहीं रहती है। केवल स्कोर कोड साझा करें। GitHub पर नाम और पोस्ट सार्वजनिक हैं। तस्वीर या पाठ कभी न भेजें।</p>
+<label class="consent"><input id="agreeStudy" type="checkbox"> I am 18+, have permission and consent to this test · मैं 18+ हूँ और अनुमति व सहमति देता/देती हूँ</label>
+<fieldset disabled id="studyInputs">
+<legend>Before scanning · स्कैन से पहले</legend>
+<label>Actual campus · सही केंद्र<select id="truth"><option value="">Choose · चुनें</option><option value="-1">Missing from directory · सूची में नहीं</option></select></label>
+<label>Type the exact venue text including any label · केंद्र का पाठ हूबहू लिखें<textarea id="transcript" maxlength="500" autocomplete="off" spellcheck="false"></textarea></label>
+<label><input type="checkbox" id="studyHindi"> Include Hindi · हिन्दी भी</label>
+<label>Venue crop · केवल केंद्र (PNG/JPEG ≤ 10 MB)<input type="file" id="crop" accept="image/png,image/jpeg"></label>
+<button id="evaluateCrop">Run once · जाँचें</button>
+</fieldset>
+<div role="status" id="studyResult"></div>
+<a id="sendScore" hidden target="_blank" rel="noopener noreferrer">Review public GitHub post · सार्वजनिक पोस्ट देखें</a>
 </dialog>
 <div id="examHub">
 <label for="examChoice">Which exam are you taking?</label>
@@ -222,6 +242,7 @@
 <script src="app.js"></script>
 <script src="guide.js"></script>
 <script src="reader.js"></script>
+<script src="study.js"></script>
 <script src="family.js"></script>
 <script src="backup.js"></script>
 <script src="exams.js"></script>

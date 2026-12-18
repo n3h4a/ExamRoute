@@ -127,6 +127,14 @@ async function scanCard(file,hindi,signal,progress){
   }finally{await worker.terminate()}
 }
 
+function scannedFields(raw,match){
+  const data=cardFields(raw)
+  // Only accept short unlabelled crops without common personal fields.
+  if(!data.address && raw.length<=240 && !/candidate|roll|registration|birth|dob|name|email|@|\d{7}|application|phone|mobile|father|mother|signature|gender|category/i.test(raw)
+    && match(raw).some(row=>row.strong))data.address=raw.trim()
+  return data
+}
+
 function setupReader(open){
   const match=buildMatcher(venues)
   const dialog=byId('reader'),field=byId('venueBlock'),file=byId('cardFile')
@@ -206,11 +214,8 @@ function setupReader(open){
     try{
       progress('Reading on this device…')
       const raw=await scanCard(selected,byId('hindiOCR').checked,job.signal,progress)
-      const data=cardFields(raw)
+      const data=scannedFields(raw,match)
       if(job.signal.aborted)return
-      // Only accept unlabelled crops when short and free of common personal fields.
-      if(!data.address && raw.length<=240 && !/candidate|roll|registration|birth|dob|name|email|@|\d{7}|application|phone|mobile|father|mother|signature|gender|category/i.test(raw)
-        && match(raw).some(row=>row.strong))data.address=raw.trim()
       field.value=data.address
       report=data.address?data.report:''
       progress(!data.address?'No labelled venue found. Type the centre below.':report?

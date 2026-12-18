@@ -1,4 +1,9 @@
 *{box-sizing:border-box}
+#study label,#studyResult{display:block;margin:14px 0;font-size:15px}
+#study fieldset{min-width:0;border:1px solid #b9cdc6;border-radius:14px}
+#study :is(textarea,select,input[type=file]){display:block;width:100%;max-width:100%;margin-top:7px}
+#study input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+#studyResult{font-weight:700;overflow-wrap:anywhere}
 #activityChoice,.consent{padding:16px;background:#e4f3ed;border-radius:16px;margin:16px 0}
 #activityChoice p{margin-top:0}
 .consent input{display:inline-block;vertical-align:middle;accent-color:#105448;width:20px;height:20px;margin:0 5px 0 0}

@@ -9,6 +9,8 @@
 
 # ExamRoute
 
+**Help test Jaipur centre matching.** Adults with a past exam notice can [try the local reader study](https://n3h4a.github.io/ExamRoute/#study). Use only a cropped venue block. Share only the score code. [Study design and results](docs/STUDY.md)
+
 [![Verify and publish ExamRoute](https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml/badge.svg)](https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml)
 
 **Planning the trip home?** Open **My trips → Return, costs & family** for a saved exam. Check the return time, track rupee expenses and preview a message before sharing. [How to use it](docs/STUDENT-GUIDE.md#return-costs-and-family)

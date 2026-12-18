@@ -55,7 +55,30 @@ async function check(){
     await page.click('#matches article:first-child button')
     assert.equal(await page.inputValue('#report'),'2030-12-17T09:30')
     assert.equal(await page.inputValue('#venueBlock'),'')
-    console.log('Reader passed')
+    await page.goto((process.argv[2]||'http://localhost:'+server.address().port+'/ExamRoute/')+'#study')
+    await page.waitForSelector('#study[open]')
+    assert(await page.isDisabled('#crop'))
+    await page.check('#agreeStudy')
+    await page.selectOption('#truth',{label:'Jaipur Engineering College'})
+    await page.fill('#transcript','Jaipur Engineering College')
+    const sampleImage=await page.evaluate(()=>{
+      const c=document.createElement('canvas')
+      c.width=800;c.height=120
+      const ctx=c.getContext('2d')
+      ctx.fillStyle='white';ctx.fillRect(0,0,800,120)
+      ctx.fillStyle='black';ctx.font='42px Arial'
+      ctx.fillText('Jaipur Engineering College',30,75)
+      return c.toDataURL().split(',')[1]
+    })
+    await page.setInputFiles('#crop',{...photo,buffer:Buffer.from(sampleImage,'base64')})
+    await page.click('#evaluateCrop')
+    await page.waitForSelector('#sendScore:visible',{timeout:65000})
+    assert.equal(await page.getAttribute('#sendScore','href'),'https://github.com/n3h4a/ExamRoute/issues/new?title=Reader%20study&body=ER1-E-I-S-T-T')
+    assert(await page.evaluate(()=>study.scrollWidth<=study.clientWidth))
+    await page.uncheck('#agreeStudy')
+    for(const id of ['crop','transcript','truth'])assert.equal(await page.inputValue('#'+id),'')
+    assert.equal(await page.getAttribute('#sendScore','href'),null)
+    console.log('Reader and offline volunteer study passed')
   }finally{await browser.close()}
 }
 server.listen(0,'localhost',()=>check().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>server.close()))

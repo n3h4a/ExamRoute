@@ -1,4 +1,16 @@
 const assert=require('node:assert/strict')
+const rank=require('./study.js'),summarize=require('./scripts/study.cjs')
+const good={name:'A',conflicts:[]},other={name:'B',conflicts:[]}
+assert.equal(rank([good],'A'),'T')
+assert.equal(rank([other,good],'A'),'L')
+assert.equal(rank([{...good,conflicts:['Gate']}],'A'),'C')
+assert.equal(rank([other],undefined),'W')
+assert.equal(rank([],undefined),'N')
+const sampleStats=summarize(['ER1-E-I-D-T-N','ER1-E-I-F-T-F','ER1-H-O-S-N-N'])
+assert.equal(sampleStats['E-I'].total,2)
+assert.equal(sampleStats['E-I'].paired.TN,1)
+assert.equal(sampleStats['H-O'].scan.N,1)
+for(const bad of ['ER1-E-I-S-T-F','ER1-H-O-S-T-T','ER1-E-I-S-T-T extra'])assert.throws(()=>summarize([bad]))
 const fs=require('node:fs')
 const source=['directory','app','guide','reader'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {venues,match,cardFields}=new Function('document',"const reportsOrigin='https://example.test';"+source+
