@@ -45,6 +45,7 @@ function restorePreview(data,local,bookmarks,directory,guides){
       p.done.every(n=>Number.isInteger(n)&&n>=0&&n<(p.exam?6:4)))
     ensure((p.report===''?(p.travel===''||minutes(p.travel,1,2880)):date(p.report)&&minutes(p.travel,1,2880))&&minutes(p.buffer,0,720))
     ensure(p.finish===undefined||p.finish===''||(date(p.finish)&&p.finish>p.report&&p.report))
+    if(p.extras!==undefined)ensure((typeof module==='undefined'?validExtras:require('./family.js').validExtras)(p.extras))
     const fingerprint=identity(id,p)
     if(local.has(id)||incoming.has(id)||known.has(fingerprint)){
       skipped.push(name)
@@ -52,7 +53,7 @@ function restorePreview(data,local,bookmarks,directory,guides){
     }
     known.add(fingerprint)
     incoming.set(id,{venue:name,privateAddress:p.privateAddress,exam:p.exam||'',done:p.done,
-      report:p.report,finish:p.finish||'',travel:p.travel,buffer:p.buffer})
+      report:p.report,finish:p.finish||'',travel:p.travel,buffer:p.buffer,extras:p.extras})
   }
   return {incoming,additions,skipped}
 }

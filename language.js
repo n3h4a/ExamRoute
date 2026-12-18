@@ -294,7 +294,7 @@ function setupLanguage(){
   function translate(node){
     if(node.nodeType===3){
       const parent=node.parentElement
-      if(!parent||!node.data.trim()||parent.closest('script,style,textarea,svg,#language,#planHeading,#dayVenue,#dayAddress,.ticket,.tripRow:not(:has(small))'))return
+      if(!parent||!node.data.trim()||parent.closest('script,style,textarea,svg,#language,#planHeading,#dayVenue,#dayAddress,#familyVenue,.ticket,.tripRow:not(:has(small))'))return
       if(parent.matches('.tripRow,.card summary,#nextTrip h2,#matches strong,.card summary small,#campusPick option,#locality option[value]:not([value=""]),#metroStart option'))return
       const old=originals.get(node)
       const source=old&&old.value===node.data?old.source:node.data
@@ -389,4 +389,13 @@ for(const [en,hi] of [
   ['RRB named Gate 2 and centre code 41683 for an affected shift on 21 Dec 2025. Confirm your own gate and shift.','RRB ने 21 दिसंबर 2025 की एक पाली में गेट 2 और केंद्र कोड 41683 बताया था। अपना गेट और पाली जाँचें।'],
   ['Calendar files include venue names and times. Check that your calendar accepted the 30-minute departure reminders.','कैलेंडर फ़ाइल में केंद्र और समय हैं। प्रस्थान से 30 मिनट पहले का रिमाइंडर जाँचें।']
 ])hindiText.set(en,hi)
+for(const pair of [
+  ['Return, costs & family','वापसी, खर्च और परिवार'],['Plan your return','वापसी की योजना'],['Leave the centre (IST)','केंद्र से निकलें (IST)'],
+  ['Check return time','वापसी का समय जाँचें'],['Return arrival','वापसी पर आगमन'],
+  ['Return time no longer fits this exam. Save the trip and update your return before sharing.','वापसी का समय परीक्षा से मेल नहीं खाता। यात्रा सहेजें और साझा करने से पहले वापसी का समय बदलें।'],
+  ['Transport','साधन'],['Return minutes','वापसी के मिनट'],['Choose later','बाद में चुनें'],['Bus','बस'],['Metro','मेट्रो'],['Cab / auto','कैब / ऑटो'],['Train','ट्रेन'],['Family pickup','परिवार लेने आएगा'],['Other','अन्य'],
+  ['Trip expenses · ₹','यात्रा का खर्च · ₹'],['Save return and expenses','वापसी और खर्च सहेजें'],['Return and expenses saved.','वापसी और खर्च सहेजे गए।'],
+  ['Family update','परिवार को सूचना'],['Choose what to include. Only the preview is shared. No location tracking.','जानकारी चुनें। केवल नीचे दिख रहा संदेश साझा होगा। लोकेशन ट्रैक नहीं होती।'],
+  ['Message preview','संदेश देखें'],['Copy message','संदेश कॉपी करें'],['Open share menu','साझा करने का मेनू खोलें']
+])hindiText.set(...pair)
 setupLanguage()

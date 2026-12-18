@@ -77,3 +77,11 @@ Open **My trips** after the expected finish time. If no finish was entered, the 
 Sign in, confirm the venue and enter the actual visit date. Select available or unavailable for each facility you checked. Leave other fields on Skip. Submit the visit within 90 days. A reviewer considers each answer separately. You can withdraw pending or approved answers in **My reports**.
 
 Counts reflect accounts, not guaranteed facility availability. Contact the organiser if you depend on storage or accessibility arrangements.
+## Return, costs and family
+
+Save a trip with a reporting time. Open **My trips → Return, costs & family**, or use the same button in the saved planner or exam day view.
+
+- Enter your departure from the centre in IST and the expected journey length. Include waiting time. The arrival estimate supports overnight journeys. The app checks the outbound schedules of other trips and flags a return before exam finish. Check service times yourself.
+- Enter a budget and actual amounts in rupees, including up to two decimal places. Blank budget means no spending limit. Choose **Save return and expenses** to store these details locally and include them in future encrypted backups. Saving the main trip is separate.
+- Check only the information you want to share. The preview uses the saved exam schedule and currently entered return and cost values. Only the total is included for expenses. All options start off each time. Choose **Copy message** or, on supported devices, **Open share menu**. Clipboard contents can be visible to other apps. There is no automatic message, live location or background tracking.
+- To clear return details, empty both time fields and reset the transport choice. Clear any costs you want removed and save again. Existing exported backups and messages remain unchanged.

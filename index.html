@@ -93,6 +93,7 @@
 <h2 id="planHeading">Plan your trip</h2>
 <p id="address"></p>
 <button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
+<button id="familyPlan" class="familyOpen" hidden>Return, costs &amp; family</button>
 <div id="readiness">
 <strong id="readyTitle" role="status"></strong>
 <progress id="readyMeter" max="100" aria-label="Preparation checks passed"></progress>
@@ -174,6 +175,33 @@
 <div id="dayTasks"></div>
 <p id="dayStatus" role="status"></p>
 <button id="editDay">Edit saved trip</button>
+<button id="familyDay" class="familyOpen">Return, costs &amp; family</button>
+</dialog>
+<dialog id="family" aria-labelledby="familyHeading">
+<div class="dialogTop"><strong>ExamRoute · IST</strong><button class="close" aria-label="Close">×</button></div>
+<h2 id="familyHeading">Return, costs &amp; family</h2>
+<p id="familyVenue" translate="no"></p>
+<form id="familyForm">
+<h3>Plan your return</h3>
+<p id="finishNote"></p>
+<label>Leave the centre (IST)<input type="datetime-local" id="backStart" min="2025-01-01T00:00" max="2100-12-31T23:59"></label>
+<div class="returnPair">
+<label>Transport<select id="backMode"><option value="">Choose later</option><option value="bus">Bus</option><option value="metro">Metro</option><option value="cab">Cab / auto</option><option value="train">Train</option><option value="pickup">Family pickup</option><option value="other">Other</option></select></label>
+<label>Return minutes<input id="backMinutes" type="number" min="1" max="2880" step="1"></label>
+</div>
+<p id="backResult" role="status"></p>
+<h3>Trip expenses · ₹</h3>
+<div id="costFields"></div>
+<p id="expenseResult" role="status"></p>
+<button class="action" id="saveFamily">Save return and expenses</button>
+<p id="familyStatus" role="status"></p>
+</form>
+<h3>Family update</h3>
+<p>Choose what to include. Only the preview is shared. No location tracking.</p>
+<div id="shareChoices"></div>
+<label>Message preview<textarea id="familyPreview" readonly rows="5"></textarea></label>
+<div class="actions"><button id="copyFamily">Copy message</button><button id="shareFamily" class="action">Open share menu</button></div>
+<p id="shareStatus" role="status"></p>
 </dialog>
 <dialog id="tool" aria-labelledby="toolTitle">
 <div class="dialogTop"><strong>EXAMROUTE</strong><button class="close" aria-label="Close">×</button></div>
@@ -194,6 +222,7 @@
 <script src="app.js"></script>
 <script src="guide.js"></script>
 <script src="reader.js"></script>
+<script src="family.js"></script>
 <script src="backup.js"></script>
 <script src="exams.js"></script>
 <script src="planner.js"></script>

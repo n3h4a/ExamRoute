@@ -151,6 +151,7 @@ function initPlanner(){
       byId('planStatus').textContent=message
     }catch{byId('planStatus').textContent='Device storage unavailable. Changes last only until reload.'}
     byId('another').hidden=!plans.has(tripKey)
+    byId('familyPlan').hidden=!plans.get(tripKey)?.report
     upcoming()
   }
   function preview(preserveStatus=false){
@@ -166,6 +167,9 @@ function initPlanner(){
     byId('scenario').hidden=!valid||!!underway||Date.parse(draft.report+':00+05:30')<=Date.now()
     byId('clashes').replaceChildren()
     if(valid){
+      if(stored?.extras?.start&&returnSummary(draft,stored.extras).invalid){
+        byId('clashes').append(element('p','Return time no longer fits this exam. Save the trip and update your return before sharing.'))
+      }
       if(!byId('scenario').hidden)updateScenario()
       if(underway)byId('clashes').append(element('p',underway.arrived?'Arrival already recorded.':'Journey started. Update remaining travel time in Exam day view.'))
       for(const other of overlaps(tripKey,draft,plans))
@@ -233,6 +237,8 @@ function initPlanner(){
     const plan=plans.get(id)||fresh||{report:'',travel:'',buffer:'30',done:[]}
     const name=current=plan.venue||id
     byId('another').hidden=!plans.has(id)
+    byId('familyPlan').hidden=!plan.report||!plans.has(id)
+    byId('familyPlan').onclick=()=>openFamily(id)
     byId('planHeading').textContent=name
     privateAddress=customAddress||plan.privateAddress
     const address=privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'
@@ -290,7 +296,8 @@ function initPlanner(){
     }
     const previous=plans.get(tripKey)
     const journey=previous?.report===read().report?previous.journey:undefined
-    plans.set(tripKey,{...read(),journey,venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
+    const extras=previous?.extras
+    plans.set(tripKey,{...read(),journey,extras,venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Trip and checklist saved on this device.')
     if(!privateAddress)recordActivity('plan',venues.find(v=>v[0]===current)[9])
   }
@@ -355,6 +362,7 @@ function initPlanner(){
   }
   function openDay(id){
     const plan=plans.get(id)
+    byId('familyDay').onclick=()=>openFamily(id)
     const modal=byId('day'),input=byId('minutesLeft'),estimate=byId('dayEstimate')
     const name=plan.venue||id
     const address=plan.privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'
@@ -490,7 +498,15 @@ function initPlanner(){
   byId('seeResults').onclick=jumpResults
   byId('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)jumpResults()}
   byId('scanLink').onclick=()=>byId('readCard').click()
-  setupGuide(plans,openPlan,format,openDay)
+  function openFamily(id){
+    const plan=plans.get(id)
+    showFamily(plan,plan.venue||id,plans,id,extras=>{
+      plan.extras=extras
+      persist('Return and expenses saved.')
+      return byId('planStatus').textContent
+    })
+  }
+  setupGuide(plans,openPlan,format,openDay,openFamily)
   setupBackup(plans,key,()=>{upcoming();render()})
   setupReader((name,time)=>{
     if(!time)return openPlan(name)

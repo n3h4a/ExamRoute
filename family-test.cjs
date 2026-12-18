@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict')
+const {validExtras,paise,returnSummary}=require('./family.js')
+const {restorePreview}=require('./backup.js')
+assert.equal(paise('0.10')+paise('0.2'),30)
+for(const bad of ['-5','1.234','0x2','1e5','99999999'])assert(Number.isNaN(paise(bad)))
+const extras={start:'2030-01-01T23:30',minutes:65,mode:'bus',food:300,budget:100,outbound:null,returnFare:20,stay:null,other:null}
+const plan={report:'2030-01-01T09:00',finish:'2030-01-01T13:00',travel:'60',buffer:'30',done:[],extras}
+const summary=returnSummary(plan,extras)
+assert.equal(summary.remaining,-220)
+assert.equal(summary.end,Date.parse('2030-01-02T00:35:00+05:30'))
+assert.equal(returnSummary(plan,{...extras,start:'2030-01-01T12:59'}).invalid,true)
+assert(validExtras(extras))
+const check=x=>restorePreview({trips:[['College',{...plan,extras:x}]],saved:[]},new Map(),new Set(),new Set(['College']),new Map())
+assert.deepEqual(check(extras).incoming.get('College').extras,extras)
+for(const item of [{start:'2030-02-30T00:00'},{mode:'invalid'},{food:-1},{minutes:0},{share:true}])
+  assert.throws(()=>check({...extras,...item}))
+console.log('Paise, overnight return and backup validation passed')

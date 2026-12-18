@@ -80,7 +80,7 @@ function driverCard(name,address){
   }
   body.append(panel,download,element('p','Only the destination is shown. Your exam time and checklist stay private.'))
 }
-function setupGuide(plans,openPlan,format,openDay){
+function setupGuide(plans,openPlan,format,openDay,openFamily){
   byId('myTrips').onclick=()=>{
     const body=tool('My trips')
     if(!plans.size)body.append(element('p','Open a centre and choose Plan trip, or enter your own address.'))
@@ -109,6 +109,10 @@ function setupGuide(plans,openPlan,format,openDay){
         if(plan.report){
           button.append(element('small','Report by '+format(Date.parse(plan.report+':00+05:30'))+' IST'))
           if(overlaps(name,plan,plans).length)button.append(element('strong','Schedule overlap'))
+          if(plan.extras?.start){
+            const back=returnSummary(plan,plan.extras)
+            button.append(element('small',back.invalid?'Check return time':studentText('Return arrival')+' · '+format(back.end)+' IST'))
+          }
         }
         button.onclick=()=>{byId('tool').close();openPlan(name)}
         body.append(button)
@@ -117,6 +121,10 @@ function setupGuide(plans,openPlan,format,openDay){
           const day=element('button',journey?.arrived?'Arrived · View journey':journey?'Resume journey':'Exam day view')
           day.onclick=()=>{byId('tool').close();openDay(name)}
           body.append(day)
+          const family=element('button','Return, costs & family')
+          family.className='familyOpen'
+          family.onclick=()=>openFamily(name)
+          body.append(family)
           if(canReviewTrip(plan,Date.now())){
             const venue=venues.find(v=>v[0]===(plan.venue||name))
             if(venue){

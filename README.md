@@ -9,6 +9,8 @@
 
 # ExamRoute
 
+**Planning the trip home?** Open **My trips → Return, costs & family** for a saved exam. Check the return time, track rupee expenses and preview a message before sharing. [How to use it](docs/STUDENT-GUIDE.md#return-costs-and-family)
+
 **हिन्दी में इस्तेमाल करें** · ऊपर **हिन्दी** चुनें। भाषा इसी ब्राउज़र में सहेजी जाएगी। [हिन्दी निर्देश और accessibility checks](docs/ACCESSIBILITY.md)
 
 **Been to an exam centre?** Share a visit from **My trips**. Reviewed reports now show how many accounts agree or disagree for each facility. [How facility evidence works](docs/DATA.md)
