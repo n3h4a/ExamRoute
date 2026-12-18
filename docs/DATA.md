@@ -48,4 +48,8 @@ Reports cover bag storage, water, toilets, step-free entrance, parking and waiti
 
 The observation date describes a visit. The review date describes moderation. These dates can come from different submissions. Confirm arrangements such as bag storage with the organiser.
 
+Each account contributes its latest approved observation per venue and facility. A newer pending answer has no effect. Withdrawal removes the selected report, so an earlier approved visit can count again. Observations more than 90 days old contribute zero to counts. A split remains visible even when one side has more accounts. Multiple accounts do not prove independent visits.
+
+One visit can include up to six answers. Unchecked facilities are skipped. A duplicate facility for the same account, date and venue or a total above 12 answers per day rejects the whole submission. Each accepted answer enters the private review queue separately.
+
 [Suggest a correction](../CONTRIBUTING.md) · [Read the architecture](ARCHITECTURE.md)

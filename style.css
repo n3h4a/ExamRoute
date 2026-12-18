@@ -278,3 +278,8 @@ section :focus-visible{outline-color:#ffd196}
 #mapCredits{gap:14px}
 #atlas [hidden]{display:none}
 .metroLink{background:#fcebf1;border-color:#ebccda;color:#70203e;margin-bottom:12px}
+.facilityPanel .disputed{padding:10px;border-radius:10px;background:#ffead6;color:#7b3217}
+.facilityPanel .accountCounts{font-weight:650;color:#154d43}
+.visitPrompt{background:#edf5ee;margin:12px 0 20px;padding:16px;border-radius:14px}
+.visitPrompt p{margin:6px 0}
+.visitLink{display:inline-block;padding:12px 0;color:#14584d;font-weight:700}

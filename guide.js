@@ -117,6 +117,15 @@ function setupGuide(plans,openPlan,format,openDay){
           const day=element('button',journey?.arrived?'Arrived · View journey':journey?'Resume journey':'Exam day view')
           day.onclick=()=>{byId('tool').close();openDay(name)}
           body.append(day)
+          if(canReviewTrip(plan,Date.now())){
+            const venue=venues.find(v=>v[0]===(plan.venue||name))
+            if(venue){
+              const prompt=element('div','')
+              prompt.className='visitPrompt'
+              prompt.append(element('strong','Visited this centre?'),element('p','Help future students check storage, water and access. Only the public venue ID goes in the link. Sign in to report what you saw.'),feedbackLink(venue))
+              body.append(prompt)
+            }
+          }
         }
       }
     }

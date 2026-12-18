@@ -9,6 +9,8 @@
 
 # ExamRoute
 
+**Been to an exam centre?** Share a visit from **My trips**. Reviewed reports now show how many accounts agree or disagree for each facility. [How facility evidence works](docs/DATA.md)
+
 [Follow the ten-step ExamRoute 2.0 roadmap](docs/ROADMAP.md)
 
 **Arriving by metro?** Open **Jaipur Metro & campuses** to compare 11 stations, see the direction of travel and check onward directions. [Coverage, sources and limitations](docs/METRO.md)

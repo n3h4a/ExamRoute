@@ -70,3 +70,10 @@ Enter your estimated **remaining** journey in minutes, including the walk from t
 Tap **Mark arrived** at the gate. The trip leaves the next departure banner and stays in **My trips**. **Reset journey** clears the timer and recorded arrival. Changing the reporting time also clears them. Journey timestamps stay in this browser and are excluded from encrypted backups.
 
 Checklist updates carry over to your trip. **Show driver** displays the destination without the exam schedule. The view works offline once the app is cached. **Directions** opens Google Maps and sends the destination to Google.
+## Report a visit
+
+Open **My trips** after the expected finish time. If no finish was entered, the prompt appears after the reporting day in India. For public directory venues, select **Share what you found**. You can also use **Report a facility** on a listing. The link includes the venue ID only. Custom addresses never get a feedback prompt.
+
+Sign in, confirm the venue and enter the actual visit date. Select available or unavailable for each facility you checked. Leave other fields on Skip. Submit the visit within 90 days. A reviewer considers each answer separately. You can withdraw pending or approved answers in **My reports**.
+
+Counts reflect accounts, not guaranteed facility availability. Contact the organiser if you depend on storage or accessibility arrangements.

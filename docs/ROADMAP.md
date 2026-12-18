@@ -1,6 +1,6 @@
 # ExamRoute 2.0 · Ten steps
 
-**Steps 1–4 implemented.** See the [coverage audit](COVERAGE.md) and [metro guide](METRO.md). Next up is step 5, community facilities.
+**Steps 1–5 implemented.** See the [coverage audit](COVERAGE.md), [metro guide](METRO.md) and [facility evidence](DATA.md). Next up is step 6, Hindi and accessibility.
 
 Order reflects what a student needs before, during and after an exam. Keep the web app free to run, retain existing plans and label uncertain information. Each release includes documentation, regression tests and a live deployment check.
 

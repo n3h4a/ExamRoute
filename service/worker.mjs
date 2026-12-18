@@ -21,7 +21,13 @@ async function handle(req,env){
   const db=env.DB
   if(path==='/count')return recordAction(req,db)
   if(path==='/summary'&&req.method==='GET'){
-    const {results}=await db.prepare("SELECT venue,facility,observation,MAX(observed) AS observed,MAX(reviewed) AS reviewed FROM observations WHERE status='approved' GROUP BY venue,facility,observation ORDER BY observed DESC").all()
+    const {results}=await db.prepare(`WITH ranked AS (
+      SELECT venue,facility,observation,observed,reviewed,
+        ROW_NUMBER() OVER (PARTITION BY author,venue,facility ORDER BY observed DESC,id DESC) AS pos
+      FROM observations WHERE status='approved' AND observed<=?
+    ) SELECT venue,facility,observation,MAX(observed) AS observed,MAX(reviewed) AS reviewed,
+      SUM(CASE WHEN observed>=date(?,'-90 days') THEN 1 ELSE 0 END) AS accounts
+      FROM ranked WHERE pos=1 GROUP BY venue,facility,observation ORDER BY observed DESC`).bind(today(),today()).all()
     return Response.json(results,{headers:{...headers,'Access-Control-Allow-Origin':'https://n3h4a.github.io'}})
   }
   if(!['/','/admin','/dashboard','/mine','/submit','/decision'].includes(path))return fail(404,'Page not found.')
@@ -42,12 +48,23 @@ async function handle(req,env){
     if(Number(req.headers.get('content-length')||Infinity)>2048)return fail(413,'Invalid form size.')
     const form=new URLSearchParams(await req.text())
     if(path==='/submit'){
-      const venue=form.get('venue'),facility=form.get('facility'),observation=form.get('observation'),observed=form.get('observed')
-      if(!Object.hasOwn(venues,venue)||!Object.hasOwn(facilities,facility)||!['available','unavailable'].includes(observation)||
+      const venue=form.get('venue'),observed=form.get('observed')
+      const legacy=form.has('facility')||form.has('observation')
+      const allowed=['venue','observed',...(legacy?['facility','observation']:Object.keys(facilities))]
+      if([...form.keys()].some(k=>!allowed.includes(k)||form.getAll(k).length!==1))return fail(400,'Invalid visit form.')
+      const entries=legacy?[[form.get('facility'),form.get('observation')]]:
+        Object.keys(facilities).filter(k=>form.get(k)).map(k=>[k,form.get(k)])
+      if(!Object.hasOwn(venues,venue)||!entries.length||entries.some(([f,o])=>!Object.hasOwn(facilities,f)||!['available','unavailable'].includes(o))||
         !/^\d{4}-\d{2}-\d{2}$/.test(observed)||!Number.isFinite(Date.parse(observed))||new Date(observed).toISOString().slice(0,10)!==observed||
         observed>today()||Date.parse(today())-Date.parse(observed)>90*86400000)return fail(400,'Check the venue and enter a real date in the past 90 days.')
-      const result=await db.prepare("INSERT OR IGNORE INTO observations(author,venue,facility,observation,observed,created) SELECT ?,?,?,?,?,? WHERE (SELECT count(*) FROM observations WHERE author=? AND created=?)<12").bind(author,venue,facility,observation,observed,today(),author,today()).run()
-      if(!result.meta.changes)return fail(409,'Duplicate observation or daily limit reached. Check My reports.')
+      const day=today()
+      const result=await db.prepare(`WITH visit(facility,observation) AS (VALUES ${entries.map(()=>'(?,?)').join(',')})
+        INSERT INTO observations(author,venue,facility,observation,observed,created)
+        SELECT ?,?,facility,observation,?,? FROM visit
+        WHERE (SELECT count(*) FROM observations WHERE author=? AND created=?)+?<=12
+        AND NOT EXISTS (SELECT 1 FROM observations WHERE author=? AND venue=? AND observed=? AND facility IN (SELECT facility FROM visit))`)
+        .bind(...entries.flat(),author,venue,observed,day,author,day,entries.length,author,venue,observed).run()
+      if(!result.meta.changes)return fail(409,'Nothing submitted. A facility was already reported for that date or this visit exceeds 12 answers today. Check My reports and skip duplicates.')
     }else if(path==='/decision'){
       const decision=form.get('status'),number=Number(form.get('id'))
       if(!Number.isSafeInteger(number)||number<1)return fail(400,'Invalid report.')
@@ -66,9 +83,9 @@ async function handle(req,env){
   if(path==='/'){
     return page('What did you find?',nav+`<section><form action="/submit" method="post">
     <label>Exam centre<select name="venue" required><option value="">Select centre</option>${opts(venues,selected)}</select></label>
-    <label>Facility<select name="facility" required><option value="">Select facility</option>${opts(facilities)}</select></label>
-    <label>On your visit<select name="observation" required><option value="">Select status</option><option value="available">Available</option><option value="unavailable">Unavailable</option></select></label>
-    <label>Date observed (India)<input type="date" max="${today()}" required name="observed"></label>
+    <label>Date observed (India)<input type="date" min="${new Date(Date.parse(today())-90*86400000).toISOString().slice(0,10)}" max="${today()}" required name="observed"></label>
+    <p>Confirm or dispute a listing with your own visit. Choose at least one answer. Skip anything you did not check. Each answer is reviewed separately. Limit 12 answers per day.</p>
+    ${Object.entries(facilities).map(([key,label])=>'<label>'+escape(label)+'<select name="'+key+'"><option value="">Skip · did not check</option><option value="available">Available</option><option value="unavailable">Unavailable</option></select></label>').join('')}
     <p>Submit only what you observed in the last 90 days. The app stores a hashed account identifier for access control. Pending reports are private to you and the reviewer. Approved venue, facility, availability and dates become public. You can withdraw a report from My reports.</p>
     <button>Submit for review</button></form></section>`)
   }

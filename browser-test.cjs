@@ -16,8 +16,10 @@ async function check(){
       })
       page.on('pageerror',e=>errors.push(e.message))
       if(!process.argv[2]){
+        const date=new Date(Date.now()+19800000).toISOString().slice(0,10)
+        const example={venue:'ion-digital-zone-idz-sitapura-2',facility:'bags',observed:date,reviewed:date}
         await page.route('https://examroute-jaipur-reports.modestcondor4.chatgpt.site/summary',route=>
-          route.fulfill({json:[],headers:{'Access-Control-Allow-Origin':'*'}}))
+          route.fulfill({json:[{...example,observation:'available',accounts:3},{...example,observation:'unavailable',accounts:1}],headers:{'Access-Control-Allow-Origin':'*'}}))
       }
       await page.goto(base)
       await page.waitForSelector('#network:has-text("Offline ready")')
@@ -92,6 +94,7 @@ async function check(){
       await page.waitForSelector('details[open] .facilityPanel')
       await page.waitForSelector('details[open] .facilityPanel:has-text("Reviewed reports loaded")')
       assert.equal(await page.locator('details[open] .facilityPanel b').count(),6)
+      if(!process.argv[2])assert.match(await page.innerText('details[open] .disputed'),/3 available · 1 unavailable/)
       const destination=new URL(await page.locator('details[open] .report').getAttribute('href'))
       assert.equal(destination.origin,'https://examroute-jaipur-reports.modestcondor4.chatgpt.site')
       assert.equal(destination.search,'?venue=ion-digital-zone-idz-sitapura-2')
@@ -275,6 +278,16 @@ async function check(){
       await page.click('.tripRow:has-text("Other college")')
       assert.match(await page.innerText('#address'),/Block 7/)
       assert(await page.isChecked('#tasks input'))
+      await page.evaluate(()=>{
+        const report=new Date(Date.now()-2*86400000).toISOString().slice(0,16)
+        const data=JSON.parse(localStorage.getItem('examroute.trips.v1'))
+        for(const [,p] of data){p.report=report;p.finish=''}
+        localStorage.setItem('examroute.trips.v1',JSON.stringify(data.slice(0,1).concat(data.slice(-1))))
+      })
+      await page.reload()
+      await page.click('#myTrips')
+      assert.equal(await page.locator('.visitPrompt').count(),1)
+      assert.equal(new URL(await page.getAttribute('.visitPrompt .visitLink','href')).search,'?venue=ion-digital-zone-idz-sitapura-2')
       assert.deepEqual(errors,[])
       assert.equal(counts.length,process.argv[2]?0:2)
       console.log(width,'px passed including offline reload and shared link')
