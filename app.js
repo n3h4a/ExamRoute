@@ -106,6 +106,7 @@ function render(){
           <p class="${pins?'conflict':''}">${note||'Compare this listing with your current exam notice before travelling.'}</p>
           <div class="examEvidence"></div>
           <div class="evidenceDetail">${directoryNotes.get(name)}</div>
+          <button class="metroLink" aria-haspopup="dialog">Plan from a metro station</button>
           <div class="actions">
             <button class="plan action">Plan trip</button>
             <button class="driver">Show driver</button>
@@ -174,6 +175,7 @@ byId('results').onclick=event=>{
   const card=button.closest('.card')
   if(!card||button.id==='skipCounts'||button.id==='allowCounts')return
   const [name,area]=venues[card.dataset.id]
+  if(button.className==='metroLink')return showMetro(venues[card.dataset.id][9])
   if(button.matches('.plan,.share,.driver,.report'))return
   if(button.className==='bookmark'){
     if(saved.has(name))saved.delete(name)

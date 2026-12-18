@@ -260,3 +260,21 @@ section :focus-visible{outline-color:#ffd196}
 .evidenceDetail{margin:12px 0;padding:10px 13px;background:#f2f6ef;border-radius:12px}
 .evidenceDetail small{display:block;font-size:13px}
 .evidenceDetail small+small{color:#86421a;margin-top:6px;font-weight:650}
+#explore{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px;margin-bottom:14px;background:#ffe5ce;border-color:#e9c4a2;color:#53351f;font-size:16px;text-align:left;flex-wrap:wrap}
+#explore span{font-size:13px}
+#atlas select{width:100%;display:block;margin:5px 0 12px;text-overflow:ellipsis}
+#atlas label{font-weight:650}
+#atlas .actions,#mapCredits,.atlasSwitch{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.atlasSwitch button{flex:1;padding:6px;font-size:13px}
+#atlas a:not(.action){font-size:14px;color:#12594d}
+#geoPlot{background-color:#e8f1e8;background-image:linear-gradient(#10483f0b 1px,transparent 1px),linear-gradient(90deg,#10483f0b 1px,transparent 1px);background-size:26px 26px;border-radius:16px;overflow:hidden}
+#geoPlot svg{display:block;width:100%;position:static;font:700 12px system-ui;fill:#103e36}
+#geoPlot circle,#geoPlot rect{cursor:pointer}
+.geoName{paint-order:stroke;stroke:#f6fff7;stroke-width:4;pointer-events:none}
+#atlas small{display:block;font-size:12px;margin-top:8px}
+#metroSteps{background:#fcebf1;padding:14px;border-radius:12px;color:#70203e}
+#metroSteps p{margin:6px 0 0}
+#distanceNote{font-weight:650}
+#mapCredits{gap:14px}
+#atlas [hidden]{display:none}
+.metroLink{background:#fcebf1;border-color:#ebccda;color:#70203e;margin-bottom:12px}

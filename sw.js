@@ -1,5 +1,5 @@
-const version = 'examroute-shell-16'
-const shell = ['./','./index.html','./style.css','./directory.js','./facilities.js','./activity.js','./app.js','./planner.js','./guide.js','./reader.js','./backup.js','./exams.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
+const version = 'examroute-shell-17'
+const shell = ['./','./index.html','./style.css','./directory.js','./facilities.js','./activity.js','./app.js','./planner.js','./guide.js','./reader.js','./backup.js','./exams.js','./metro.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 const optional = new Set(['./vendor/eng.traineddata.gz','./vendor/hin.traineddata.gz','./vendor/pdf.min.mjs','./vendor/pdf.renderer.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/tesseract-core-lstm.wasm.js','./vendor/tesseract.min.js','./vendor/worker.min.js'].map(path=>new URL(path,self.registration.scope).href))
 const assets = new Set(shell.map(path => new URL(path,self.registration.scope).href))
 self.addEventListener('install',event=>{

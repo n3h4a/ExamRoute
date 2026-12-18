@@ -60,6 +60,29 @@
 <div id="examHelp" aria-live="polite"></div>
 </div>
 <div class="tools"><button id="compare">Compare with admit card <span>Check gate, phase and PIN</span></button><button id="custom">＋ Add your own centre <span>Plan from any Indian address</span></button></div>
+<button id="explore" aria-haspopup="dialog">Jaipur Metro &amp; campuses <span>Explore offline map →</span></button>
+<dialog id="atlas" aria-labelledby="atlasTitle">
+<div class="dialogTop"><strong>JAIPUR · OFFLINE GUIDE</strong><button class="close" aria-label="Close metro guide">×</button></div>
+<h2 id="atlasTitle">Metro to campus</h2>
+<p id="mapCoverage"></p>
+<label for="campusPick">Choose a campus</label>
+<select id="campusPick"></select>
+<p id="pinNote"></p>
+<div class="atlasSwitch"><button id="focusMap" aria-pressed="true">Station &amp; campus</button><button id="fullMap" aria-pressed="false">City overview</button></div>
+<div id="geoPlot"></div>
+<small>● Campus &nbsp; ◇ Metro &nbsp; ··· Direct distance only. Lines do not show roads, walking paths or exact tracks.</small>
+<p id="distanceNote" role="status"></p>
+<label for="metroExit">Compare stations by straight-line distance</label>
+<select id="metroExit"></select>
+<label for="metroStart">Board at</label>
+<select id="metroStart"></select>
+<div id="metroSteps" aria-live="polite"></div>
+<div class="actions"><a class="action" id="lastMile" target="_blank" rel="noopener noreferrer">Check onward route ↗</a><button id="showCampus">View listing</button></div>
+<p>Directions send the selected station and destination to Google Maps. Check actual road access and the gate before you leave.</p>
+<a href="https://transport.rajasthan.gov.in/jmrc/" target="_blank" rel="noopener noreferrer">Jaipur Metro · check service and timings ↗</a>
+<div id="mapCredits"></div>
+<small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via Mapcarta · ODbL. Checked 18 Dec 2026.</small>
+</dialog>
 <aside>Check your admit card. Past listings and map results may show a different gate.</aside>
 <nav><b id="count" role="status"></b><div class="actions"><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label><select id="mode" aria-label="Travel mode"><option value="">Best route</option><option value="transit">Public transit</option><option value="walking">Walk</option><option value="driving">Drive</option></select></div></nav>
 <div id="notice" role="status"></div><div id="results"></div>
@@ -171,4 +194,5 @@
 <script src="reader.js"></script>
 <script src="backup.js"></script>
 <script src="exams.js"></script>
-<script src="planner.js"></script></html>
+<script src="planner.js"></script>
+<script src="metro.js"></script></html>

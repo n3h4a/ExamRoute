@@ -11,6 +11,8 @@
 
 [Follow the ten-step ExamRoute 2.0 roadmap](docs/ROADMAP.md)
 
+**Arriving by metro?** Open **Jaipur Metro & campuses** to compare 11 stations, see the direction of travel and check onward directions. [Coverage, sources and limitations](docs/METRO.md)
+
 **Will your buffer hold?** Open a trip and test traffic, pickup and gate delays together. See which checks remain and how early to leave to keep your planned margin. [Readiness and delay simulation](docs/STUDENT-GUIDE.md#readiness-and-delay-simulation)
 
 **On the way to an exam?** Open **Exam day view** and tap **Start journey**. The offline timer resumes after a reload. Add delays, check your remaining buffer and record your arrival at the gate.

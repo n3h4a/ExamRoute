@@ -341,8 +341,9 @@ function initPlanner(){
       }
     }catch(err){if(err.name!=='AbortError')status.textContent=text}
   })
-  function shared(){
-    const id=venues.findIndex(v=>slug(v[0])===location.hash.slice(1))
+  function shared(target){
+    const key=typeof target==='string'?target:location.hash.slice(1)
+    const id=venues.findIndex(v=>slug(v[0])===key)
     if(id<0)return
     onlySaved=false
     resetFilters()
@@ -528,6 +529,10 @@ function initPlanner(){
         body.replaceChildren(element('p','Saved centres and trips cleared in this browser.'))
       }catch{body.append(element('p','Browser storage was unavailable. Check your browser’s site data settings.'))}
     }
+  }
+  byId('showCampus').onclick=()=>{
+    byId('atlas').close()
+    shared(byId('campusPick').value)
   }
   shared()
   window.addEventListener('hashchange',shared)
