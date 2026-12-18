@@ -122,14 +122,14 @@ const publicDirectory={
       "Prem Niketan Senior Secondary School",
       "Jawahar Circle, 302017",
       "JVBI January 2026",
-      "https://www.jvbi.ac.in/dde/pdf/exam/2025/DISTANCE_EXAM_CENTRE_CODE_LIST_JANUARY_2026.pdf",
-      null,
+      "https://www.jvbi.ac.in/dde/pdf/exam/2025/DISTANCE_EXAM_CENTRE_CODE_LIST_JANUARY_2026.pdf#page=2",
+      "Historical listing. The original link returned 404 on 18 Dec 2026. Confirm directly with JVBI.",
       "Jawahar Circle",
       null,
       null,
       null,
       "prem-niketan-senior-secondary-school",
-      "2026-12-17"
+      "2026-12-18"
     ],
     [
       "MM Queens College",
@@ -230,10 +230,10 @@ const publicDirectory={
       "BTech / BArch odd semester listing. Confirm the campus and building on your admit card.",
       "Sitapura",
       "PIET",
-      "https://www.piet.poornima.org/PIET_NAAC_SSR/NAAC/NAAC_Second_Cycle.pdf#page=13",
+      "https://www.poornima.org/contact-us/",
       null,
       "poornima-institute-of-engineering-technology",
-      "2026-12-17"
+      "2026-12-18"
     ],
     [
       "Jaipur Engineering College & Research Centre",
@@ -724,6 +724,84 @@ const publicDirectory={
       null,
       "university-pg-school-of-social-sciences",
       "2026-12-17"
+    ],
+    [
+      "University Maharaja College",
+      "Ram Singh Road, 302001",
+      "Uniraj archive · 2018",
+      "https://www.uniraj.ac.in/circular/notice/centrelist-ugnoncoll-27feb18.pdf",
+      "Historical UG non-collegiate centre 424. Check the campus source and confirm the current centre on your notice.",
+      "Ram Singh Road",
+      "424",
+      "https://www.uniraj.ac.in/MaharajaCollege/pages/contact.html",
+      null,
+      "university-maharaja-college",
+      "2026-12-18"
+    ],
+    [
+      "Shri Bhawani Niketan Mahila PG Mahavidyalaya",
+      "Maharao Shekha Circle, Chomu Pulia, Sikar Road, 302039",
+      "Uniraj archive · 2018",
+      "https://www.uniraj.ac.in/circular/notice/centrelist-ugnoncoll-27feb18.pdf",
+      "Historical UG non-collegiate centre 400. Check the campus source and confirm the current centre on your notice.",
+      "Sikar Road",
+      "400",
+      "https://www.shribhawaniniketanmm.com/contact.php",
+      null,
+      "shri-bhawani-niketan-mahila-pg-mahavidyalaya",
+      "2026-12-18"
+    ],
+    [
+      "Alankar Mahila Mahavidyalaya",
+      "Kataria Krishi Farm, Bishnawala",
+      "Uniraj archive · 2018",
+      "https://www.uniraj.ac.in/circular/notice/centrelist-ugnoncoll-27feb18.pdf",
+      "Historical UG non-collegiate centre 403. Check the campus source and confirm the current centre on your notice.",
+      "Bishnawala",
+      "403",
+      "https://alankargirlscollege.com/landing-page/",
+      null,
+      "alankar-mahila-mahavidyalaya",
+      "2026-12-18"
+    ],
+    [
+      "Mahatma Gandhi Government School Bhainslana",
+      "Bhainslana, Kishangarh-Renwal, 303328",
+      "NIOS archive · 2026",
+      "https://cdn.nios.ac.in/cms/documents/2026/Oct/18/1792324835_NIOS_Consolidated_Details_Of_Change_Exam_Centres-_RC_Jaipur.pdf",
+      "Outside Jaipur city. Temporary replacement for 24 October 2026 only. Check the latest NIOS notice before planning.",
+      "Bhainslana",
+      null,
+      null,
+      null,
+      "mahatma-gandhi-government-school-bhainslana",
+      "2026-12-18"
+    ],
+    [
+      "Baba Shree Narayan Das Government School Chimanpura",
+      "Chimanpura, Shahpura, 303103",
+      "NIOS archive · 2026",
+      "https://cdn.nios.ac.in/cms/documents/2026/Oct/18/1792324835_NIOS_Consolidated_Details_Of_Change_Exam_Centres-_RC_Jaipur.pdf",
+      "Outside Jaipur city. Temporary replacement for 28, 29 and 31 October 2026 only. Check the latest NIOS notice before planning.",
+      "Chimanpura",
+      null,
+      null,
+      null,
+      "baba-shree-narayan-das-government-school-chimanpura",
+      "2026-12-18"
+    ],
+    [
+      "Shri Kalyan Singh Government Senior Secondary School Shahpura",
+      "Shahpura, 303103",
+      "NIOS archive · 2026",
+      "https://cdn.nios.ac.in/cms/documents/2026/Oct/18/1792324835_NIOS_Consolidated_Details_Of_Change_Exam_Centres-_RC_Jaipur.pdf",
+      "Outside Jaipur city. Temporary replacement for 2 and 4–6 November 2026 only. Check the latest NIOS notice before planning.",
+      "Shahpura",
+      null,
+      null,
+      null,
+      "shri-kalyan-singh-government-senior-secondary-school-shahpura",
+      "2026-12-18"
     ]
   ],
   "reports": []

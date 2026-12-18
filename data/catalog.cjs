@@ -8,7 +8,7 @@ const venues=[
 ['PG School of Commerce','University of Rajasthan, JLN Marg','VMOU archive',vm,'Check the department name before choosing a campus map result.'],
 ['School of Humanities','University of Rajasthan','VMOU archive',vm,'Confirm the building with the university. A campus pin alone is insufficient.'],
 ['VMOU Regional Centre','JLN Marg','VMOU archive',vm],
-['Prem Niketan Senior Secondary School','Jawahar Circle, 302017','JVBI January 2026','https://www.jvbi.ac.in/dde/pdf/exam/2025/DISTANCE_EXAM_CENTRE_CODE_LIST_JANUARY_2026.pdf'],
+['Prem Niketan Senior Secondary School','Jawahar Circle, 302017','JVBI January 2026','https://www.jvbi.ac.in/dde/pdf/exam/2025/DISTANCE_EXAM_CENTRE_CODE_LIST_JANUARY_2026.pdf#page=2','Historical listing. The original link returned 404 on 18 Dec 2026. Confirm directly with JVBI.'],
 ['MM Queens College','Near LIS School, Shipra Path, Mansarovar','ExamStay directory',directory+'MM+Queens+College+Jaipur'],
 ['Maharishi Arvind Institute of Engineering & Technology','Sector 7, Mansarovar','ExamStay directory',directory+'Maharishi+Arvind+Institute+Of+Engineering+%26+Technology']
 ]
@@ -37,7 +37,7 @@ const campuses={
   CIITM:'https://compucom.ac.in/contact-us.php',
   AICE:'https://anandice.ac.in/contact-us/',
   PCE:'https://www.poornima.org/contact-us/',
-  PIET:'https://www.piet.poornima.org/PIET_NAAC_SSR/NAAC/NAAC_Second_Cycle.pdf#page=13',
+  PIET:'https://www.poornima.org/contact-us/',
   GIT:'https://gitjaipur.com/wp-content/uploads/2023/03/AQAR-2021-22.pdf#page=6',
   ASA:'https://www.aayojan.edu.in/contact-us/',
   JECRC:'https://jecrcfoundation.com/contact-us/',
@@ -90,5 +90,25 @@ const colleges=[
 for(const [code,name,area,road,source] of colleges){
   venues.push([name,[area,road].filter(Boolean).join(', '),'Uniraj · College '+code,ru,
     'University exam college list for 2027. This is a college code, not a gate or confirmed exam assignment. Check your full address.',area,String(code),source])
+}
+for(const row of venues){
+  if(row[6]==='PIET'||row[2].startsWith('JVBI'))row[9]='2026-12-18'
+}
+const archive='https://www.uniraj.ac.in/circular/notice/centrelist-ugnoncoll-27feb18.pdf'
+const nios='https://cdn.nios.ac.in/cms/documents/2026/Oct/18/1792324835_NIOS_Consolidated_Details_Of_Change_Exam_Centres-_RC_Jaipur.pdf'
+const added=[
+  ['University Maharaja College','Ram Singh Road, 302001','Ram Singh Road','424','https://www.uniraj.ac.in/MaharajaCollege/pages/contact.html'],
+  ['Shri Bhawani Niketan Mahila PG Mahavidyalaya','Maharao Shekha Circle, Chomu Pulia, Sikar Road, 302039','Sikar Road','400','https://www.shribhawaniniketanmm.com/contact.php'],
+  ['Alankar Mahila Mahavidyalaya','Kataria Krishi Farm, Bishnawala','Bishnawala','403','https://alankargirlscollege.com/landing-page/']
+]
+for(const [name,address,area,code,campus] of added){
+  venues.push([name,address,'Uniraj archive · 2018',archive,'Historical UG non-collegiate centre '+code+'. Check the campus source and confirm the current centre on your notice.',area,code,campus,null,'2026-12-18'])
+}
+for(const [name,address,area,dates] of [
+  ['Mahatma Gandhi Government School Bhainslana','Bhainslana, Kishangarh-Renwal, 303328','Bhainslana','24 October'],
+  ['Baba Shree Narayan Das Government School Chimanpura','Chimanpura, Shahpura, 303103','Chimanpura','28, 29 and 31 October'],
+  ['Shri Kalyan Singh Government Senior Secondary School Shahpura','Shahpura, 303103','Shahpura','2 and 4–6 November']
+]){
+  venues.push([name,address,'NIOS archive · 2026',nios,'Outside Jaipur city. Temporary replacement for '+dates+' 2026 only. Check the latest NIOS notice before planning.',area,null,null,null,'2026-12-18'])
 }
 module.exports={venues,rtu,ru,vm,shortNames:engineering.map(row=>row[3].split(' ')[0].toLowerCase())}

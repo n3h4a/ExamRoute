@@ -72,6 +72,21 @@ function resetFilters(){
   byId('locality').value=''
   byId('kind').value=''
 }
+const directoryNotes=new Map(venues.map(([name,address,type,,,,,,,,checked])=>[name,sourceDetails(name,address,type,checked)]))
+function sourceDetails(name,address,type,checked){
+  const notes=['Source review · '+checked]
+  const canonical=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'')
+  const key=canonical(name)
+  for(const [other,,,,,area] of venues){
+    if(other===name){
+      if(canonical(address)===canonical(area))notes.push('Locality only. Confirm the full street address and gate.')
+    }else if(canonical(other).startsWith(key)||key.startsWith(canonical(other))){
+      notes.push('Different listing with a similar name · '+other+' ('+area+')')
+    }
+  }
+  if(type.includes('ExamStay'))notes.push('Third-party listing. Confirm with the exam authority.')
+  return notes.map(s=>'<small>'+s+'</small>').join('')
+}
 function render(){
   updateSaved()
   const locality=byId('locality').value
@@ -90,6 +105,7 @@ function render(){
           ${campus?'<a class="campus" href="'+campus+'">Campus address ↗</a>':''}
           <p class="${pins?'conflict':''}">${note||'Compare this listing with your current exam notice before travelling.'}</p>
           <div class="examEvidence"></div>
+          <div class="evidenceDetail">${directoryNotes.get(name)}</div>
           <div class="actions">
             <button class="plan action">Plan trip</button>
             <button class="driver">Show driver</button>

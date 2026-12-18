@@ -1,6 +1,6 @@
 # ExamRoute 2.0 · Ten steps
 
-**Steps 1 and 2 implemented.** Next up is step 3, venue data quality.
+**Steps 1–3 implemented.** See the [coverage audit](COVERAGE.md). Next up is step 4, maps and transport.
 
 Order reflects what a student needs before, during and after an exam. Keep the web app free to run, retain existing plans and label uncertain information. Each release includes documentation, regression tests and a live deployment check.
 

@@ -3,8 +3,8 @@ const app = "const reportsOrigin='https://example.test';"+['directory.js','app.j
 const fields = Object.create(null)
 const document = { getElementById(id){return fields[id] ??= {value:'',setAttribute(){}}} }
 const {search,route} = new Function('document',app+';return {search,route}')(document)
-assert.equal(search('').length,53)
-assert.equal(new Set(search('').map(row=>row[5])).size,30)
+assert.equal(search('').length,59)
+assert.equal(new Set(search('').map(row=>row[5])).size,35)
 assert.equal(search('sitapura').length,9)
 assert.equal(search('कूकस').length,4)
 assert.equal(search('वैशाली नगर').length,1)

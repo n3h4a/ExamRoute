@@ -24,7 +24,7 @@ flowchart TD
 
 [The catalogue](../data/catalog.cjs) contains curated venue rows and source links. [The builder](../data/database.cjs) writes them into SQLite and generates [directory.js](../directory.js). The browser searches that snapshot locally.
 
-[app.js](../app.js) normalises case, selected Hindi terms and Devanagari numerals. It checks every search term and treats standalone numbers as whole numbers. A gate number must match the gate field. For a fixed query and bounded address length, work grows linearly with the number of venues. At 53 listings that avoids an external search service.
+[app.js](../app.js) normalises case, selected Hindi terms and Devanagari numerals. It checks every search term and treats standalone numbers as whole numbers. A gate number must match the gate field. For a fixed query and bounded address length, work grows linearly with the number of venues. At 59 listings that avoids an external search service.
 
 [guide.js](../guide.js) extracts address identifiers for comparison. A matching plot number cannot rule out an incorrect entrance. The app keeps mismatches and unknowns visible.
 

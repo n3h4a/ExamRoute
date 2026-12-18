@@ -3,9 +3,9 @@ const {open,ingest,decide,snapshot}=require('./database.cjs')
 const {facilityStatus}=require('../facilities.js')
 const db=open()
 const empty=snapshot(db)
-assert.equal(empty.venues.length,53)
+assert.equal(empty.venues.length,59)
 assert.equal(empty.reports.length,0)
-assert.equal(new Set(empty.venues.map(v=>v[9])).size,53)
+assert.equal(new Set(empty.venues.map(v=>v[9])).size,59)
 const issue={number:7,state:'open',body:'EXAMROUTE1|ion-digital-zone-idz-sitapura-2|water|available|2026-01-01',user:{login:'private-test'}}
 for(const bad of ['NOT_A_VENUE','contact@example.invalid','<img>','water|extra']){
   assert.throws(()=>ingest(db,{...issue,body:issue.body.replace('water',bad)}))

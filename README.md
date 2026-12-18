@@ -23,7 +23,7 @@ ExamRoute helps students in Jaipur **check an exam address, decide when to leave
 
 | Jaipur directory | Coverage | Preparation | Community |
 | :---: | :---: | :---: | :---: |
-| **53** listings | **30** areas and nearby towns | **16** exam guides | **6** facility categories |
+| **59** listings | **35** areas and nearby towns | **16** exam guides | **6** facility categories |
 
 ## Try an exam morning
 
@@ -43,7 +43,7 @@ Your reporting time is **9:00 am**. The journey takes an hour, but your admit ca
 > [!IMPORTANT]
 > Only your current admit card and exam authority can confirm your assigned centre and gate. The directory includes past exam venues and college listings. A matching address, map pin or community report cannot confirm your assignment.
 
-If a search returns no listings, choose **Check similar names across Jaipur**. Compare localities, follow the source links and check the dates. The [matching tests](docs/READER.md#reproduce-the-checks) cover 212 generated spelling errors across 53 names.
+If a search returns no listings, choose **Check similar names across Jaipur**. Compare localities, follow the source links and check the dates. The [matching tests](docs/READER.md#reproduce-the-checks) cover 236 generated spelling errors across 59 names.
 
 ## What works offline?
 

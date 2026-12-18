@@ -18,12 +18,13 @@ function open(filename=':memory:'){
       source_label=excluded.source_label,source_url=excluded.source_url,note=excluded.note,
       locality=excluded.locality,aliases=excluded.aliases,campus_url=excluded.campus_url,
       pin_pair=excluded.pin_pair,position=excluded.position,active=1,source_reviewed=excluded.source_reviewed`)
-    venues.forEach(([name,address,label,url,note,area,alias,campus,pins],i)=>{
+    venues.forEach(([name,address,label,url,note,area,alias,campus,pins,reviewed='2026-12-17'],i)=>{
       for(const link of [url,campus].filter(Boolean)){
         if(new URL(link).protocol!=='https:'||/["<>]/.test(link))throw Error('Invalid source')
       }
       if([name,address,label,note,area].some(v=>/[<>"]/.test(v)))throw Error('Unsafe catalogue text')
-      insert.run(key(name),name,address,label,url,note??null,area,alias??null,campus??null,pins?JSON.stringify(pins):null,'2026-12-17',i)
+      if(!/^\d{4}-\d\d-\d\d$/.test(reviewed)||new Date(reviewed).toISOString().slice(0,10)!==reviewed||reviewed>today())throw Error('Invalid review date')
+      insert.run(key(name),name,address,label,url,note??null,area,alias??null,campus??null,pins?JSON.stringify(pins):null,reviewed,i)
     })
     if(db.prepare('SELECT count(*) n FROM venues WHERE active=1').get().n!==venues.length)throw Error('Duplicate venue ID')
     for(const [id,label] of Object.entries(facilities))db.prepare('INSERT INTO facilities VALUES(?,?) ON CONFLICT(id) DO UPDATE SET label=excluded.label').run(id,label)

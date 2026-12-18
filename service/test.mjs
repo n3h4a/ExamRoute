@@ -48,7 +48,7 @@ for(let i=0;i<2;i++)assert.equal((await call('/count',null,view,origin)).status,
 const csv=await (await call('/dashboard?days=7&download=csv','owner')).text()
 assert.match(csv,/,0,2,0,0,1/)
 const html=await (await call('/dashboard?days=7','owner')).text()
-assert.match(html,/1 of 53 viewed/)
+assert.match(html,/1 of 59 viewed/)
 assert.match(html,/Contributors/)
 assert(!html.includes('owner@example.test'))
 if(process.env.DASH_PREVIEW)fs.writeFileSync(process.env.DASH_PREVIEW,html)

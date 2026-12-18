@@ -257,3 +257,6 @@ section :focus-visible{outline-color:#ffd196}
 @media print{#readiness{display:none}}
 #readiness summary{position:relative;padding:12px 0 12px 22px;font-size:14px}
 #readiness summary:before{left:1px;top:6px}
+.evidenceDetail{margin:12px 0;padding:10px 13px;background:#f2f6ef;border-radius:12px}
+.evidenceDetail small{display:block;font-size:13px}
+.evidenceDetail small+small{color:#86421a;margin-top:6px;font-weight:650}

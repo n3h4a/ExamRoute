@@ -185,6 +185,8 @@ function initPlanner(){
     const venue=privateAddress?null:venues.find(v=>v[0]===current)
     if(privateAddress)issues.unshift('Private address. Verify the entrance against your admit card.')
     if(venue?.[8])issues.unshift(venue[4])
+    if(venue&&venue[1]===venue[5])issues.unshift('Locality only. Verify the street address and entrance before travelling.')
+    if(venue&&/archive|JVBI|ExamStay/.test(venue[2]))issues.unshift(venue[4]||'Historical or third-party source. Check the current notice.')
     if(venue&&!venue[8]&&!pending.length)issues.push('Check the latest official notice for any gate changes.')
     if(pending.length)issues.push('Next task · '+pending[0].textContent)
     byId('readyTitle').textContent='Preparation · '+result.score+'% ('+result.passed+'/'+result.total+')'

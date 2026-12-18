@@ -148,8 +148,10 @@ function setupReader(open){
       source.rel='noopener noreferrer'
       box.append(element('small',row.area+' · '+(row.exact?'Full name found':row.similar?'Possible spelling correction':'Partial match')),
         element('strong',row.name),element('p',row.address),source,element('small','Source checked '+row.checked))
-      if(row.pins){
+      const limited=row.source.includes('archive')||row.source.includes('ExamStay')||row.source.includes('JVBI')||row.address===row.area
+      if(row.pins||limited){
         const warning=element('p',row.note)
+        if(!row.pins)warning.textContent=(row.address===row.area?'Locality only. ':'')+(row.note||'Historical or third-party source. Check your current notice.')
         warning.className='mismatch'
         box.append(warning)
       }
@@ -163,7 +165,7 @@ function setupReader(open){
         box.append(warning)
       }else{
         const button=element('button','I checked this centre · Review trip')
-        if(close||row.pins||row.unknown.length||row!==list[0]){
+        if(close||row.pins||limited||row.unknown.length||row!==list[0]){
           const check=document.createElement('input')
           check.type='checkbox'
           const label=element('label','')
