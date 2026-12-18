@@ -68,6 +68,16 @@
 <h2 id="planHeading">Plan your trip</h2>
 <p id="address"></p>
 <button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
+<div id="readiness">
+<strong id="readyTitle"></strong>
+<progress id="readyMeter" max="100" aria-label="Preparation checks passed"></progress>
+<small>Each checklist item and timing check counts once. This measures preparation, not arrival odds.</small>
+<details><summary>How this is calculated</summary>
+<p>One point per checked task, plus one each for a future reporting time, a future departure, a positive buffer and no detected overlap. Timing points require a valid plan. Simulated delays only affect the score after you apply them. Venue warnings remain separate.</p>
+</details>
+<ul id="readyIssues"></ul>
+<button id="nextCheck" type="button">Go to next task ↓</button>
+</div>
 <form id="timing">
 <label>Exam guide<select id="tripExam"></select></label>
 <div id="tripGuide"></div>
@@ -82,10 +92,20 @@
 <output id="leave"></output>
 <div id="clashes" role="status"></div>
 <div id="scenario" hidden>
-<label for="delay">What if travel takes <b id="delayLabel"></b> longer?</label>
-<input type="range" min="0" max="120" step="5" value="15" id="delay">
+<h3>Test your travel buffer</h3>
+<p>Combine possible delays. Include only time beyond your usual travel estimate.</p>
+<label for="delay">Traffic <b id="delayLabel"></b></label>
+<input type="range" min="0" max="120" step="5" value="0" id="delay">
+<label for="pickupDelay">Late pickup or missed bus <b id="pickupDelayLabel"></b></label>
+<input type="range" min="0" max="120" step="5" value="0" id="pickupDelay">
+<label for="gateDelay">Finding the gate <b id="gateDelayLabel"></b></label>
+<input type="range" min="0" max="60" step="5" value="0" id="gateDelay">
+<div class="simControls"><button type="button" id="tryDelays">Try a 45 min delay</button><button type="button" id="resetDelays">Reset</button></div>
+<div id="delayMath"></div>
 <p id="forecast" aria-live="polite"></p>
-<button type="button" id="protect">Add this delay to my buffer</button>
+<p id="recovery"></p>
+<button type="button" id="protect">Move departure earlier</button>
+<small id="simulationNote">Scenarios are temporary. Save the trip to keep a changed buffer.</small>
 </div>
 <button class="action">Save trip on device</button>
 </form>

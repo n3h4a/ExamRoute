@@ -57,7 +57,29 @@ function agendaText(entries){
   }).join('\r\n')
 }
 function slug(name){return name.toLowerCase().replace(/[^a-z0-9]+/g,'-')}
-if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming,journeyState}
+function simulateTrip(plan,delays,now){
+  const extra=delays.reduce((sum,n)=>sum+n,0)
+  const leave=departure(plan)
+  const duration=(+plan.travel+extra)*60000
+  const latest=leave+(+plan.buffer-extra)*60000
+  const protectedLeave=leave-extra*60000
+  const arrival=Math.max(now,leave)+duration
+  const spare=Math.floor((latest-Math.max(now,leave))/60000)
+  return {extra,leave,latest,protectedLeave,arrival,spare,
+    canProtect:extra>0&&protectedLeave>=now&&+plan.buffer+extra<=720}
+}
+function preparation(plan,valid,conflicts,done,total,now){
+  const checks=[
+    [valid&&Date.parse(plan.report+':00+05:30')>now,'Enter valid timing with a future reporting time.'],
+    [valid&&departure(plan)>now,'Allow time to leave before your planned departure.'],
+    [valid&&+plan.buffer>0,'Include extra time for delays.'],
+    [valid&&!conflicts,'Check the trip against other saved exam times.']
+  ]
+  const failed=checks.filter(([ok])=>!ok).map(([,text])=>text)
+  const passed=done+checks.length-failed.length
+  return {failed,passed,total:total+checks.length,score:Math.round(100*passed/(total+checks.length))}
+}
+if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming,journeyState,simulateTrip,preparation}
 else initPlanner()
 
 function initPlanner(){
@@ -131,7 +153,7 @@ function initPlanner(){
     byId('another').hidden=!plans.has(tripKey)
     upcoming()
   }
-  function preview(){
+  function preview(preserveStatus=false){
     const draft=read()
     byId('finish').setCustomValidity(draft.finish && draft.finish<=draft.report?'Finish must be after reporting.':'')
     const time=departure(draft)
@@ -139,29 +161,69 @@ function initPlanner(){
     byId('leave').textContent=valid?'Leave by '+format(time)+' IST'+(time<=Date.now()?' · Departure time has passed':''):'Enter the reporting time and journey duration.'
     byId('calendar').disabled=!valid
     byId('printPlan').disabled=!valid
-    byId('scenario').hidden=!valid
+    const stored=plans.get(tripKey)
+    const underway=stored?.report===draft.report&&journeyState(stored,Date.now())
+    byId('scenario').hidden=!valid||!!underway||Date.parse(draft.report+':00+05:30')<=Date.now()
     byId('clashes').replaceChildren()
     if(valid){
-      updateScenario()
+      if(!byId('scenario').hidden)updateScenario()
+      if(underway)byId('clashes').append(element('p',underway.arrived?'Arrival already recorded.':'Journey started. Update remaining travel time in Exam day view.'))
       for(const other of overlaps(tripKey,draft,plans))
         byId('clashes').append(element('p','Schedule overlap with '+other+'. Check your travel and exam times.'))
     }
-    byId('planStatus').textContent=''
+    showReadiness()
+    if(!preserveStatus)byId('planStatus').textContent=''
+  }
+  function showReadiness(){
+    const labels=[...byId('tasks').children]
+    const pending=labels.filter(label=>!label.firstChild.checked)
+    const draft=read()
+    const valid=form.checkValidity()&&Number.isFinite(departure(draft))
+    const result=preparation(draft,valid,valid&&overlaps(tripKey,draft,plans).length,
+      labels.length-pending.length,labels.length,Date.now())
+    const issues=valid?result.failed:['Complete the reporting time and travel details below.']
+    const venue=privateAddress?null:venues.find(v=>v[0]===current)
+    if(privateAddress)issues.unshift('Private address. Verify the entrance against your admit card.')
+    if(venue?.[8])issues.unshift(venue[4])
+    if(venue&&!venue[8]&&!pending.length)issues.push('Check the latest official notice for any gate changes.')
+    if(pending.length)issues.push('Next task · '+pending[0].textContent)
+    byId('readyTitle').textContent='Preparation · '+result.score+'% ('+result.passed+'/'+result.total+')'
+    byId('readyMeter').value=result.score
+    byId('readyIssues').replaceChildren(...issues.map(text=>element('li',text)))
+    byId('nextCheck').hidden=!pending.length
+    byId('nextCheck').onclick=()=>pending[0]?.firstChild.focus()
+  }
+  const sliders=['delay','pickupDelay','gateDelay']
+  function setDelays(values){
+    sliders.forEach((id,i)=>byId(id).value=values[i])
   }
   function updateScenario(){
-    const extra=Number(byId('delay').value)
-    const spare=Number(byId('buffer').value)-extra
-    const arrival=departure(read())+(Number(byId('travel').value)+extra)*60000
-    byId('delayLabel').textContent=extra+' min'
-    byId('forecast').textContent='Arrival · '+format(arrival)+' IST · '+(spare<0?-spare+' min late':spare+' min before reporting')
+    const draft=read(),now=Date.now()
+    const values=sliders.map(id=>byId(id).valueAsNumber)
+    const {extra,spare,arrival,latest,protectedLeave,leave,canProtect}=simulateTrip(draft,values,now)
+    sliders.forEach((id,i)=>byId(id+'Label').textContent=values[i]+' min')
+    byId('delayMath').textContent=draft.travel+' min travel + '+extra+' min delays = '+(+draft.travel+extra)+' min total'
+    byId('forecast').textContent=(leave<now?'Leaving now':'Leaving as planned')+' · Arrival '+format(arrival)+' IST · '+(spare<0?-spare+' min late':spare===0?'No full minute to spare':spare+' min before reporting')
     byId('forecast').classList.toggle('late',spare<=0)
-    byId('protect').disabled=!extra||Number(byId('buffer').value)+extra>720
+    const advice=latest<now?'Even leaving now misses reporting in this scenario. Check a faster route or revise the estimate.':
+      'Latest departure without a buffer · '+format(latest)+' IST.'
+    const keep=!extra?'':protectedLeave<now?' It is too late to keep the full buffer.':
+      ' To keep your '+draft.buffer+' min buffer, leave by '+format(protectedLeave)+' IST.'
+    const clashes=extra?overlaps(tripKey,{...draft,buffer:+draft.buffer+extra},plans):[]
+    byId('recovery').textContent=advice+keep+(clashes.length?' Earlier departure overlaps '+clashes.join(', ')+'.':'')+
+      (+draft.buffer+extra>720?' This exceeds the 720 min buffer limit.':'')
+    byId('protect').disabled=!canProtect
+    byId('protect').textContent=extra?'Move departure '+extra+' min earlier':'Choose a delay above'
   }
-  byId('delay').oninput=updateScenario
+  byId('tryDelays').onclick=()=>{setDelays([20,15,10]);updateScenario()}
+  byId('resetDelays').onclick=()=>{setDelays([0,0,0]);updateScenario()}
   byId('protect').onclick=()=>{
-    byId('buffer').value=Number(byId('buffer').value)+Number(byId('delay').value)
-    byId('delay').value=0
+    const sim=simulateTrip(read(),sliders.map(id=>byId(id).valueAsNumber),Date.now())
+    if(!sim.canProtect)return updateScenario()
+    byId('buffer').value=Number(byId('buffer').value)+sim.extra
+    setDelays([0,0,0])
     preview()
+    byId('planStatus').textContent='Departure adjusted. Save your trip to keep this change.'
   }
   let privateAddress
   function openPlan(id,customAddress,fresh){
@@ -174,7 +236,7 @@ function initPlanner(){
     const address=privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'
     byId('address').textContent=address+'. Confirm the entrance on your admit card.'
     byId('driver').onclick=()=>driverCard(name,address)
-    byId('delay').value=15
+    setDelays([0,0,0])
     fields.forEach(f=>byId(f).value=plan[f]||'')
     byId('tripExam').value=plan.exam??byId('examChoice').value
     showTasks(plan.done)
@@ -201,6 +263,7 @@ function initPlanner(){
   }
   byId('tripExam').onchange=()=>{
     showTasks(progress().filter(i=>i<tasks.length))
+    showReadiness()
     byId('planStatus').textContent='Save your trip to keep this exam choice.'
   }
   function progress(){
@@ -211,8 +274,12 @@ function initPlanner(){
   byId('tasks').onchange=()=>{
     plans.set(tripKey,{...plans.get(tripKey)||{report:'',travel:'',buffer:'30'},venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Checklist updated. Use Save trip to keep time changes.')
+    showReadiness()
   }
-  form.oninput=preview
+  form.oninput=()=>preview()
+  function refreshTiming(){if(dialog.open)preview(true)}
+  setInterval(refreshTiming,30000)
+  document.addEventListener('visibilitychange',refreshTiming)
   form.onsubmit=e=>{
     e.preventDefault()
     if(Date.parse(read().report+':00+05:30')<=Date.now()){

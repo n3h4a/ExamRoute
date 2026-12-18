@@ -238,3 +238,22 @@ section :focus-visible{outline-color:#ffd196}
   section{margin-top:10px}
   #seeResults{width:100%}
 }
+#readiness{background:#e4f3eb;border:1px solid #c1dfcc;border-radius:16px;padding:16px;margin-bottom:16px}
+#readiness strong{font-size:18px}
+#readyMeter{width:100%;accent-color:#146654;margin:8px 0}
+#readiness small,#simulationNote{display:block;font-size:13px;color:#395950}
+#readyIssues{margin:12px 0;padding-left:19px;font-size:14px}
+#readyIssues li+li{margin-top:6px}
+#scenario h3{margin:0}
+#scenario label{display:flex;justify-content:space-between;gap:8px;align-items:center}
+#scenario label b{white-space:nowrap;color:#105348}
+#scenario input[type=range]{accent-color:#13584b;min-height:36px;padding:0;margin:0 0 6px}
+.simControls{display:flex;gap:6px;flex-wrap:wrap}
+#delayMath{margin-top:14px;font-size:14px;font-weight:650}
+#scenario #forecast{background:white;border-radius:10px;padding:10px}
+#scenario #forecast.late{background:#ffe4d7}
+#protect:enabled{background:#10483f;color:white}
+#simulationNote{margin-top:8px}
+@media print{#readiness{display:none}}
+#readiness summary{position:relative;padding:12px 0 12px 22px;font-size:14px}
+#readiness summary:before{left:1px;top:6px}

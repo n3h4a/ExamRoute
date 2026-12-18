@@ -53,6 +53,14 @@ On smaller screens the navigation bar stays at the bottom. On larger screens it 
 
 The next trip shows your planned departure and reporting times in IST. The progress bar counts completed checklist items. It does not measure your chances of reaching the gate on time.
 
+## Readiness and delay simulation
+
+Open a trip to review the checklist and four timing checks. Each completed item earns one point. The percentage is rounded. Address warnings stay visible independently of the score. A complete checklist cannot verify the centre or predict arrival.
+
+Use the three sliders to add traffic, pickup and gate delays. With 70 minutes of travel, a 20-minute buffer and 45 minutes of delays, the original departure would put you 25 minutes late. Leaving 45 minutes earlier preserves your 20-minute buffer. If the original departure has passed, the estimate starts from now. All times use IST.
+
+**Move departure earlier** adds all simulated delays to the draft buffer and resets the sliders. Save the trip to keep the new departure. Check for new schedule overlaps and update any previously exported calendar event. During a journey, use the remaining time controls in Exam day view instead.
+
 ## Exam day view
 
 Open **Exam day view** from the next trip banner or any timed entry under **My trips**. The countdown uses the device clock and displays the trip in Indian Standard Time. Check your phone clock and verify the gate and time against the latest official instructions.

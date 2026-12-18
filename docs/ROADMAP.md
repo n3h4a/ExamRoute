@@ -1,6 +1,6 @@
 # ExamRoute 2.0 · Ten steps
 
-**Step 1 implemented.** Next up is step 2, readiness and recovery.
+**Steps 1 and 2 implemented.** Next up is step 3, venue data quality.
 
 Order reflects what a student needs before, during and after an exam. Keep the web app free to run, retain existing plans and label uncertain information. Each release includes documentation, regression tests and a live deployment check.
 
