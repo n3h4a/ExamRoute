@@ -58,7 +58,10 @@ try {
   byId('notice').textContent='Saved centres are available for this session only.'
 }
 function updateSaved(){
-  byId('saved').textContent='Saved ('+saved.size+')'
+  const button=byId('saved')
+  const label='Saved ('+saved.size+')'
+  if(button.querySelector?.('svg'))button.lastChild.textContent=label
+  else button.textContent=label
   byId('saved').setAttribute('aria-pressed',onlySaved)
 }
 const areas=[...new Set(venues.map(row=>row[5]))].sort()

@@ -9,6 +9,8 @@
 
 # ExamRoute
 
+[Follow the ten-step ExamRoute 2.0 roadmap](docs/ROADMAP.md)
+
 **On the way to an exam?** Open **Exam day view** and tap **Start journey**. The offline timer resumes after a reload. Add delays, check your remaining buffer and record your arrival at the gate.
 
 **Changing phones?** Open **My trips → Back up or restore**. Download a passphrase-protected file, transfer it privately and preview the restore on your new device. [Backup and recovery guide](docs/STUDENT-GUIDE.md#moving-to-another-device).

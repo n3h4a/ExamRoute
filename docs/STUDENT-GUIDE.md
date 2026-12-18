@@ -47,6 +47,12 @@ Save a trip, then select **Another exam at this centre**. Only the saved travel 
 4. Verify your saved centres, times and checklists before clearing the old device. This is a snapshot. Make another backup after changes.
 
 The file includes manual addresses. The app encrypts the exported file with AES-GCM and derives the key from the passphrase using PBKDF2-SHA256. Local browser storage remains readable by anyone using your browser profile. Card images, reports, sign-in information and consent settings are excluded. Imports support up to 2 MB and 1,000 trips. Files with incompatible venue names or unsupported exam options are rejected.
+## Home and navigation
+
+On smaller screens the navigation bar stays at the bottom. On larger screens it sits in the header. **Home** returns to the next trip or centre search. **Search** leaves the saved-only view. Press Enter or choose **View results** to skip to the listings. **Admit card** opens the local reader. **Saved** toggles bookmarked centres. **My trips** includes unfinished and past plans.
+
+The next trip shows your planned departure and reporting times in IST. The progress bar counts completed checklist items. It does not measure your chances of reaching the gate on time.
+
 ## Exam day view
 
 Open **Exam day view** from the next trip banner or any timed entry under **My trips**. The countdown uses the device clock and displays the trip in Indian Standard Time. Check your phone clock and verify the gate and time against the latest official instructions.

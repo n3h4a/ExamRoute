@@ -84,27 +84,44 @@ function initPlanner(){
       .sort((a,b)=>departure(a[1])-departure(b[1]))[0]
     const box=byId('nextTrip')
     box.hidden=!next
-    if(!next)return
+    if(!next){box.replaceChildren();return}
     const [name,plan]=next
     const open=document.createElement('button')
     open.textContent='View plan'
     open.onclick=()=>openPlan(name)
-    const title=document.createElement('b')
-    title.textContent='Leave by '+format(departure(plan))+' IST'
-    const remaining=Math.ceil((departure(plan)-Date.now())/60000)
-    const meta=document.createElement('small')
-    meta.textContent=(remaining>0?Math.floor(remaining/60)+'h '+remaining%60+'m until departure':'Departure time reached')+' · '+plan.done.length+'/'+(tasks.length+(examGuides.has(plan.exam)?2:0))+' checks'
-    const journey=journeyState(plan,Date.now())
-    if(journey){
-      title.textContent=journey.label
-      meta.textContent='Report by '+format(Date.parse(plan.report+':00+05:30'))+' IST'
+    open.id='viewPlan'
+    const exam=examGuides.get(plan.exam)
+    const heading=element('small','NEXT TRIP'+(exam?'  /  '+exam[0]:''))
+    const title=element('h2',plan.venue||name)
+    const schedule=element('div','')
+    schedule.className='schedule'
+    const report=Date.parse(plan.report+':00+05:30')
+    for(const [label,time] of [['Leave by',departure(plan)],['Report by',report]]){
+      const slot=element('div','')
+      slot.append(element('small',label+' · IST'),element('b',format(time)))
+      schedule.append(slot)
     }
-    box.replaceChildren(open,title,document.createElement('br'),plan.venue||name,document.createElement('br'),meta)
+    const progress=element('progress','')
+    progress.max=tasks.length+(exam?exam.length-2:0)
+    progress.value=plan.done.length
+    progress.setAttribute('aria-label','Next trip checklist')
+    const meta=element('div','')
+    meta.className='tripChecks'
+    meta.append(progress,element('small',progress.value+' / '+progress.max+' checks'))
+    const journey=journeyState(plan,Date.now())
+    const status=element('span',journey?.label||dayTiming(plan,Date.now(),+plan.travel).label)
+    status.className='tripClock'
+    const focus=box.contains(document.activeElement)?document.activeElement.id:null
+    box.replaceChildren(heading,status,title,schedule,meta)
     const day=element('button','Exam day view')
     day.id='openDay'
     day.className='action'
     day.onclick=()=>openDay(name)
-    box.append(day)
+    const controls=element('div','')
+    controls.className='tripButtons'
+    controls.append(open,day)
+    box.append(controls)
+    if(focus)byId(focus)?.focus({preventScroll:true})
   }
   function persist(message){
     try{
@@ -366,6 +383,43 @@ function initPlanner(){
     modal.showModal()
     modal.scrollTop=0
   }
+  function jumpResults(){
+    const count=byId('count')
+    count.tabIndex=-1
+    count.focus({preventScroll:true})
+    count.scrollIntoView({block:'start'})
+  }
+  const icons={
+    homeLink:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
+    findLink:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21',
+    scanLink:'M3 8V4H7M17 4H21V8M21 16V20H17M7 20H3V16M3 12H21M8 8H16M8 16H13',
+    saved:'M5 3H19V21L12 16L5 21Z',
+    myTrips:'M3 7H21V20H3ZM9 7V4H15V7M8 10V17M16 10V17'
+  }
+  for(const [id,d] of Object.entries(icons)){
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg')
+    icon.setAttribute('viewBox','0 0 24 24')
+    icon.setAttribute('aria-hidden','true')
+    const path=document.createElementNS(icon.namespaceURI,'path')
+    path.setAttribute('d',d)
+    icon.append(path)
+    byId(id).prepend(icon)
+  }
+  byId('homeLink').onclick=()=>{
+    window.scrollTo(0,0)
+    const target=byId('nextTrip').hidden?document.querySelector('h1'):byId('nextTrip')
+    target.tabIndex=-1
+    target.focus({preventScroll:true})
+  }
+  byId('findLink').onclick=()=>{
+    if(onlySaved)byId('saved').click()
+    byId('query').focus()
+    byId('query').scrollIntoView({block:'center'})
+  }
+  byId('saved').addEventListener('click',jumpResults)
+  byId('seeResults').onclick=jumpResults
+  byId('query').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)jumpResults()}
+  byId('scanLink').onclick=()=>byId('readCard').click()
   setupGuide(plans,openPlan,format,openDay)
   setupBackup(plans,key,()=>{upcoming();render()})
   setupReader((name,time)=>{

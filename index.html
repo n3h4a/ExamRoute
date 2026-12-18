@@ -10,9 +10,16 @@
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="style.css">
 <main>
-<header><b><i>↗</i> ExamRoute</b><div><button id="myTrips">My trips</button> <button id="saved" aria-pressed="false">Saved (0)</button></div></header>
+<header><b><i>↗</i> ExamRoute</b>
+<div id="dock" role="navigation" aria-label="Main">
+<button id="homeLink">Home</button>
+<button id="findLink">Search</button>
+<button id="scanLink" aria-haspopup="dialog">Admit card</button>
+<button id="saved" aria-pressed="false">Saved (0)</button>
+<button id="myTrips" aria-haspopup="dialog">My trips</button>
+</div></header>
 <div class="utility"><span id="network" role="status">Checking offline access…</span><button id="install">Install app</button></div>
-<div id="nextTrip" hidden></div>
+<div id="nextTrip" tabindex="-1" hidden></div>
 <section>
 <svg viewBox="0 0 320 185" aria-hidden="true">
 <defs>
@@ -30,7 +37,7 @@
 <input type="search" id="query" placeholder="Try कूकस, SKIT or 302022">
 <div class="chips"><button>Sitapura</button><button>Mansarovar</button><button>Kukas</button><button>All centres</button></div>
 <div class="filters"><select id="locality" aria-label="Filter by Jaipur area"></select><select id="kind" aria-label="Filter by listing type"><option value="">All sources</option><option value="rtu">RTU exam venues</option><option value="ru">Uniraj exam colleges</option><option value="rrb">RRB archive</option><option value="vm">VMOU archive</option><option value="other">Other listings</option></select></div>
-<small id="coverage"></small>
+<div class="searchFoot"><small id="coverage"></small><button id="seeResults">View results ↓</button></div>
 </section>
 <button id="readCard">Find my centre from an admit card <span>PDF · Photo · Text →</span></button>
 <dialog id="reader" aria-labelledby="readerTitle">
