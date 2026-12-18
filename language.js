@@ -398,4 +398,7 @@ for(const pair of [
   ['Family update','परिवार को सूचना'],['Choose what to include. Only the preview is shared. No location tracking.','जानकारी चुनें। केवल नीचे दिख रहा संदेश साझा होगा। लोकेशन ट्रैक नहीं होती।'],
   ['Message preview','संदेश देखें'],['Copy message','संदेश कॉपी करें'],['Open share menu','साझा करने का मेनू खोलें']
 ])hindiText.set(...pair)
+hindiText.set('Recovery mode. Changes last only until reload. Back up readable trips.','रिकवरी मोड। पेज दोबारा खोलने पर बदलाव हट जाएँगे। उपलब्ध यात्राओं का बैकअप लें।')
+hindiText.set('Some saved data could not be read. Original records are protected. Back up readable trips before clearing device data.','कुछ डेटा पढ़ा नहीं जा सका। पुराने रिकॉर्ड सुरक्षित हैं। डेटा हटाने से पहले उपलब्ध यात्राओं का बैकअप लें।')
+hindiText.set('Trips changed in another tab. Reload before editing to avoid overwriting changes.','दूसरे टैब में यात्राएँ बदली गई हैं। बदलाव से पहले पेज फिर खोलें।')
 setupLanguage()

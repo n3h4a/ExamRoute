@@ -25,8 +25,10 @@ The preview uses real external links, including the hosted reporting service. Ke
 For browser tests, install Google Chrome and then run the following commands. The suite starts its own local server.
 
 ```sh
-npm install --no-save --package-lock=false playwright-core
-node browser-test.cjs
+npm ci --ignore-scripts
+npm run check
+npm run test:browser
+npm audit --audit-level=high
 ```
 
 To smoke-test the published directory, run `node browser-test.cjs https://n3h4a.github.io/ExamRoute/`. Tests use disposable Chrome profiles at 360 and 1280 pixels, simulate a different device time zone and exercise an offline reload. They do not sign in to production. A desktop browser at phone width cannot verify installation on a physical phone.
@@ -41,7 +43,11 @@ To smoke-test the published directory, run `node browser-test.cjs https://n3h4a.
 
 ## Release checklist
 
-**Directory.** GitHub Pages serves the root of the main branch. Confirm the deployed revision and test the [live URL](https://n3h4a.github.io/ExamRoute/). Close all old tabs when checking a cache update.
+**Directory.** [Verify and publish](../.github/workflows/release.yml) checks pull requests and main. The release job publishes only the validated web artifact from main. Confirm the deployed revision and test the [live URL](https://n3h4a.github.io/ExamRoute/). Close all old tabs when checking a cache update.
+
+The type check covers [trip timing](../timing.js) with strict TypeScript checking of JavaScript and JSDoc. The UI remains plain JavaScript. [Storage tests](../storage-test.cjs) cover legacy plans, missing fields, duplicate keys and malformed data. Recovery mode preserves the original storage. Export readable trips before clearing damaged storage. Reload if another tab edits your trips.
+
+The [packager](../scripts/package.cjs) checks the service worker shell against HTML script tags and the expected assets. Reader distributions must match the locked npm files byte for byte. Build output goes into a fresh ignored directory per run. Limits are 300 KiB raw for the core, 105 KiB estimated compressed and 11 MiB for optional reader files. Estimates are per-file gzip capped at original size. They exclude response headers and are not field performance measurements.
 
 **Reporting service.** The hosted service has a separate deployment. A GitHub push alone does not update it. The maintainer uses an authenticated Sites checkout in `.local/report-service/`. Run `node service/build.cjs` only with that checkout present. It combines the Worker, dashboard and public venue allowlist, then copies SQL migrations. The isolated tests use the same assembly code without writing a deployment.
 
