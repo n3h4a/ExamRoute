@@ -30,25 +30,33 @@ byId('closePoll').onclick=()=>byId('poll').close()
 
 function setupDemo(){
   const demo=byId('demo'),delay=byId('demoDelay'),protect=byId('protectDemo')
+  const travel=byId('demoTravel'),buffer=byId('demoBuffer')
   const clock=ms=>new Date(ms+19800000).toISOString().slice(11,16)
   function show(keep){
     const extra=Number(delay.value)
-    const plan={report:'2030-01-01T09:00',travel:45,buffer:20+(keep?extra:0)}
+    const plan={report:'2030-01-01T09:00',travel:Number(travel.value),buffer:Number(buffer.value)+(keep?extra:0)}
     const {leave,arrival,spare}=simulateTrip(plan,[extra],0)
     byId('demoLeave').textContent=clock(leave)
     byId('demoReach').textContent=clock(arrival)
     const status=byId('demoStatus')
     status.classList.toggle('late',spare<0)
-    status.textContent=Math.abs(spare)+' '+studentText(spare<0?'minutes late':'minutes to spare')
+    status.textContent=spare===0?studentText('Exactly at reporting time. No margin left.'):
+      Math.abs(spare)+' '+studentText(spare<0?'minutes late':'minutes to spare')
     protect.disabled=keep||!extra
   }
-  function open(){
+  function reset(){
+    travel.value='45'
+    buffer.value='20'
     delay.value='0'
     byId('copyResult').textContent=''
     show(false)
+  }
+  function open(){
+    reset()
     demo.showModal()
   }
-  delay.onchange=()=>show(false)
+  byId('resetDemo').onclick=reset
+  delay.onchange=travel.onchange=buffer.onchange=()=>show(false)
   protect.onclick=()=>show(true)
   byId('tryDemo').onclick=open
   byId('closeDemo').onclick=()=>demo.close()

@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const {metroStops,campusPoints,distanceKm,stationOrder,ride}=require('./metro.js')
+const {metroStops,campusPoints,distanceKm,stationOrder,ride}=require('../metro.js')
 const data=JSON.parse(require('node:fs').readFileSync('directory.js','utf8').slice('const publicDirectory='.length))
 const ids=campusPoints.flatMap(p=>p[4])
 assert.equal(new Set(ids).size,10)

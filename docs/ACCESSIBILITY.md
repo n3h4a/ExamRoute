@@ -12,6 +12,6 @@
 
 Use Tab to reach the skip link and Enter to focus centre search. Enter in search jumps to the results count. Use Tab and Shift+Tab to move through controls, Enter or Space on buttons and Escape to dismiss a dialog. Map actions also have select menus. The interface supports reduced motion and forced-colour focus outlines.
 
-With Node, Chrome, playwright-core and axe-core available, run `node hindi-test.cjs` for the narrow-screen keyboard and offline flow. Run `node accessibility-test.cjs` to scan the home page, listing, planner, reader, metro, trips and backup in both languages. These automated checks are limited to the rules and states exercised. They do not certify accessibility. Test on physical Android devices with TalkBack, large fonts and zoom before claiming device coverage.
+With Node, Chrome, playwright-core and axe-core available, run `node tests/hindi-test.cjs` for the narrow-screen keyboard and offline flow. Run `node tests/accessibility-test.cjs` to scan the home page, listing, family, planner, reader, metro, trips, backup, demo and feedback in both languages. These automated checks are limited to the rules and states exercised. They do not certify accessibility. Test on physical Android devices with TalkBack, large fonts and zoom before claiming device coverage.
 
 The app keeps source spellings, identifiers and selected addresses unchanged. Some dynamic messages, source excerpts, browser controls, external services and owner tools may still appear in English. No translation service receives your inputs.

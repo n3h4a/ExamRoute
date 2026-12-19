@@ -5,11 +5,13 @@
   "engines": {"node": ">=24"},
   "scripts": {
     "start": "node scripts/serve.cjs",
-    "test": "node test.cjs && node storage-test.cjs && node matching-test.cjs && node metro-test.cjs && node family-test.cjs && node backup-test.cjs && node data/test.cjs && node data/audit.cjs --check && node service/test.mjs",
+    "test": "node tests/test.cjs && node tests/storage-test.cjs && node tests/matching-test.cjs && node tests/metro-test.cjs && node tests/family-test.cjs && node tests/backup-test.cjs && node data/test.cjs && node data/audit.cjs --check && node service/test.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "test:browser": "node browser-test.cjs && node hindi-test.cjs && node reader-test.cjs && node accessibility-test.cjs",
-    "build": "node scripts/package.cjs",
-    "check": "npm run typecheck && npm test && npm run build"
+    "test:browser": "node tests/browser-test.cjs && node tests/hindi-test.cjs && node tests/reader-test.cjs && node tests/accessibility-test.cjs",
+    "build": "node scripts/docs.cjs && node scripts/package.cjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "docs": "node scripts/docs.cjs",
+    "tour": "node scripts/tour.cjs"
   },
   "devDependencies": {
     "@tesseract.js-data/eng": "1.0.0",

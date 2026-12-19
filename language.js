@@ -404,9 +404,11 @@ hindiText.set('Trips changed in another tab. Reload before editing to avoid over
 for(const entry of [
   ['Try a sample trip','नमूना यात्रा देखें'],['Give feedback','सुझाव दें'],['Add a missing centre','छूटा हुआ केंद्र जोड़ें'],
   ['Can you reach the gate by 09:00?','क्या आप 09:00 तक गेट पहुँच सकते हैं?'],
-  ['Sample trip only. Allow 45 minutes for travel and 20 minutes for delays. Nothing is saved.','यह केवल उदाहरण है। यात्रा के लिए 45 मिनट और देरी के लिए 20 मिनट रखें। कुछ भी सहेजा नहीं जाएगा।'],
+  ['Try your travel time and buffer. Nothing is saved.','यात्रा और अतिरिक्त समय बदलकर देखें। कुछ भी सहेजा नहीं जाएगा।'],
+  ['Travel (min)','यात्रा (मिनट)'],['Buffer (min)','अतिरिक्त (मिनट)'],['Reset example','फिर से शुरू करें'],
+  ['Exactly at reporting time. No margin left.','ठीक रिपोर्टिंग समय पर। अतिरिक्त समय नहीं बचा।'],
   ['Leave','निकलें'],['Reach gate','गेट पहुँचें'],['Extra delay in minutes','अतिरिक्त देरी (मिनट)'],
-  ['minutes late','मिनट देर'],['minutes to spare','मिनट शेष'],['Keep the full buffer','पूरे 20 मिनट बचाएँ'],
+  ['minutes late','मिनट देर'],['minutes to spare','मिनट शेष'],['Keep the full buffer','पूरा अतिरिक्त समय बचाएँ'],
   ['Find my centre','अपना केंद्र खोजें'],['Copy demo link','डेमो लिंक कॉपी करें'],['Demo link copied','डेमो लिंक कॉपी हुआ'],
   ['Rate this journey','यात्रा पर राय दें'],['How did it go?','अनुभव कैसा रहा?'],['What was hardest?','सबसे कठिन क्या था?'],
   ['Choose','चुनें'],['Nothing','कुछ नहीं'],['Finding my centre','केंद्र खोजना'],['Reading the card','प्रवेश पत्र पढ़ना'],

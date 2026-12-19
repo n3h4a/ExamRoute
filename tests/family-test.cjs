@@ -1,6 +1,6 @@
 const assert=require('node:assert/strict')
-const {validExtras,paise,returnSummary}=require('./family.js')
-const {restorePreview}=require('./backup.js')
+const {validExtras,paise,returnSummary}=require('../family.js')
+const {restorePreview}=require('../backup.js')
 assert.equal(paise('0.10')+paise('0.2'),30)
 for(const bad of ['-5','1.234','0x2','1e5','99999999'])assert(Number.isNaN(paise(bad)))
 const extras={start:'2030-01-01T23:30',minutes:65,mode:'bus',food:300,budget:100,outbound:null,returnFare:20,stay:null,other:null}

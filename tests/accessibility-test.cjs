@@ -1,4 +1,4 @@
-const server=require('./scripts/serve.cjs')
+const server=require('../scripts/serve.cjs')
 const {chromium}=require('playwright-core')
 const axe=require('axe-core')
 async function test(){

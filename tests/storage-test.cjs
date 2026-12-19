@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const {readTrips,storeTrips}=require('./storage.js')
+const {readTrips,storeTrips}=require('../storage.js')
 const directory=new Set(['JEC','JECRC'])
 const load=raw=>readTrips(raw,directory,new Map())
 const legacy={report:'2030-12-31T22:30',buffer:'0',travel:'15',done:[0]}

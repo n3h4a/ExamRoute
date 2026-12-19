@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 320" width="1160" height="320" role="img" aria-labelledby="title">
+<title id="title">ExamRoute system boundaries</title>
+<rect width="1160" height="320" rx="24" fill="#103e37"/>
+<g font-family="Arial,sans-serif"><text x="36" y="54" font-size="30" font-weight="bold" fill="#fff">Where does the data go?</text>
+<g transform="translate(34 82)"><rect width="354" height="207" rx="18" fill="#e0f2ea"/><g fill="#103e37"><text x="24" y="45" font-size="23" font-weight="bold">01  /  On the device</text><path d="M24 65h304" stroke="#103e37" opacity=".3"/><text x="24" y="103" font-size="19">Search and OCR</text><text x="24" y="139" font-size="19">Trip times and family plans</text><text x="24" y="175" font-size="19">Browser storage + offline cache</text></g></g>
+<g transform="translate(402 82)"><rect width="354" height="207" rx="18" fill="#ffdfba"/><g fill="#103e37"><text x="24" y="45" font-size="23" font-weight="bold">02  /  Published directory</text><path d="M24 65h304" stroke="#103e37" opacity=".3"/><text x="24" y="103" font-size="19">Catalogue → SQLite</text><text x="24" y="139" font-size="19">Audit addresses and PINs</text><text x="24" y="175" font-size="19">GitHub Pages → directory.js</text></g></g>
+<g transform="translate(770 82)"><rect width="354" height="207" rx="18" fill="#e0f2ea"/><g fill="#103e37"><text x="24" y="45" font-size="23" font-weight="bold">03  /  Online reports</text><path d="M24 65h304" stroke="#103e37" opacity=".3"/><text x="24" y="103" font-size="19">Sign in and submit</text><text x="24" y="139" font-size="19">Owner reviews observations</text><text x="24" y="175" font-size="19">Worker + D1 → public counts</text></g></g>
+</g></svg>

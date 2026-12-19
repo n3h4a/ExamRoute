@@ -23,9 +23,11 @@ You can search venues, compare an address and plan a trip without signing in.
 
 Approved summaries include the public venue, facility, availability and dates. Account identifiers are excluded. The service uses a site-specific hash for account checks. This is pseudonymisation, not a guarantee of anonymity. A venue and date could still identify a visit to someone familiar with it.
 
-## Optional activity counts
+## Demo and feedback
 
-The demo uses fixed example times. The feedback form creates a draft with a difficulty category, optional price preference and, only if selected after marking arrival, an on-time or late label. The reader study separately offers a score code. Opening either GitHub link sends those draft fields to GitHub in the URL, which may remain in browser history. Posting makes your answers and GitHub username public. Avoid personal details and attachments. Neither form requires activity counting.
+The demo uses a fixed reporting time and adjustable travel estimates. The feedback form creates a draft with a difficulty category, optional price preference and, only if selected after marking arrival, an on-time or late label. The reader study separately offers a score code. Opening either GitHub link sends those draft fields to GitHub in the URL, which may remain in browser history. Posting makes your answers and GitHub username public. Avoid personal details and attachments. Neither form requires activity counting.
+
+## Optional activity counts
 
 Counting is off by default. If enabled, the app can send directory loads, public centre views, direction clicks and public trip saves. The analytics table stores day, action, public centre code where relevant and total count. It does not store search text, private destinations, personal travel times or visitor IDs. Turning counting off stops future events. Previously aggregated totals remain.
 

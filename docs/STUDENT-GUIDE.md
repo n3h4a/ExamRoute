@@ -2,6 +2,8 @@
 
 # From your admit card to the exam gate
 
+**Try it without saving a trip.** Open [the interactive demo](https://n3h4a.github.io/ExamRoute/#demo), choose travel time, buffer and a delay, then select **Keep the full buffer** to compare departures. **Reset example** restores the defaults. The demo link always opens a fresh example.
+
 [Open ExamRoute](https://n3h4a.github.io/ExamRoute/) in the browser you plan to use on exam day. You can plan without signing in.
 
 ## The night before

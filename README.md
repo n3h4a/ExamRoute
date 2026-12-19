@@ -1,77 +1,93 @@
-[![ExamRoute — Plan the journey to your exam in Jaipur](docs/assets/jaipur.svg)](https://n3h4a.github.io/ExamRoute/)
-
 <p align="center">
-  <strong><a href="https://n3h4a.github.io/ExamRoute/">Open ExamRoute</a></strong> &nbsp; · &nbsp;
-  <a href="docs/STUDENT-GUIDE.md">Student guide</a> &nbsp; · &nbsp;
-  <a href="docs/ARCHITECTURE.md">How it works</a> &nbsp; · &nbsp;
-  <a href="CONTRIBUTING.md">Contribute</a>
+  <a href="https://n3h4a.github.io/ExamRoute/"><img src="docs/assets/jaipur.svg" width="100%" alt="ExamRoute · Plan the journey to your exam in Jaipur"></a>
+</p>
+<p align="center">
+  <a href="https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml"><img src="https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml/badge.svg" alt="Verify and publish"></a>
+  <a href="docs/LAUNCH.md"><img src="https://img.shields.io/badge/public_beta-Jaipur-12594d" alt="Jaipur public beta"></a>
+  <a href="docs/ACCESSIBILITY.md"><img src="https://img.shields.io/badge/English-हिन्दी-b85534" alt="English and Hindi"></a>
+  <a href="docs/DEVELOPMENT.md"><img src="https://img.shields.io/badge/Node.js-24-12594d" alt="Node.js 24"></a>
+</p>
+<p align="center">
+  <b>Check the entrance on your admit card, work out when to leave<br>and keep the plan on your phone when the signal drops.</b>
+</p>
+<p align="center">
+  <a href="https://n3h4a.github.io/ExamRoute/"><b>Open app</b></a> ·
+  <a href="https://n3h4a.github.io/ExamRoute/#demo"><b>Try the demo</b></a> ·
+  <a href="docs/PLAYBOOK.md"><b>Complete project guide</b></a> ·
+  <a href="docs/STUDENT-GUIDE.md">Student guide</a> ·
+  <a href="https://n3h4a.github.io/ExamRoute/#feedback">Feedback</a>
 </p>
 
 # ExamRoute
 
-[Try the interactive commute demo](https://n3h4a.github.io/ExamRoute/#demo) · [Give feedback](https://n3h4a.github.io/ExamRoute/#feedback) · [Launch and measurement guide](docs/LAUNCH.md)
+**Reporting is at 09:00. The trip takes 45 minutes. Is 07:55 early enough?**
 
-**Help test Jaipur centre matching.** Adults with a past exam notice can [try the local reader study](https://n3h4a.github.io/ExamRoute/#study). Use only a cropped venue block. Share only the score code. [Study design and results](docs/STUDY.md)
+It gives you a 20-minute buffer. A 30-minute pickup delay puts you at the gate at **09:10**. Leaving at **07:25** instead preserves the original buffer. [Change the numbers yourself →](https://n3h4a.github.io/ExamRoute/#demo)
 
-[![Verify and publish ExamRoute](https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml/badge.svg)](https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml)
+[![Three actual screens showing a planned 08:40 arrival, delayed 09:10 arrival and recovered 08:40 arrival](docs/assets/tour.png)](https://n3h4a.github.io/ExamRoute/#demo)
 
-**Planning the trip home?** Open **My trips → Return, costs & family** for a saved exam. Check the return time, track rupee expenses and preview a message before sharing. [How to use it](docs/STUDENT-GUIDE.md#return-costs-and-family)
+<p align="center"><sub>Captured from the app with synthetic inputs. Try it without an account, an admit card or a saved trip.</sub></p>
 
-**हिन्दी में इस्तेमाल करें** · ऊपर **हिन्दी** चुनें। भाषा इसी ब्राउज़र में सहेजी जाएगी। [हिन्दी निर्देश और accessibility checks](docs/ACCESSIBILITY.md)
+[Problem](#the-problem) · [Features](#from-card-to-gate) · [Architecture](#how-it-works) · [Evidence](#what-we-tested) · [Quick start](#run-locally) · [Repository](#explore-the-repository)
 
-**Been to an exam centre?** Share a visit from **My trips**. Reviewed reports now show how many accounts agree or disagree for each facility. [How facility evidence works](docs/DATA.md)
+## The problem
 
-[Follow the ten-step ExamRoute 2.0 roadmap](docs/ROADMAP.md)
+A Jaipur exam notice might specify **Gate 2** while a search result points to the same institution at **Gate 1**. A route to the campus can look plausible even when the entrance is wrong. And the time printed most prominently on a card may be the exam start, well after reporting.
 
-**Arriving by metro?** Open **Jaipur Metro & campuses** to compare 11 stations, see the direction of travel and check onward directions. [Coverage, sources and limitations](docs/METRO.md)
-
-**Will your buffer hold?** Open a trip and test traffic, pickup and gate delays together. See which checks remain and how early to leave to keep your planned margin. [Readiness and delay simulation](docs/STUDENT-GUIDE.md#readiness-and-delay-simulation)
-
-**On the way to an exam?** Open **Exam day view** and tap **Start journey**. The offline timer resumes after a reload. Add delays, check your remaining buffer and record your arrival at the gate.
-
-**Changing phones?** Open **My trips → Back up or restore**. Download a passphrase-protected file, transfer it privately and preview the restore on your new device. [Backup and recovery guide](docs/STUDENT-GUIDE.md#moving-to-another-device).
-
-**[Try the on-device admit card reader](https://n3h4a.github.io/ExamRoute/)** · Choose **Find my centre** and try the example without sharing a document. Compare suggestions, check conflicting gates and review a draft reporting time before saving. [See how matching works and where it can fail](docs/READER.md).
-
-ExamRoute helps students in Jaipur **check an exam address, decide when to leave and carry directions offline**. You can use the directory and planner without an account. If your venue is missing, add a private destination anywhere in India.
-
-| Jaipur directory | Coverage | Preparation | Community |
-| :---: | :---: | :---: | :---: |
-| **59** listings | **35** areas and nearby towns | **16** exam guides | **6** facility categories |
-
-## Try an exam morning
-
-Your reporting time is **9:00 am**. The journey takes an hour, but your admit card mentions a different gate from the one you found online. Here's how to work through both problems.
-
-| 1 · Check the gate | 2 · Test a delay | 3 · Show the driver |
-|:---:|:---:|:---:|
-| [![Address check highlighting Gate 1 versus Gate 2](docs/assets/compare.png)](docs/assets/compare.png) | [![A 45-minute delay results in arrival 15 minutes late](docs/assets/planner.png)](docs/assets/planner.png) | [![Hindi and English destination card](docs/assets/driver.png)](docs/assets/driver.png) |
-| Compare the address locally. No document upload. | Add a buffer and see when a delay would make you late. | Download a bilingual card without your reporting time. |
-
-*Real app screens using a sample address comparison and travel times.*
-
-1. [Open the Sitapura example](https://n3h4a.github.io/ExamRoute/#ion-digital-zone-idz-sitapura-2). Try searching for `सीतापुरा गेट २` or `41683`.
-2. Choose **Plan trip**, enter a future date at 9:00 am, then enter 60 minutes of travel and 30 minutes of extra time. ExamRoute suggests **7:30 am IST**.
-3. Move the delay slider to 45 minutes. Arrival changes to **9:15 am**. Adjust the buffer, save the trip and try reopening **My trips** offline.
+ExamRoute separates three decisions. **Which listing matches the notice? Which details disagree? How much time is left to reach the gate?** It shows the evidence for each one and leaves the final choice with the student.
 
 > [!IMPORTANT]
-> Only your current admit card and exam authority can confirm your assigned centre and gate. The directory includes past exam venues and college listings. A matching address, map pin or community report cannot confirm your assignment.
+> Your current official notice determines your assignment. The directory includes historical venues and college listings. Verify the entrance, reporting time and exam rules before travelling.
 
-If a search returns no listings, choose **Check similar names across Jaipur**. Compare localities, follow the source links and check the dates. The [matching tests](docs/READER.md#reproduce-the-checks) cover 236 generated spelling errors across 59 names.
+## From card to gate
 
-## What works offline?
+| 01 · Compare the address | 02 · Test your timing | 03 · Show the driver |
+| :---: | :---: | :---: |
+| [![Gate comparison](docs/assets/compare.png)](docs/assets/compare.png) | [![Planner showing a late arrival](docs/assets/planner.png)](docs/assets/planner.png) | [![Bilingual destination card](docs/assets/driver.png)](docs/assets/driver.png) |
+| Spot a gate mismatch | Combine delays | Share the destination without the exam time |
 
-| After the first successful load | Requires a connection |
+| When | What you can do |
 | --- | --- |
-| Search by locality, PIN, abbreviation or supported Hindi spelling | Google Maps, transit directions and nearby printing searches |
-| Reopen saved trips, checklists and exam preparation prompts | Latest official notices and campus sources |
-| Generate a driver card, print a plan or export a calendar event | Submit a facility report or see newly reviewed observations |
+| **The card arrives** | [Search Sitapura](https://n3h4a.github.io/ExamRoute/#ion-digital-zone-idz-sitapura-2) or try `41683`. Read a PDF or photo on your device, check suggestions and add an unlisted address privately. |
+| **The night before** | Check [16 exam guides](exams.js), compare [11 metro stations](docs/METRO.md), test delays, catch overlapping trips and export a calendar. |
+| **On the way** | Reopen the checklist offline, update remaining travel time, display a bilingual driver card and mark arrival. |
+| **Heading home** | Plan the return, track rupee expenses, preview a family message and [report a facility](docs/DATA.md) after a visit. |
+| **Changing phones** | [Back up and restore](docs/STUDENT-GUIDE.md#moving-to-another-device) with a passphrase and review the import before saving. |
 
-Wait for **Offline ready** before disconnecting. On Android, open the site in Chrome and choose **Install app**. [Full walkthrough](docs/STUDENT-GUIDE.md)
+**हिन्दी** · ऐप में ऊपर **हिन्दी** चुनें। यात्रा से पहले **Offline ready** का इंतज़ार करें। [भाषा और पहुँच](docs/ACCESSIBILITY.md)
+
+## How it works
+
+![Local search, OCR and trips stay on the device. A SQLite snapshot supplies the directory. A separate service handles moderated reports.](docs/assets/system.svg)
+
+| Decision | Why it fits | Cost |
+| --- | --- | --- |
+| Plain JavaScript PWA on GitHub Pages | One link, installable on Android, works after caching | Browser storage can be cleared |
+| PDF.js and Tesseract.js | Documents stay on the device | Initial reader download and device CPU |
+| SQLite snapshot and deterministic matching | Search still works offline and conflicts can be explained | Directory changes require a release |
+| Worker and D1 | Review reports without exposing the moderation queue | Online sign-in and separate deployment |
+
+**[Read the complete project guide →](docs/PLAYBOOK.md)** Features, rejected alternatives, algorithms, data model, API, privacy, failure cases, tests and deployment in one file.
+
+## What we tested
+
+[![59 listings, 20 with additional campus links, 20 locality-only addresses, 10 mapped listings and 3 conflicting PIN pairs](docs/assets/coverage.svg)](docs/COVERAGE.md)
+
+The directory spans **35 area labels**. Ten listings share eight approximate campus points. None identifies an entrance. [See the audit](docs/COVERAGE.md) and [map sources](docs/METRO.md).
+
+| Reproducible check | What it establishes |
+| --- | --- |
+| [236 generated spelling variants](tests/matching-test.cjs) | The expected name ranks first for these regression cases. Real OCR accuracy remains unknown. |
+| [121 ordered station pairs](tests/metro-test.cjs) | Direction and stop calculations across the included line. No live timetable. |
+| [20 automated accessibility scans](tests/accessibility-test.cjs) | Ten interface states in each language. Physical TalkBack testing remains open. |
+| [Offline browser flows](tests/browser-test.cjs) | Saved trips, recovery, sharing and timing at phone and desktop widths. |
+| [Service tests](service/test.mjs) | Permissions, moderation, isolation and aggregate reporting against a test database. |
+
+**Public beta** · Adults can [join the reader study](https://n3h4a.github.io/ExamRoute/#study) with a cropped venue block. Share only the score code. [Protocol and limitations](docs/STUDY.md) · [Feedback and launch plan](docs/LAUNCH.md)
 
 ## Run locally
 
-Use Node.js 24. The directory needs no dependency installation, account or API key.
+Use Node.js 24. The basic preview needs no API key or dependency installation.
 
 ```sh
 git clone https://github.com/n3h4a/ExamRoute.git
@@ -79,19 +95,32 @@ cd ExamRoute
 node scripts/serve.cjs
 ```
 
-Open [localhost on port 4173](http://127.0.0.1:4173/ExamRoute/). Press Ctrl+C to stop. The local site uses the live reporting service for community data. [Run the isolated tests](docs/DEVELOPMENT.md#test-the-project) to try moderation without submitting a real report.
+Open [the local demo](http://127.0.0.1:4173/ExamRoute/#demo). The preview links to live community services. Keep synthetic submissions in the test suites.
 
-## Inside the project
+<details>
+<summary><b>Run the checks and regenerate the walkthrough</b></summary>
 
-The installable web app uses plain JavaScript and a service worker. A local SQLite build produces the searchable directory. A separate Cloudflare Worker with D1 handles signed-in submissions, moderation and owner analytics. GitHub Pages serves the public app.
+Install Chrome, then run these from the repository root.
 
-| If you want to… | Start here |
+```sh
+npm ci --ignore-scripts
+npm run check
+npm run test:browser
+node scripts/tour.cjs
+```
+
+[Developer setup, data updates and release checks](docs/DEVELOPMENT.md)
+
+</details>
+
+## Explore the repository
+
+| Start here | What you will find |
 | --- | --- |
-| Prepare for an exam or install the app | [Student guide](docs/STUDENT-GUIDE.md) |
-| Understand what each listing proves | [Venue sources and limitations](docs/DATA.md) |
-| Trace a search, trip or report through the code | [Architecture and design decisions](docs/ARCHITECTURE.md) |
-| Set up tests, update the catalogue or deploy | [Developer handbook](docs/DEVELOPMENT.md) |
-| Understand data collection and delete device data | [Privacy](PRIVACY.md) |
-| Correct an address or propose a change | [Contributing](CONTRIBUTING.md) |
+| [Project guide](docs/PLAYBOOK.md) · [Documentation index](docs/README.md) | Complete explanation and focused walkthroughs |
+| [UI](index.html) · [Search](app.js) · [Planner](planner.js) | Browser entry points and user flows |
+| [Data](data/) · [Service](service/) | Directory generation, schema, reports and owner dashboard |
+| [Tests](tests/) · [Scripts](scripts/) · [CI](.github/workflows/release.yml) | Regression cases, tools and release gates |
+| [Privacy](PRIVACY.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](docs/ROADMAP.md) | Data boundaries, corrections and outstanding work |
 
-Built by [Neha](https://github.com/n3h4a) as an independent student project. ExamRoute has no affiliation with an exam authority.
+Built by [Neha](https://github.com/n3h4a) in Jaipur. Independent student project. No affiliation with an exam authority.

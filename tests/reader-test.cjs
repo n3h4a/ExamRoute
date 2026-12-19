@@ -1,5 +1,5 @@
 const {chromium}=require('playwright-core')
-const server=require('./scripts/serve.cjs')
+const server=require('../scripts/serve.cjs')
 const assert=require('node:assert/strict')
 const {PDFDocument}=require('pdf-lib')
 async function check(){

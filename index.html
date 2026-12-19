@@ -28,12 +28,17 @@
 <dialog id="demo" aria-labelledby="demoTitle">
 <div class="dialogTop"><strong>JAIPUR · IST</strong><button id="closeDemo">Close</button></div>
 <h2 id="demoTitle">Can you reach the gate by 09:00?</h2>
-<p>Sample trip only. Allow 45 minutes for travel and 20 minutes for delays. Nothing is saved.</p>
+<p>Try your travel time and buffer. Nothing is saved.</p>
+<div class="demoInputs">
+<label>Travel (min)<select id="demoTravel"><option>15</option><option>30</option><option selected>45</option><option>60</option><option>90</option><option>120</option></select></label>
+<label>Buffer (min)<select id="demoBuffer"><option>0</option><option>10</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
+</div>
 <div class="demoTimes"><div><small>Leave</small><b id="demoLeave"></b></div><div><small>Reach gate</small><b id="demoReach"></b></div></div>
 <label for="demoDelay">Extra delay in minutes</label>
 <select id="demoDelay"><option>0</option><option>10</option><option>20</option><option>30</option><option>45</option></select>
 <p role="status" id="demoStatus"></p>
 <button id="protectDemo">Keep the full buffer</button>
+<button id="resetDemo">Reset example</button>
 <div class="actions"><button class="action" id="demoSearch">Find my centre</button><button id="shareDemo">Copy demo link</button></div>
 <small id="copyResult" role="status"></small>
 </dialog>

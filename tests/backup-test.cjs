@@ -1,5 +1,5 @@
 const assert=require('node:assert/strict')
-const {backupBytes,restorePreview}=require('./backup.js')
+const {backupBytes,restorePreview}=require('../backup.js')
 async function run(){
   const p={venue:'Centre',report:'2030-01-01T10:00',travel:'45',buffer:'30',done:[0,1]}
   const data={saved:['Centre'],trips:[['Centre',p]]}

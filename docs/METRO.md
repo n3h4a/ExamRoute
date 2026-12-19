@@ -34,4 +34,4 @@ Approximate map points © [OpenStreetMap contributors](https://www.openstreetmap
 - [JEC · Kukas](https://mapcarta.com/W237964454)
 - [Shankara](https://mapcarta.com/W237964677)
 
-Run `node metro-test.cjs` for all 121 station pairs, venue IDs, coordinate bounds and distance checks. Browser tests also cover offline navigation, address fallback and returning to a selected listing.
+Run `node tests/metro-test.cjs` for all 121 station pairs, venue IDs, coordinate bounds and distance checks. Browser tests also cover offline navigation, address fallback and returning to a selected listing.

@@ -14,9 +14,9 @@ The app downloads reader code and language models from the same site on demand. 
 
 ## Reproduce the checks
 
-Run `node matching-test.cjs`. All 59 exact names and 59 name-and-address pairs ranked first. All 236 generated single-error queries also ranked first (59 each of swaps, deletions, duplications and substitutions). These deterministic regression cases were used during development. They cannot establish accuracy on unseen names, real cards or OCR output.
+Run `node tests/matching-test.cjs`. All 59 exact names and 59 name-and-address pairs ranked first. All 236 generated single-error queries also ranked first (59 each of swaps, deletions, duplications and substitutions). These deterministic regression cases were used during development. They cannot establish accuracy on unseen names, real cards or OCR output.
 
-For Chrome integration tests with Node 24, install `playwright-core` and `pdf-lib` locally with `npm install --no-save --package-lock=false playwright-core pdf-lib`, then run `node reader-test.cjs`. The test generates fixtures in memory. No student documents are required.
+For Chrome integration tests with Node 24, install `playwright-core` and `pdf-lib` locally with `npm install --no-save --package-lock=false playwright-core pdf-lib`, then run `node tests/reader-test.cjs`. The test generates fixtures in memory. No student documents are required.
 
 ## Bundled reader dependencies
 
