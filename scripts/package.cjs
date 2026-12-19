@@ -33,6 +33,9 @@ for(const name of [...shell,'sw.js']){
 fs.mkdirSync(path.join(dest,'vendor'))
 fs.mkdirSync(path.join(dest,'docs/assets'),{recursive:true})
 copy('docs/assets/planner.png')
+// Keep the optional video out of the offline shell and first-load budget.
+fs.mkdirSync(path.join(dest,'demo'))
+for(const file of ['index.html','poster.jpg','demo-video.mp4','captions.vtt'])copy('demo/'+file)
 const upstream={
   'pdf.min.mjs':'pdfjs-dist/legacy/build/pdf.min.mjs',
   'pdf.worker.min.mjs':'pdfjs-dist/legacy/build/pdf.worker.min.mjs',

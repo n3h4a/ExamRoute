@@ -20,13 +20,19 @@
 
 # ExamRoute
 
+<p align="center">
+  <a href="https://n3h4a.github.io/ExamRoute/demo/"><img src="demo/quick-demo.gif" width="800" alt="A 30-minute delay changes arrival from 08:40 to 09:10. Leaving earlier restores the buffer."></a>
+  <br>
+  <b><a href="https://n3h4a.github.io/ExamRoute/demo/">▶ Watch the full desktop and phone tour · 1:52</a></b>
+  <br><sub>Search → admit card → timing → metro → offline journey → return and expenses</sub>
+  <br><sub>English captions · Synthetic data · <a href="demo/demo-video.mp4">MP4</a> · <a href="demo/captions.vtt">Transcript</a></sub>
+</p>
+
 **Reporting is at 09:00. The trip takes 45 minutes. Is 07:55 early enough?**
 
 It gives you a 20-minute buffer. A 30-minute pickup delay puts you at the gate at **09:10**. Leaving at **07:25** instead preserves the original buffer. [Change the numbers yourself →](https://n3h4a.github.io/ExamRoute/#demo)
 
-[![Three actual screens showing a planned 08:40 arrival, delayed 09:10 arrival and recovered 08:40 arrival](docs/assets/tour.png)](https://n3h4a.github.io/ExamRoute/#demo)
-
-<p align="center"><sub>Captured from the app with synthetic inputs. Try it without an account, an admit card or a saved trip.</sub></p>
+[View the three screens side by side](docs/assets/tour.png) · No account, admit card or saved trip required.
 
 [Problem](#the-problem) · [Features](#from-card-to-gate) · [Architecture](#how-it-works) · [Evidence](#what-we-tested) · [Quick start](#run-locally) · [Repository](#explore-the-repository)
 

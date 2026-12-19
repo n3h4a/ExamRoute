@@ -1,7 +1,7 @@
 const fs=require('node:fs')
 const path=require('node:path')
 const root=path.resolve(__dirname,'..')
-const folders=['','docs','data','tests','scripts','service','vendor']
+const folders=['','docs','data','tests','scripts','service','vendor','demo']
 let checked=0
 for(const folder of folders){
   const dir=path.join(root,folder)
