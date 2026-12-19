@@ -31,6 +31,8 @@ for(const name of [...shell,'sw.js']){
   gzip+=Math.min(data.length,zlib.gzipSync(data).length)
 }
 fs.mkdirSync(path.join(dest,'vendor'))
+fs.mkdirSync(path.join(dest,'docs/assets'),{recursive:true})
+copy('docs/assets/planner.png')
 const upstream={
   'pdf.min.mjs':'pdfjs-dist/legacy/build/pdf.min.mjs',
   'pdf.worker.min.mjs':'pdfjs-dist/legacy/build/pdf.worker.min.mjs',

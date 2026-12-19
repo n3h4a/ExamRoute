@@ -9,6 +9,8 @@
 
 # ExamRoute
 
+[Try the interactive commute demo](https://n3h4a.github.io/ExamRoute/#demo) · [Give feedback](https://n3h4a.github.io/ExamRoute/#feedback) · [Launch and measurement guide](docs/LAUNCH.md)
+
 **Help test Jaipur centre matching.** Adults with a past exam notice can [try the local reader study](https://n3h4a.github.io/ExamRoute/#study). Use only a cropped venue block. Share only the score code. [Study design and results](docs/STUDY.md)
 
 [![Verify and publish ExamRoute](https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml/badge.svg)](https://github.com/n3h4a/ExamRoute/actions/workflows/release.yml)

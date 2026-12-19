@@ -401,4 +401,21 @@ for(const pair of [
 hindiText.set('Recovery mode. Changes last only until reload. Back up readable trips.','रिकवरी मोड। पेज दोबारा खोलने पर बदलाव हट जाएँगे। उपलब्ध यात्राओं का बैकअप लें।')
 hindiText.set('Some saved data could not be read. Original records are protected. Back up readable trips before clearing device data.','कुछ डेटा पढ़ा नहीं जा सका। पुराने रिकॉर्ड सुरक्षित हैं। डेटा हटाने से पहले उपलब्ध यात्राओं का बैकअप लें।')
 hindiText.set('Trips changed in another tab. Reload before editing to avoid overwriting changes.','दूसरे टैब में यात्राएँ बदली गई हैं। बदलाव से पहले पेज फिर खोलें।')
+for(const entry of [
+  ['Try a sample trip','नमूना यात्रा देखें'],['Give feedback','सुझाव दें'],['Add a missing centre','छूटा हुआ केंद्र जोड़ें'],
+  ['Can you reach the gate by 09:00?','क्या आप 09:00 तक गेट पहुँच सकते हैं?'],
+  ['Sample trip only. Allow 45 minutes for travel and 20 minutes for delays. Nothing is saved.','यह केवल उदाहरण है। यात्रा के लिए 45 मिनट और देरी के लिए 20 मिनट रखें। कुछ भी सहेजा नहीं जाएगा।'],
+  ['Leave','निकलें'],['Reach gate','गेट पहुँचें'],['Extra delay in minutes','अतिरिक्त देरी (मिनट)'],
+  ['minutes late','मिनट देर'],['minutes to spare','मिनट शेष'],['Keep the full buffer','पूरे 20 मिनट बचाएँ'],
+  ['Find my centre','अपना केंद्र खोजें'],['Copy demo link','डेमो लिंक कॉपी करें'],['Demo link copied','डेमो लिंक कॉपी हुआ'],
+  ['Rate this journey','यात्रा पर राय दें'],['How did it go?','अनुभव कैसा रहा?'],['What was hardest?','सबसे कठिन क्या था?'],
+  ['Choose','चुनें'],['Nothing','कुछ नहीं'],['Finding my centre','केंद्र खोजना'],['Reading the card','प्रवेश पत्र पढ़ना'],
+  ['Planning departure','निकलने का समय तय करना'],['Getting there','केंद्र पहुँचना'],['Something else','कुछ और'],
+  ['Would you pay ₹29 once for an optional personalised exam-week PDF planner?','क्या आप परीक्षा सप्ताह के लिए अपनी योजना की वैकल्पिक PDF हेतु एक बार ₹29 देंगे?'],
+  ['Skip','छोड़ें'],['Yes','हाँ'],['Maybe','शायद'],['No','नहीं'],['Close','बंद करें'],
+  ['Research only. No payment. The current planner stays free.','केवल सर्वेक्षण। भुगतान नहीं होगा। वर्तमान प्लानर मुफ़्त रहेगा।'],
+  ['Include my recorded arrival relative to reporting time','बताएँ कि मैं रिपोर्टिंग समय तक पहुँचा या नहीं'],
+  ['For adults only. GitHub will show your username and answers publicly if you submit. Never add personal details.','केवल वयस्कों के लिए। भेजने पर GitHub पर आपका उपयोगकर्ता नाम और उत्तर सार्वजनिक होंगे। निजी जानकारी न जोड़ें।'],
+  ['Review on GitHub','GitHub पर जाँचें']
+])hindiText.set(...entry)
 setupLanguage()

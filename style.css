@@ -1,4 +1,14 @@
 *{box-sizing:border-box}
+.demoTimes{display:flex;gap:12px;margin:18px 0}
+.demoTimes div{flex:1;padding:14px;border-radius:16px;background:#10483f;color:white}
+.demoTimes b{display:block;font-size:28px;color:#ffd293}
+#poll select,#demoDelay{display:block;width:100%;margin:8px 0 15px}
+#poll label:not([hidden]){display:block;margin-top:16px}
+#poll pre,#demoStatus{background:#e4f3ed;border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+#poll pre:empty{display:none}
+#reviewPoll:not([hidden]){display:inline-block}
+#demoStatus.late{background:#ffe1cc;color:#792e13}
+#includeOutcome{width:20px;height:20px;vertical-align:middle}
 #study label,#studyResult{display:block;margin:14px 0;font-size:15px}
 #study fieldset{min-width:0;border:1px solid #b9cdc6;border-radius:14px}
 #study :is(textarea,select,input[type=file]){display:block;width:100%;max-width:100%;margin-top:7px}

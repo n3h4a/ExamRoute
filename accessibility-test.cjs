@@ -29,7 +29,7 @@ async function test(){
       await scan(lang+' family')
       await page.keyboard.press('Escape')
       await page.keyboard.press('Escape')
-      for(const id of ['.plan','#scanLink','#explore','#myTrips','#backup']){
+      for(const id of ['.plan','#scanLink','#explore','#myTrips','#backup','#tryDemo','#giveFeedback']){
         await page.click(id)
         await scan(lang+' '+id)
         await page.keyboard.press('Escape')

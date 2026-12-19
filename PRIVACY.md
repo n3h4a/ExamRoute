@@ -25,6 +25,8 @@ Approved summaries include the public venue, facility, availability and dates. A
 
 ## Optional activity counts
 
+The demo uses fixed example times. The feedback form creates a draft with a difficulty category, optional price preference and, only if selected after marking arrival, an on-time or late label. The reader study separately offers a score code. Opening either GitHub link sends those draft fields to GitHub in the URL, which may remain in browser history. Posting makes your answers and GitHub username public. Avoid personal details and attachments. Neither form requires activity counting.
+
 Counting is off by default. If enabled, the app can send directory loads, public centre views, direction clicks and public trip saves. The analytics table stores day, action, public centre code where relevant and total count. It does not store search text, private destinations, personal travel times or visitor IDs. Turning counting off stops future events. Previously aggregated totals remain.
 
 GitHub Pages and the reporting host process network requests to deliver their services. Application storage is separate from any infrastructure logs those providers maintain.

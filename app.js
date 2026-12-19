@@ -127,7 +127,7 @@ function render(){
       <button class="bookmark" aria-label="Save ${name}" aria-pressed="${saved.has(name)}">${saved.has(name)?'Saved':'Save'}</button>
     </div>`
   ).join('')||'<p>'+(onlySaved&&!saved.size?'No saved centres yet. Tap Save beside a venue.':'No matches. Check your filters or add your own centre above.')+'</p>'+
-    (byId('query').value.trim()?'<button class="nearbyNames">Check similar names across Jaipur</button> ':'')+'<button class="reset">Show all centres</button>'
+    (byId('query').value.trim()?'<button class="nearbyNames">Check similar names across Jaipur</button> ':'')+'<button class="addMissing">Add a missing centre</button> <button class="reset">Show all centres</button>'
   if(typeof facilityPanel==='function'){
     document.querySelectorAll('.card').forEach(card=>{
       const details=card.querySelector('details')
@@ -158,6 +158,7 @@ byId('mode').onchange=byId('origin').onchange=()=>{
 byId('results').onclick=event=>{
   const button=event.target.closest('button')
   if(!button)return
+  if(button.className==='addMissing')return byId('custom').click()
   if(button.className==='nearbyNames'){
     byId('readCard').click()
     const field=byId('venueBlock')

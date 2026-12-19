@@ -1,5 +1,7 @@
 # ExamRoute 2.0 · Ten steps
 
+**Step 10 — [public beta and feedback](LAUNCH.md).** The demo and optional survey are available. Field accuracy, journey outcomes, prioritisation and price interest need real responses.
+
 **Steps 1–8 implemented. Step 9 is open for [volunteer evaluation](STUDY.md).** See the [coverage audit](COVERAGE.md), [metro guide](METRO.md), [facility evidence](DATA.md) and [engineering checks](DEVELOPMENT.md). Physical Android and assistive technology testing remain open.
 
 Order reflects what a student needs before, during and after an exam. Keep the web app free to run, retain existing plans and label uncertain information. Each release includes documentation, regression tests and a live deployment check.

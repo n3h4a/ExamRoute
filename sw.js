@@ -1,5 +1,5 @@
-const version = 'examroute-shell-22'
-const shell = ['./','./index.html','./style.css','./directory.js','./facilities.js','./activity.js','./app.js','./timing.js','./storage.js','./planner.js','./guide.js','./reader.js','./study.js','./backup.js','./exams.js','./metro.js','./language.js','./family.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
+const version = 'examroute-shell-23'
+const shell = ['./','./index.html','./style.css','./directory.js','./facilities.js','./activity.js','./app.js','./timing.js','./storage.js','./planner.js','./guide.js','./reader.js','./study.js','./backup.js','./exams.js','./metro.js','./language.js','./launch.js','./family.js','./manifest.webmanifest','./icon-192.png','./icon-512.png']
 const optional = new Set(['./vendor/eng.traineddata.gz','./vendor/hin.traineddata.gz','./vendor/pdf.min.mjs','./vendor/pdf.renderer.min.mjs','./vendor/pdf.worker.min.mjs','./vendor/tesseract-core-lstm.wasm.js','./vendor/tesseract.min.js','./vendor/worker.min.js'].map(path=>new URL(path,self.registration.scope).href))
 const assets = new Set(shell.map(path => new URL(path,self.registration.scope).href))
 self.addEventListener('install',event=>{

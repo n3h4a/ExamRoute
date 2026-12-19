@@ -4,6 +4,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ExamRoute · Jaipur centre guide</title>
+<meta property="og:title" content="ExamRoute · When should you leave for your Jaipur exam?">
+<meta property="og:description" content="Try a delay, check your reporting buffer and plan a trip offline. Free in English and Hindi.">
+<meta property="og:image" content="https://n3h4a.github.io/ExamRoute/docs/assets/planner.png">
 <meta name="theme-color" content="#10483f">
 <meta name="description" content="Search Jaipur exam centres, plan when to leave and save your exam-day checklist offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,6 +24,32 @@
 <button id="myTrips" aria-haspopup="dialog">My trips</button>
 </div></header>
 <div class="utility"><span id="network" role="status">Checking offline access…</span><button id="install">Install app</button></div>
+<div class="utility"><button id="tryDemo">Try a sample trip</button><button id="giveFeedback">Give feedback</button></div>
+<dialog id="demo" aria-labelledby="demoTitle">
+<div class="dialogTop"><strong>JAIPUR · IST</strong><button id="closeDemo">Close</button></div>
+<h2 id="demoTitle">Can you reach the gate by 09:00?</h2>
+<p>Sample trip only. Allow 45 minutes for travel and 20 minutes for delays. Nothing is saved.</p>
+<div class="demoTimes"><div><small>Leave</small><b id="demoLeave"></b></div><div><small>Reach gate</small><b id="demoReach"></b></div></div>
+<label for="demoDelay">Extra delay in minutes</label>
+<select id="demoDelay"><option>0</option><option>10</option><option>20</option><option>30</option><option>45</option></select>
+<p role="status" id="demoStatus"></p>
+<button id="protectDemo">Keep the full buffer</button>
+<div class="actions"><button class="action" id="demoSearch">Find my centre</button><button id="shareDemo">Copy demo link</button></div>
+<small id="copyResult" role="status"></small>
+</dialog>
+<dialog id="poll" aria-labelledby="pollTitle">
+<div class="dialogTop"><strong>ExamRoute</strong><button id="closePoll">Close</button></div>
+<h2 id="pollTitle">How did it go?</h2>
+<label for="friction">What was hardest?</label>
+<select id="friction"><option value="">Choose</option><option value="none">Nothing</option><option value="search">Finding my centre</option><option value="scan">Reading the card</option><option value="time">Planning departure</option><option value="route">Getting there</option><option value="other">Something else</option></select>
+<label for="price">Would you pay ₹29 once for an optional personalised exam-week PDF planner?</label>
+<select id="price"><option value="skip">Skip</option><option value="yes">Yes</option><option value="maybe">Maybe</option><option value="no">No</option></select>
+<small>Research only. No payment. The current planner stays free.</small>
+<label id="outcomeRow" hidden><input type="checkbox" id="includeOutcome"> Include my recorded arrival relative to reporting time</label>
+<p>For adults only. GitHub will show your username and answers publicly if you submit. Never add personal details.</p>
+<pre id="pollPreview"></pre>
+<a id="reviewPoll" class="action" target="_blank" rel="noopener noreferrer" hidden>Review on GitHub</a>
+</dialog>
 <div id="nextTrip" tabindex="-1" hidden></div>
 <section>
 <svg viewBox="0 0 320 185" aria-hidden="true">
@@ -187,6 +216,7 @@
 <button id="startJourney" class="action">Start journey</button>
 <button id="addDelay">+10 min delay</button>
 <button id="arrive">Mark arrived</button>
+<button id="journeyPoll" hidden>Rate this journey</button>
 <button id="resetJourney">Reset journey</button>
 </div>
 <small>Timer based on your estimate and device clock. No live traffic or GPS. Only mark arrival once you reach the gate.</small>
@@ -250,4 +280,5 @@
 <script src="storage.js"></script>
 <script src="planner.js"></script>
 <script src="metro.js"></script>
+<script src="launch.js"></script>
 <script src="language.js"></script></html>

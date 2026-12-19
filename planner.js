@@ -329,6 +329,8 @@ function initPlanner(){
       byId('countdown').textContent=j?(j.arrived?'Arrived at gate':'Journey in progress'):state.label
       byId('journeyPanel').hidden=reset.hidden=!j
       delay.hidden=arrive.hidden=!j||j.arrived
+      byId('journeyPoll').hidden=!j?.arrived
+      byId('journeyPoll').onclick=()=>openPoll(state.margin>=0?'on-time':'late')
       start.hidden=input.hidden=byId('minutesLabel').hidden=!!j?.arrived
       start.textContent=j?'Update remaining time':'Start journey'
       byId('minutesLabel').textContent=j?'New estimate from now (minutes)':'Travel time from now, including the walk to the gate (minutes)'
