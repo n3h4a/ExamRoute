@@ -80,12 +80,75 @@ function driverCard(name,address){
   }
   body.append(panel,download,element('p','Only the destination is shown. Your exam time and checklist stay private.'))
 }
+function showTransfers(body,entries,format){
+  const pairs=examPairs(entries,Date.now())
+  if(!pairs.length)return
+  body.append(byId('transferTemplate').content.cloneNode(true))
+  const panel=byId('transfer'),pick=byId('pairPick'),exit=byId('releaseTime')
+  const travel=byId('transferMinutes'),delay=byId('transferDelay'),result=byId('transferResult')
+  pairs.forEach(({from,to},i)=>pick.add(new Option(
+    (i+1)+' · '+from[1].report.replace('T',' ')+' → '+to[1].report.replace('T',' '),String(i))))
+  function render(){
+    const {from:[,first],to:[,second]}=pairs[pick.selectedIndex]
+    const now=Date.now()
+    result.classList.remove('fits')
+    if(exit.value&&(!exit.validity.valid||exit.value<=first.report)){
+      result.textContent='Use a release time after first reporting and no earlier than exam finish.'
+      return
+    }
+    if(!exit.validity.valid||!travel.validity.valid||!delay.validity.valid){
+      result.textContent='Enter a release time, 0–2880 travel minutes and 0–720 delay minutes.'
+      return
+    }
+    const t=examTransfer(first,second,exit.value,travel.valueAsNumber+delay.valueAsNumber,now)
+    if(!t){result.textContent='Keep total travel and delay within 2880 minutes.';return}
+    const labels={fits:'Full buffer available',short:'Below the planned buffer',tight:'No full minute to spare',late:'After reporting time'}
+    result.classList.toggle('fits',t.status==='fits')
+    result.replaceChildren(element('strong',labels[t.status]))
+    if(t.fromNow)result.append(element('small','Release time passed. Using the current time.'))
+    for(const [label,value] of [
+      ['Estimated arrival',format(t.arrival)],
+      ['Latest exit with full buffer',format(t.latest)],
+      ['Reporting margin',t.margin<0?-t.margin+' min late':t.margin+' min before reporting'],
+      [t.reserve<0?'Time needed to restore buffer':'Extra delay possible beyond buffer',Math.abs(t.reserve)+' min']
+    ]){
+      const line=element('div','')
+      line.append(element('span',label),element('b',value))
+      result.append(line)
+    }
+  }
+  function choose(){
+    const {from:[a,first],to:[b,second]}=pairs[pick.selectedIndex]
+    byId('transferFrom').textContent=first.venue||a
+    byId('transferTo').textContent=second.venue||b
+    byId('firstSlot').textContent='Report by '+format(Date.parse(first.report+':00+05:30'))
+    byId('secondSlot').textContent='Report by '+format(Date.parse(second.report+':00+05:30'))+' · '+second.buffer+' min buffer'
+    exit.min=first.finish||first.report
+    exit.value=first.finish||''
+    travel.value=''
+    delay.value='0'
+    render()
+  }
+  pick.onchange=choose
+  for(const input of [exit,travel,delay])input.oninput=render
+  choose()
+  let timer
+  panel.ontoggle=()=>{
+    clearInterval(timer)
+    if(panel.open&&byId('tool').open){
+      render()
+      timer=setInterval(render,30000)
+    }
+  }
+  byId('tool').addEventListener('close',()=>clearInterval(timer),{once:true})
+}
 function setupGuide(plans,openPlan,format,openDay,openFamily){
   byId('myTrips').onclick=()=>{
     const body=tool('My trips')
     if(!plans.size)body.append(element('p','Open a centre and choose Plan trip, or enter your own address.'))
     const entries=[...plans].sort((a,b)=>(departure(a[1])||Infinity)-(departure(b[1])||Infinity))
     const next=entries.filter(([,p])=>Date.parse(p.report+':00+05:30')>Date.now())
+    showTransfers(body,entries,format)
     if(next.length){
       const download=element('button','Export upcoming trips ('+next.length+')')
       download.className='action'

@@ -9,6 +9,7 @@
 | 5 | [Metro exit comparison](METRO.md) |
 | 6 | [Interactive analytics](ANALYTICS.md) |
 | 7 | [Offline exam-day timeline and next actions](STUDENT-GUIDE.md#exam-day-view) |
+| 8 | [Travel between consecutive exams](STUDENT-GUIDE.md#getting-from-one-exam-to-the-next) |
 
 ## ExamRoute 2.0 · Ten steps
 

@@ -39,6 +39,28 @@ function gateTimeline(plan,now,minutes){
   return {phase,arrival,margin,report,leave,started:journey?plan.journey?.start:undefined,
     low:margin!==null&&(margin<=0||margin<Number(plan.buffer))}
 }
+/** Consecutive exams by reporting time, including a recent first sitting.
+ * @param {Array<[string,Trip]>} entries @param {number} now */
+function examPairs(entries,now){
+  const ordered=entries.filter(([,p])=>p.report).sort((a,b)=>a[1].report.localeCompare(b[1].report))
+  return ordered.slice(1).map((to,i)=>({from:ordered[i],to})).filter(({from,to})=>
+    Date.parse(to[1].report+':00+05:30')>now&&endTime(from[1])>=now-86400000)
+}
+/** @param {Trip} first @param {Trip} second @param {string} release
+ * @param {number} minutes @param {number} now */
+function examTransfer(first,second,release,minutes,now){
+  const exit=Date.parse(release+':00+05:30')
+  const report=Date.parse(second.report+':00+05:30')
+  if(!Number.isFinite(exit)||!Number.isFinite(report)||exit<endTime(first)||
+    exit<=Date.parse(first.report+':00+05:30')||!Number.isInteger(minutes)||minutes<0||minutes>2880)return null
+  const start=Math.max(exit,now)
+  const arrival=start+minutes*60000
+  const margin=Math.floor((report-arrival)/60000)
+  const reserve=margin-Number(second.buffer)
+  const latest=report-(minutes+Number(second.buffer))*60000
+  return {start,arrival,margin,latest,reserve,fromNow:start>exit,
+    status:margin<0?'late':margin===0?'tight':reserve<0?'short':'fits'}
+}
 /** @param {Trip} plan */
 function endTime(plan){
   return Date.parse((plan.finish||plan.report)+':00+05:30')
@@ -107,4 +129,4 @@ function preparation(plan,valid,conflicts,done,total,now){
   const passed=done+checks.length-failed.length
   return {failed,passed,total:total+checks.length,score:Math.round(100*passed/(total+checks.length))}
 }
-if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming,journeyState,simulateTrip,preparation,gateTimeline}
+if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming,journeyState,simulateTrip,preparation,gateTimeline,examPairs,examTransfer}

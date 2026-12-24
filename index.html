@@ -311,6 +311,20 @@
 <div class="actions"><button id="copyFamily">Copy message</button><button id="shareFamily" class="action">Open share menu</button></div>
 <p id="shareStatus" role="status"></p>
 </dialog>
+<template id="transferTemplate">
+<details id="transfer">
+<summary>Can I reach my next exam?</summary>
+<label>Consecutive exams (IST)<select id="pairPick"></select></label>
+<ol><li><b id="transferFrom" translate="no"></b><small id="firstSlot"></small></li>
+<li><b id="transferTo" translate="no"></b><small id="secondSlot"></small></li></ol>
+<p>Check the first finish time. Allow for exit queues, travel and the walk to the next gate. Saved return trips are excluded.</p>
+<label>Free to leave (IST)<input id="releaseTime" type="datetime-local" max="2100-12-31T23:59" required></label>
+<label>Minutes to the next gate<input type="number" id="transferMinutes" min="0" max="2880" required inputmode="numeric"></label>
+<label>Extra delay in minutes<input type="number" id="transferDelay" min="0" max="720" required inputmode="numeric" value="0"></label>
+<div id="transferResult" role="status"></div>
+<small>Estimates only. Check official gate times. This calculation does not change saved trips.</small>
+</details>
+</template>
 <dialog id="tool" aria-labelledby="toolTitle">
 <div class="dialogTop"><strong>EXAMROUTE</strong><button class="close" aria-label="Close">×</button></div>
 <h2 id="toolTitle"></h2><div id="toolBody"></div>

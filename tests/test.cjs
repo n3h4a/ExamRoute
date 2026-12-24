@@ -81,6 +81,25 @@ assert.match(calendarText('LBS',trip),/DTEND:20291231T190000Z/)
 console.log('IST midnight crossover and calendar export passed')
 const {dayTiming}=require('../timing.js')
 {
+  const {examPairs,examTransfer}=require('../timing.js')
+  const a={report:'2029-12-31T20:00',finish:'2029-12-31T23:40'}
+  const b={report:'2030-01-01T00:30',buffer:20}
+  const now=Date.parse('2029-12-31T21:00:00+05:30')
+  const rows=[['B',b],['A',a],['C',{report:''}]]
+  assert.equal(examPairs(rows,now)[0].from[0],'A')
+  assert.equal(examPairs(rows,now+86400000).length,0)
+  const check=(minutes,exit=a.finish,time=now)=>examTransfer(a,b,exit,minutes,time)
+  assert.equal(check(30).reserve,0)
+  assert.equal(check(30).status,'fits')
+  assert.equal(check(30).latest,Date.parse(a.finish+':00+05:30'))
+  assert.equal(check(31).status,'short')
+  assert.equal(check(50).status,'tight')
+  assert.equal(check(51).status,'late')
+  assert.equal(check(10,a.finish,Date.parse('2030-01-01T00:15:00+05:30')).margin,5)
+  assert.equal(check(5,'2029-12-31T23:39'),null)
+  for(const n of [-1,0.5,NaN,2881])assert.equal(check(n),null)
+}
+{
   const {gateTimeline}=require('../timing.js')
   const plan={report:'2030-01-01T00:30',travel:45,buffer:20}
   const leave=Date.parse('2029-12-31T23:25:00+05:30')

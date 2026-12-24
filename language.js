@@ -295,7 +295,7 @@ function setupLanguage(){
     if(node.nodeType===3){
       const parent=node.parentElement
       if(!parent||!node.data.trim()||parent.closest('script,style,textarea,svg,#language,#planHeading,#dayVenue,#dayAddress,#familyVenue,.ticket,.tripRow:not(:has(small))'))return
-      if(parent.matches('.tripRow,.card summary,#nextTrip h2,#matches strong,.card summary small,#campusPick option,#locality option[value]:not([value=""]),#metroStart option'))return
+      if(parent.matches('#transferFrom,#transferTo,.tripRow,.card summary,#nextTrip h2,#matches strong,.card summary small,#campusPick option,#locality option[value]:not([value=""]),#metroStart option'))return
       const old=originals.get(node)
       const source=old&&old.value===node.data?old.source:node.data
       const value=studentText(source)
@@ -465,5 +465,20 @@ for(const pair of [
   ['Exam ends','परीक्षा समाप्त'],['Update travel time','यात्रा का समय बदलें'],
   ['Journey controls','यात्रा के विकल्प'],['Next unchecked task','अगला अधूरा काम'],
   ['Review departure','निकलने का समय जाँचें']
+])hindiText.set(...pair)
+for(const pair of [
+  ['Can I reach my next exam?','क्या मैं अगली परीक्षा में समय पर पहुँच पाऊँगा?'],
+  ['Consecutive exams (IST)','लगातार दो परीक्षाएँ (IST)'],
+  ['Check the first finish time. Allow for exit queues, travel and the walk to the next gate. Saved return trips are excluded.','पहली परीक्षा का समाप्ति समय जाँचें। बाहर निकलने की कतार, यात्रा और अगले गेट तक पैदल चलने का समय जोड़ें। वापसी की यात्रा शामिल नहीं है।'],
+  ['Free to leave (IST)','कब निकल सकते हैं (IST)'],['Minutes to the next gate','अगले गेट तक का समय (मिनट)'],
+  ['Estimates only. Check official gate times. This calculation does not change saved trips.','यह केवल अनुमान है। गेट का आधिकारिक समय जाँचें। इससे सहेजी गई यात्राएँ नहीं बदलेंगी।'],
+  ['Use a release time after first reporting and no earlier than exam finish.','पहली रिपोर्टिंग के बाद और परीक्षा समाप्त होने पर या उसके बाद का समय दें।'],
+  ['Enter a release time, 0–2880 travel minutes and 0–720 delay minutes.','निकलने का समय, यात्रा के 0–2880 मिनट और देरी के 0–720 मिनट दर्ज करें।'],
+  ['Keep total travel and delay within 2880 minutes.','यात्रा और देरी का कुल समय 2880 मिनट तक रखें।'],
+  ['Full buffer available','पूरा अतिरिक्त समय उपलब्ध'],['Below the planned buffer','योजना से कम अतिरिक्त समय'],
+  ['After reporting time','रिपोर्टिंग समय के बाद'],['Release time passed. Using the current time.','निकलने का समय बीत गया। गणना अभी से है।'],
+  ['Latest exit with full buffer','पूरा अतिरिक्त समय बचाने के लिए अंतिम प्रस्थान'],
+  ['Reporting margin','रिपोर्टिंग से अंतर'],['Time needed to restore buffer','पूरा अतिरिक्त समय पाने के लिए ज़रूरी समय'],
+  ['Extra delay possible beyond buffer','अतिरिक्त समय बचाते हुए संभव देरी']
 ])hindiText.set(...pair)
 setupLanguage()

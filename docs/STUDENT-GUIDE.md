@@ -36,6 +36,20 @@ On Android, use Chrome's **Add to Home screen** or **Install app**. On iPhone, u
 Select **Report a facility** on a public venue. Sign in with ChatGPT and report only what you personally observed. To withdraw, open [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine). Reports remain private until approved. A public address correction follows a separate [GitHub process](../CONTRIBUTING.md).
 
 [How to read venue evidence](DATA.md) · [What stays on your device](../PRIVACY.md)
+## Getting from one exam to the next
+
+Open **My trips → Can I reach my next exam?** Select two consecutive exams, ordered by reporting time in IST. The second exam must still be ahead. The first can be in progress or have finished within the past 24 hours. If its finish is missing, the 24 hours start at reporting.
+
+1. Check **Free to leave**. It starts at the first exam's saved finish, if available. Move it later if the invigilator releases candidates in batches.
+2. Enter minutes from release to the second gate, including queues and walking. Count each delay once. Include any detours yourself.
+3. Try an extra delay and compare the gate arrival with the second exam's reporting time and saved buffer.
+
+For example, release at 12:00 and reporting at 13:00 leave 60 minutes. With 35 minutes to the gate and a 15-minute buffer, you can absorb another 10 minutes. A 20-minute delay leaves just 5 minutes before reporting.
+
+If release has passed, the calculation starts from the current time. Enter only the travel still needed. The latest exit is the last departure that preserves the entire buffer. Always check the official gate closing time separately.
+
+This offline estimate uses your inputs. It excludes saved return trips and live traffic. Switching pairs or reopening My trips resets the calculation. Saved trips and calendar entries stay unchanged.
+
 ## Multiple exams at one centre
 
 Save a trip, then select **Another exam at this centre**. Only the saved travel estimate and buffer carry over. Set the new reporting time, choose the exam and save. Each trip has its own checklist. A card with a different reporting time opens a separate draft.

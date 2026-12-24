@@ -210,6 +210,17 @@ textarea{padding:13px;background:#fff;border:1px solid #abbfb9;border-radius:12p
 #clashes p,.tripRow strong{display:block;background:#fff0d6;color:#823610;padding:9px 12px;border-radius:10px;margin:8px 0;font-size:14px}
 #another{margin:14px 0;background:#10483f;color:#fff;white-space:normal}
 #toolBody h3{font-size:15px;color:#10483f;margin:20px 0 8px}
+#transfer{background:#eff6f1;padding:14px;border:1px solid #b4cfc3;border-radius:18px;margin:12px 0;color:#163e34}
+#transfer summary{position:relative;cursor:pointer;font-weight:750;line-height:1.5;padding:10px 0 10px 22px}
+#transfer summary:before{left:2px;top:3px}
+#transfer :is(input,select){box-sizing:border-box;display:block;width:100%;min-width:0;margin:6px 0 12px;padding:11px 8px;border:1px solid #779a8b;border-radius:10px;background:white;font-size:16px}
+#transfer ol{padding-left:20px;overflow-wrap:anywhere}
+#transfer li{margin:10px 0}
+#transfer small{display:block;line-height:1.5}
+#transferResult{padding:14px;background:#fff0dc;color:#773207;border-radius:12px;margin-bottom:10px;font-size:14px}
+#transferResult.fits{background:#10483f;color:white}
+#transferResult strong{font-size:17px}
+#transferResult div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding-top:8px}
 #vault{overflow-wrap:anywhere}
 #vault label{display:block;font-weight:700;margin-top:14px}
 #vault input{display:block;width:100%;margin:8px 0 12px;font-size:16px;border-radius:10px}
