@@ -10,7 +10,9 @@
     "test:browser": "node tests/discovery-browser.cjs && node tests/browser-test.cjs && node tests/hindi-test.cjs && node tests/reader-test.cjs && node tests/accessibility-test.cjs",
     "monitor": "node scripts/monitor.cjs",
     "build": "node scripts/docs.cjs && node tests/discovery-test.cjs && node tests/quality-test.cjs && node scripts/package.cjs",
-    "check": "npm run typecheck && npm test && npm run build",
+    "check": "npm run typecheck && npm test && npm run benchmark && npm run build",
+    "train": "node scripts/rank.cjs --write",
+    "benchmark": "node scripts/rank.cjs",
     "docs": "node scripts/docs.cjs",
     "tour": "node scripts/tour.cjs"
   },

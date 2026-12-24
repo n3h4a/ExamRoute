@@ -423,4 +423,11 @@ for(const entry of [
 for(const pair of [['Jaipur venue directory','जयपुर केंद्र सूची'],['Exam checklists','परीक्षा जाँच सूची'],
   ['How did you find ExamRoute? (optional)','आपको ExamRoute के बारे में कैसे पता चला? (वैकल्पिक)'],
   ['Web search','वेब खोज'],['Friend or classmate','दोस्त या सहपाठी']])hindiText.set(...pair)
+for(const pair of [
+  ['Hindi name match · Verify the address','हिन्दी नाम का मिलान · पता जाँचें'],
+  ['Approximate name · Verify the address','मिलता-जुलता नाम · पता जाँचें'],
+  ['Why this suggestion?','यह सुझाव क्यों?'],
+  ['Name fragments and matching words support this suggestion. Check every number separately.','नाम के अंश और शब्द मिले हैं। हर संख्या अलग से जाँचें।'],
+  ['Similar letter groups can recover missing spaces or spelling errors. Check every number separately.','मिलते अक्षरों से जुड़े शब्द या वर्तनी की गलती पहचान सकते हैं। हर संख्या अलग से जाँचें।']
+])hindiText.set(...pair)
 setupLanguage()

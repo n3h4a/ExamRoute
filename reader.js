@@ -43,7 +43,7 @@ function buildMatcher(rows){
     for(const w of all)freq.set(w,(freq.get(w)||0)+1)
     return {name,address,names,all,ids:identifiers(address),area,source,url,note,pins,checked,title:tokens(name)}
   })
-  return value=>{
+  return (value,includeAll=false)=>{
     const query=words(value),ids=identifiers(value)
     const repeated=Object.keys(ids).filter(key=>ids[key]?.includes(' / '))
     const input=tokens(value),line=phrase(value)
@@ -79,8 +79,8 @@ function buildMatcher(rows){
         score+=weight*(w===q?1:.65)*(row.names.includes(w)?2:1)
       }
       return {...row,hits,score,strong,exact,similar,conflicts:[...new Set(conflicts)],unknown,confirmed}
-    }).filter(r=>r.strong||r.hits.some(w=>freq.get(w)<=5)&&r.hits.length>=2)
-      .sort((a,b)=>b.score-a.score).slice(0,4)
+    }).filter(r=>includeAll||r.strong||r.hits.some(w=>freq.get(w)<=5)&&r.hits.length>=2)
+      .sort((a,b)=>b.score-a.score).slice(0,includeAll?rows.length:4)
   }
 }
 
@@ -136,7 +136,7 @@ function scannedFields(raw,match){
 }
 
 function setupReader(open){
-  const match=buildMatcher(venues)
+  const match=buildVenueSearch(venues,venueWeights)
   const dialog=byId('reader'),field=byId('venueBlock'),file=byId('cardFile')
   const status=byId('scanStatus'),output=byId('matches')
   let controller,report=''
@@ -150,6 +150,14 @@ function setupReader(open){
       'No clear match. Add the institution name or use the manual planner.'
     for(const row of list){
       const box=element('article','')
+      if(row.recovered){
+        box.append(element('small',row.translated?'Hindi name match · Verify the address':'Approximate name · Verify the address'))
+        const why=element('details','')
+        why.append(element('summary','Why this suggestion?'),element('p',
+          row.wordEvidence?'Name fragments and matching words support this suggestion. Check every number separately.':
+          'Similar letter groups can recover missing spaces or spelling errors. Check every number separately.'))
+        box.append(why)
+      }
       const source=element('a',row.source+' ↗')
       source.href=row.url
       source.target='_blank'
@@ -173,7 +181,7 @@ function setupReader(open){
         box.append(warning)
       }else{
         const button=element('button','I checked this centre · Review trip')
-        if(close||row.pins||limited||row.unknown.length||row!==list[0]){
+        if(!row.exact||row.recovered||close||row.pins||limited||row.unknown.length||row!==list[0]){
           const check=document.createElement('input')
           check.type='checkbox'
           const label=element('label','')

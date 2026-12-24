@@ -80,6 +80,8 @@ These are design trade-offs for this implementation. The alternatives are engine
 
 ## Search and OCR
 
+**Phase 3 update.** After the original rules, the [local name model](../retrieval.js) can recover previously empty results using Hindi aliases, BM25, character trigrams and a logistic ranker. Every partial or recovered result needs manual address confirmation. [Design and thresholds](READER.md#local-ranking-model) · [Synthetic benchmark and errors](BENCHMARK.md)
+
 **Ordinary search.** [app.js](../app.js) normalises selected Hindi terms, digits and aliases. Numeric terms must match as numbers. Gate queries have a specific gate check. For fixed-length records and a fixed query the scan grows linearly with listing count. At 59 rows the simplicity is useful. An inverted index is a sensible next experiment if measurements show a slowdown.
 
 **Admit-card path.** [reader.js](../reader.js) reads text from the first PDF page first. A sparse page or image is drawn onto a bounded canvas and processed with local language assets. The worker is terminated after recognition. A 60-second timeout stops stale results from populating the form. A short unlabelled crop is considered only under extra checks. The browser can still misread a digit.

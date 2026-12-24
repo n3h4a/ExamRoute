@@ -18,9 +18,9 @@ assert.equal(sampleStats['E-I'].paired.TN,1)
 assert.equal(sampleStats['H-O'].scan.N,1)
 for(const bad of ['ER1-E-I-S-T-F','ER1-H-O-S-T-T','ER1-E-I-S-T-T extra'])assert.throws(()=>summarize([bad]))
 const fs=require('node:fs')
-const source=['directory','app','guide','reader'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
+const source=['directory','app','guide','reader','retrieval','venue-model'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')
 const {venues,match,cardFields}=new Function('document',"const reportsOrigin='https://example.test';"+source+
-  '\nreturn {venues,match:buildMatcher(venues),cardFields}')({getElementById:()=>({value:'',setAttribute(){}})})
+  '\nreturn {venues,match:buildVenueSearch(venues,venueWeights),cardFields}')({getElementById:()=>({value:'',setAttribute(){}})})
 const sample='Venue: iDZ Sitapura\nExam Date: 17/12/2030\nReporting Time: 12:15 PM'
 assert.equal(cardFields(sample).report,'2030-12-17T12:15')
 assert.equal(cardFields(sample.replace('PM','AM')).report,'2030-12-17T00:15')

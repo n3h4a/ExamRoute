@@ -26,6 +26,7 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run typecheck
       - run: npm test
+      - run: npm run benchmark
       - run: npm run test:browser
       - name: Check public directory sources
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'

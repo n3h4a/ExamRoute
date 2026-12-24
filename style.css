@@ -1,4 +1,6 @@
 *{box-sizing:border-box}
+#matches summary{position:relative;padding:11px 6px 11px 26px;font-size:14px}
+#matches summary:before{left:5px;top:4px}
 .demoInputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .demoInputs select{display:block;width:100%;margin-top:5px}
 #resetDemo{margin-top:6px}

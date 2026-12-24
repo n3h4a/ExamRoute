@@ -1,5 +1,7 @@
 # Jaipur reader study · ER1
 
+ER1 uses the original matcher. The main app now has an additional trained retrieval stage. Keep ER1 responses separate from any future study of [the new reader](READER.md#local-ranking-model).
+
 **Field results at launch — 0 accepted volunteer trials.** Accuracy is unknown. A synthetic image read correctly in the offline Chrome smoke test. That fixture is excluded from field results.
 
 ## Volunteer online

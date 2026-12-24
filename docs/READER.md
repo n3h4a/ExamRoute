@@ -1,5 +1,17 @@
 # Admit card reader
 
+## Local ranking model
+
+Open **Admit card** and type **बियानी गर्ल्स कॉलेज** or **JaipurEngineeringCollege**. Expand **Why this suggestion?** to see what supported a recovered name. Review against the official address before selecting a trip. Matching happens locally, including when the app is cached offline.
+
+The [production reader](../retrieval.js) starts with the original rules below. It drops partial results supported only by generic institution terms. When no candidates remain, it tries a compact name model. All partial and recovered suggestions require manual confirmation. The [ER1 study](STUDY.md) continues to measure the original rules and cannot validate this update.
+
+The model indexes names using a small Hindi dictionary, BM25 word scoring (k1 1.2, b 0.75) and character trigram TF-IDF with cosine similarity. Training uses full-batch logistic regression with L2 regularisation. Each generated query contributes a positive catalogue match and the five closest other names by cosine. The features are an intercept, cosine, scaled BM25, matched word fraction, trigram overlap in each direction and exact equality after joining letters. Seven [coefficients](../venue-model.js) ship with the app. The model sees no student files.
+
+Only a nonnegative model margin, cosine and both overlap fractions of at least 0.55, plus either an exact joined name or two shared trigrams seen in at most three names, qualify for recovery. If the top candidate fails, the fallback returns nothing. The original text goes through gate, PIN, phase and locality checks. The model cannot clear a detected conflict. Translations are limited to supported terms, and missing spaces can still hide a number or a locality.
+
+Run `npm run train` to rebuild weights and the [benchmark](BENCHMARK.md), then `npm run benchmark` to reproduce and compare both files. The controls influenced development, including the generic-term rule. These are regression checks, with venue-disjoint training labels and synthetic test queries. Collect fresh consented samples under a new study version before estimating field performance. No displayed percentage estimates confidence.
+
 Choose **Find my centre from an admit card** and try the built-in example. For a real trip, select a PDF with the venue on page one or a JPEG or PNG crop of the venue block. Files must be 10 MB or smaller. The reader works best with English labels such as “Venue” followed by a colon. Select Hindi before choosing an image to add Hindi recognition. Hindi search depends on the directory’s existing locality and institution aliases.
 
 ## What happens on the device

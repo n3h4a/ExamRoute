@@ -81,6 +81,10 @@ ExamRoute separates three decisions. **Which listing matches the notice? Which d
 
 ## What we tested
 
+[Compare five venue matching methods](docs/BENCHMARK.md) · [How the on-device ranking model works](docs/READER.md#local-ranking-model)
+
+Try **Admit card → बियानी गर्ल्स कॉलेज** or **JaipurEngineeringCollege**. The reader can recover some Hindi spellings and missing spaces, explain the match and require a manual address check. On 89 synthetic queries the hybrid reader ranked 81 intended listings first, up from 58 with the original rules. It still suggested a listing on 3 of 20 negative examples.
+
 [![59 listings, 20 with additional campus links, 20 locality-only addresses, 10 mapped listings and 3 conflicting PIN pairs](docs/assets/coverage.svg)](docs/COVERAGE.md)
 
 The directory spans **35 area labels**. Ten listings share eight approximate campus points. None identifies an entrance. [See the audit](docs/COVERAGE.md) and [map sources](docs/METRO.md).
