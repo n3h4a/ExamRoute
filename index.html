@@ -355,6 +355,13 @@
 <p><a href="venues/">Jaipur venue directory</a> · <a href="exams/">Exam checklists</a> · <a href="analytics/">Project analytics</a></p>
 <button id="privacy">Privacy &amp; device data</button>
 </main>
+<dialog id="pack" aria-labelledby="packTitle">
+<div class="dialogTop"><strong id="packTitle">Exam-week pack</strong><button class="close" aria-label="Close">×</button></div>
+<p>Select upcoming trips. Each page includes the address. Keep printed copies private and check official instructions before carrying paper inside.</p>
+<div id="packList"></div>
+<button class="action" id="packPrint" disabled>Print / PDF</button>
+<div id="packPages"></div>
+</dialog>
 <script src="directory.js"></script>
 <script src="facilities.js"></script>
 <script src="activity.js"></script>

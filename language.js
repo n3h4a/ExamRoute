@@ -295,7 +295,7 @@ function setupLanguage(){
     if(node.nodeType===3){
       const parent=node.parentElement
       if(!parent||!node.data.trim()||parent.closest('script,style,textarea,svg,#language,#planHeading,#dayVenue,#dayAddress,#familyVenue,.ticket,.tripRow:not(:has(small))'))return
-      if(parent.matches('#moveFrom,#moveAddress,#movePick option,#transferFrom,#transferTo,.tripRow,.card summary,#nextTrip h2,#matches strong,.card summary small,#campusPick option,#locality option[value]:not([value=""]),#metroStart option'))return
+      if(parent.matches('.paperPlace *,#packList b,#moveFrom,#moveAddress,#movePick option,#transferFrom,#transferTo,.tripRow,.card summary,#nextTrip h2,#matches strong,.card summary small,#campusPick option,#locality option[value]:not([value=""]),#metroStart option'))return
       const old=originals.get(node)
       const source=old&&old.value===node.data?old.source:node.data
       const value=studentText(source)
@@ -495,5 +495,10 @@ for(const pair of [
   ['Enter 1 to 2880 whole minutes.','1 से 2880 तक पूरे मिनट दर्ज करें।'],
   ['Centre unchanged. Check storage and reload your trips.','केंद्र नहीं बदला। स्टोरेज जाँचें और यात्राएँ दोबारा खोलें।'],
   ['Centre changed. Review your return plan and replace old calendar reminders.','केंद्र बदल गया। वापसी की योजना जाँचें और पुराने कैलेंडर रिमाइंडर बदलें।']
+])hindiText.set(...pair)
+for(const pair of [
+  ['Exam-week pack','परीक्षा सप्ताह की योजना'],['Gate and pickup notes','गेट और वापसी के नोट्स'],
+  ['Confirm your gate on the admit card.','प्रवेश पत्र से गेट की पुष्टि करें।'],
+  ['Select upcoming trips. Each page includes the address. Keep printed copies private and check official instructions before carrying paper inside.','आगामी यात्राएँ चुनें। हर पन्ने पर पता होगा। प्रति निजी रखें। अंदर कागज़ ले जाने से पहले आधिकारिक निर्देश जाँचें।']
 ])hindiText.set(...pair)
 setupLanguage()

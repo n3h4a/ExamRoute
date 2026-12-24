@@ -1,4 +1,19 @@
 *{box-sizing:border-box}
+#pack{overflow-wrap:anywhere}
+#packList label{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid #b5c9c1}
+#packList input{width:20px;height:20px;flex:none;margin:0}
+#packPrint,#openPack{width:100%}
+.sheet{background:white;border:1px solid;padding:16px;margin-top:16px;font-size:14px}
+.paperPlace{margin:10px 0;padding:8px 0;border-block:2px solid}
+.sheet p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:5px 0}
+.sheet hr{margin:32px 0 10px}
+.sheet strong{display:block;border:2px solid;padding:6px}
+@media print{
+ body:has(#pack[open]) main,#pack>:not(#packPages){display:none!important}
+ #pack[open]{padding:0;margin:0;color:black;background:white}
+ .sheet{margin:0;padding:6mm;font-size:11pt}
+ .sheet+.sheet{break-before:page}
+}
 #railExample{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#103e37;color:white;border-radius:14px;padding:14px;margin:8px 0}
 #railExample span{font-weight:700;color:#ffd293}
 #railExample small{color:white}

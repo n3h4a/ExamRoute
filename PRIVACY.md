@@ -4,6 +4,8 @@
 
 You can search venues, compare an address and plan a trip without signing in.
 
+The [exam-week pack](docs/STUDENT-GUIDE.md#print-an-exam-week-pack) prepares selected trips on your device. It includes their addresses, schedules, checklist progress and any valid return times. Your browser handles printing and PDF saving. Keep files and printouts private. Clearing ExamRoute data does not delete exported copies.
+
 The [analytics page](docs/ANALYTICS.md) publishes totals from voluntary public GitHub feedback. The underlying issues remain public on GitHub. The page reads daily activity CSV files locally in your tab. Clearing the chart leaves the original download on your device.
 
 | Action | Where information goes |

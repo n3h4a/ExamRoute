@@ -53,6 +53,8 @@ ExamRoute separates three decisions. **Which listing matches the notice? Which d
 
 ## From card to gate
 
+**Leaving your phone behind?** Open **My trips → Exam-week pack** and select the exams you need. [Print a page for each trip](docs/STUDENT-GUIDE.md#print-an-exam-week-pack) with the address, IST schedule, checklist and space for gate or pickup notes. The preview works offline in English and Hindi.
+
 | 01 · Compare the address | 02 · Test your timing | 03 · Show the driver |
 | :---: | :---: | :---: |
 | [![Gate comparison](docs/assets/compare.png)](docs/assets/compare.png) | [![Planner showing a late arrival](docs/assets/planner.png)](docs/assets/planner.png) | [![Bilingual destination card](docs/assets/driver.png)](docs/assets/driver.png) |

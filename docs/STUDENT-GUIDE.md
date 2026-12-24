@@ -36,6 +36,17 @@ On Android, use Chrome's **Add to Home screen** or **Install app**. On iPhone, u
 Select **Report a facility** on a public venue. Sign in with ChatGPT and report only what you personally observed. To withdraw, open [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine). Reports remain private until approved. A public address correction follows a separate [GitHub process](../CONTRIBUTING.md).
 
 [How to read venue evidence](DATA.md) · [What stays on your device](../PRIVACY.md)
+## Print an exam-week pack
+
+1. Save your trips with future reporting times. Open **My trips → Exam-week pack**. No trip is selected by default.
+2. Select the trips to include. Pages follow departure order in IST, even when the departure falls on the previous day. Check each address and gate against the latest official notice. The directory may list only a locality.
+3. Review the schedule, checklist and any return times. Resolve overlap warnings before you leave. The page includes space to write gate and pickup details by hand.
+4. Choose **Print / PDF**. Use A4 portrait and check the browser preview. Choose **Save as PDF** if available or use a trusted printer. Turn off browser headers and footers if you want to omit the page URL.
+
+The pack works after **Offline ready**. Printed copies contain the selected addresses, including private ones. Expenses and recorded journey history stay out. Closing the pack clears your selection. After editing a trip, generate a fresh copy.
+
+Use this as a planning aid. Carry the required official documents and follow the centre's rules on paper and personal items.
+
 ## When your exam centre changes
 
 Open **My trips** and select the saved trip. Save any changes to your exam times first. Choose **Change exam centre** and select the new Jaipur listing. Enter a fresh travel estimate including the final walk. Compare both departure times and review any schedule warnings.

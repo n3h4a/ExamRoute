@@ -7,7 +7,7 @@
     "start": "node scripts/serve.cjs",
     "test": "node tests/test.cjs && node tests/storage-test.cjs && node tests/matching-test.cjs && node tests/metro-test.cjs && node tests/family-test.cjs && node tests/backup-test.cjs && node data/test.cjs && node data/audit.cjs --check && node service/test.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "test:browser": "node tests/relocate-browser.cjs && node tests/analytics-test.cjs && node tests/risk-browser.cjs && node tests/discovery-browser.cjs && node tests/browser-test.cjs && node tests/hindi-test.cjs && node tests/reader-test.cjs && node tests/accessibility-test.cjs",
+    "test:browser": "node tests/pack-browser.cjs && node tests/relocate-browser.cjs && node tests/analytics-test.cjs && node tests/risk-browser.cjs && node tests/discovery-browser.cjs && node tests/browser-test.cjs && node tests/hindi-test.cjs && node tests/reader-test.cjs && node tests/accessibility-test.cjs",
     "monitor": "node scripts/monitor.cjs",
     "build": "node scripts/docs.cjs && node tests/discovery-test.cjs && node tests/quality-test.cjs && node scripts/package.cjs",
     "check": "npm run typecheck && npm test && npm run benchmark && npm run build",

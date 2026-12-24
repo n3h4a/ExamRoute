@@ -598,7 +598,7 @@ function initPlanner(){
       return byId('planStatus').textContent
     })
   }
-  setupGuide(plans,openPlan,format,openDay,openFamily)
+  setupGuide(plans,openPlan,format,openDay,openFamily,tasks)
   setupBackup(plans,key,()=>{upcoming();render()})
   setupReader((name,time)=>{
     if(!time)return openPlan(name)

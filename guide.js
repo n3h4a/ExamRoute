@@ -142,7 +142,69 @@ function showTransfers(body,entries,format){
   }
   byId('tool').addEventListener('close',()=>clearInterval(timer),{once:true})
 }
-function setupGuide(plans,openPlan,format,openDay,openFamily){
+function examPack(next,plans,tasks,format){
+  const modal=byId('pack'),list=byId('packList'),pages=byId('packPages'),print=byId('packPrint')
+  function preview(){
+    pages.replaceChildren()
+    for(const input of list.querySelectorAll(':checked')){
+      const [id,p]=next[input.value],name=p.venue||id
+      const guide=examGuides.get(p.exam)
+      const page=element('div','')
+      page.className='sheet'
+      const place=element('div','')
+      place.className='paperPlace'
+      place.append(element('h2',name),element('div',p.privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'))
+      page.append(element('b','ExamRoute   /   IST   /   '+(guide?.[0]||'Jaipur')),place)
+      function line(label,time){
+        const row=element('p','')
+        row.append(element('span',label),element('b',format(time)))
+        page.append(row)
+      }
+      line('Leave by',departure(p))
+      line('Report by',Date.parse(p.report+':00+05:30'))
+      if(p.finish)line('Exam ends',endTime(p))
+      if(overlaps(id,p,plans).length)page.append(element('strong','Schedule overlap'))
+      if(p.extras?.start){
+        const back=returnSummary(p,p.extras)
+        if(back.invalid)page.append(element('strong','Check return time'))
+        else{
+          line('Leave the centre (IST)',back.start)
+          line('Return arrival',back.end)
+        }
+      }
+      page.append(element('h3','Before you leave'))
+      tasks.concat(guide?.slice(2)||[]).forEach((task,i)=>{
+        const row=element('div','')
+        row.append(element('b',p.done.includes(i)?'[x] ':'[  ] '),element('span',task))
+        page.append(row)
+      })
+      page.append(element('h3','Gate and pickup notes'),element('hr',''),
+        element('small','Confirm your gate on the admit card.'))
+      pages.append(page)
+    }
+    print.disabled=!pages.childElementCount
+  }
+  list.replaceChildren(...next.map(([id,p],i)=>{
+    const label=element('label',''),box=document.createElement('input')
+    box.type='checkbox'
+    box.value=String(i)
+    const text=element('div','')
+    text.append(element('b',p.venue||id),element('div',format(Date.parse(p.report+':00+05:30'))+' IST'))
+    label.append(box,text)
+    return label
+  }))
+  list.onchange=preview
+  print.onclick=()=>window.print()
+  preview()
+  modal.showModal()
+  modal.scrollTop=0
+  modal.addEventListener('close',()=>{
+    list.replaceChildren()
+    pages.replaceChildren()
+    list.onchange=null
+  },{once:true})
+}
+function setupGuide(plans,openPlan,format,openDay,openFamily,tasks){
   byId('myTrips').onclick=()=>{
     const body=tool('My trips')
     if(!plans.size)body.append(element('p','Open a centre and choose Plan trip, or enter your own address.'))
@@ -160,6 +222,10 @@ function setupGuide(plans,openPlan,format,openDay,openFamily){
         setTimeout(()=>URL.revokeObjectURL(link.href),10000)
       }
       body.append(download,element('p','Calendar files include venue names and times. Check that your calendar accepted the 30-minute departure reminders.'))
+      const pack=element('button','Exam-week pack')
+      pack.id='openPack'
+      pack.onclick=()=>examPack(next,plans,tasks,format)
+      body.append(pack)
     }
     for(const [heading,group] of [['Upcoming',next],['Time not set',entries.filter(([,p])=>!p.report)],['Reporting time passed',entries.filter(e=>e[1].report&&!next.includes(e)).reverse()]]){
       if(!group.length)continue
