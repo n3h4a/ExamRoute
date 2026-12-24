@@ -10,6 +10,7 @@
 | 6 | [Interactive analytics](ANALYTICS.md) |
 | 7 | [Offline exam-day timeline and next actions](STUDENT-GUIDE.md#exam-day-view) |
 | 8 | [Travel between consecutive exams](STUDENT-GUIDE.md#getting-from-one-exam-to-the-next) |
+| 9 | [Change a saved exam centre offline](STUDENT-GUIDE.md#when-your-exam-centre-changes) |
 
 ## ExamRoute 2.0 · Ten steps
 

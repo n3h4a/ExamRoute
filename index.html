@@ -165,6 +165,7 @@
 <h2 id="planHeading">Plan your trip</h2>
 <p id="address"></p>
 <button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
+<button id="moveTrip" hidden>Change exam centre</button>
 <button id="familyPlan" class="familyOpen" hidden>Return, costs &amp; family</button>
 <div id="readiness">
 <strong id="readyTitle" role="status"></strong>
@@ -242,6 +243,21 @@
 <div id="tasks"></div>
 <button id="another" hidden>＋ Another exam at this centre</button>
 <button id="clearPlan">Clear this plan</button>
+</dialog>
+<dialog id="relocate" aria-labelledby="moveTitle">
+<div class="dialogTop"><strong>EXAMROUTE · IST</strong><button class="close" aria-label="Close">×</button></div>
+<h2 id="moveTitle">Change exam centre</h2>
+<form id="moveForm">
+<small>Current centre</small><b id="moveFrom" translate="no"></b>
+<p id="movePrivate" hidden>This replaces your private address. Keep a separate copy if needed.</p>
+<label>New centre in Jaipur<select id="movePick" required></select></label>
+<p id="moveAddress" translate="no"></p>
+<label>New travel time (minutes)<input type="number" id="moveMinutes" min="1" max="2880" required inputmode="numeric"></label>
+<div id="movePreview" role="status"></div>
+<p>Exam times, buffer, return plan and costs stay saved. All checklist items reset. Replace old calendar reminders and shared directions.</p>
+<label class="moveCheck"><input type="checkbox" id="moveConfirm" required>I checked the new address and gate against my latest official notice.</label>
+<button class="action" id="moveApply" disabled>Replace saved centre</button>
+</form>
 </dialog>
 <dialog id="day" aria-labelledby="dayVenue">
 <div class="dialogTop"><strong>EXAM DAY · IST</strong><button class="close" aria-label="Close exam day">×</button></div>

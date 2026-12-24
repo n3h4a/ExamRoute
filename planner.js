@@ -76,6 +76,7 @@ function initPlanner(){
       byId('planStatus').textContent=message
     }catch{byId('planStatus').textContent=recoveryMode?'Recovery mode. Changes last only until reload. Back up readable trips.':'Device storage unavailable. Changes last only until reload.'}
     byId('another').hidden=!plans.has(tripKey)
+    byId('moveTrip').hidden=!plans.get(tripKey)?.report
     byId('familyPlan').hidden=!plans.get(tripKey)?.report
     upcoming()
   }
@@ -207,6 +208,7 @@ function initPlanner(){
     const plan=plans.get(id)||fresh||{report:'',travel:'',buffer:'30',done:[]}
     const name=current=plan.venue||id
     byId('another').hidden=!plans.has(id)
+    byId('moveTrip').hidden=!plans.get(id)?.report
     byId('familyPlan').hidden=!plan.report||!plans.has(id)
     byId('familyPlan').onclick=()=>openFamily(id)
     byId('planHeading').textContent=name
@@ -273,6 +275,92 @@ function initPlanner(){
     plans.set(tripKey,{...read(),journey,extras,venue:current,exam:byId('tripExam').value,privateAddress,done:progress()})
     persist('Trip and checklist saved on this device.')
     if(!privateAddress)recordActivity('plan',venues.find(v=>v[0]===current)[9])
+  }
+  byId('moveTrip').onclick=()=>{
+    const plan=plans.get(tripKey)
+    const status=byId('planStatus')
+    const blocked=message=>{
+      status.textContent=message
+      status.scrollIntoView({block:'center'})
+    }
+    if(recoveryMode)return blocked('Reload and check saved trips before changing centres.')
+    if(plan.journey)return blocked('Reset the journey timer in Exam day view before changing centres.')
+    const future=()=>Date.parse(plan.report+':00+05:30')>Date.now()
+    if(!future())return blocked('Choose a future reporting time.')
+    if(fields.some(f=>read()[f]!==String(plan[f]??''))||byId('tripExam').value!==(plan.exam||''))
+      return blocked('Save your edits before changing centres.')
+    const modal=byId('relocate'),pick=byId('movePick'),travel=byId('moveMinutes')
+    const out=byId('movePreview'),check=byId('moveConfirm'),apply=byId('moveApply')
+    const address=byId('moveAddress')
+    byId('moveFrom').textContent=current
+    byId('movePrivate').hidden=!plan.privateAddress
+    pick.replaceChildren(new Option(studentText('Choose a centre'),''))
+    for(const [name] of [...venues].sort(([a],[b])=>a.localeCompare(b))){
+      if(name!==current)pick.add(new Option(name,name))
+    }
+    function review(){
+      apply.disabled=true
+      out.replaceChildren()
+      const venue=pick.value
+      if(!venue)return
+      if([...plans].some(([id,p])=>(p.venue||id)===venue&&p.report===plan.report)){
+        out.textContent='A trip already exists at this centre for the same reporting time.'
+        return
+      }
+      if(!travel.validity.valid){
+        out.textContent='Enter 1 to 2880 whole minutes.'
+        return
+      }
+      const draft={...plan,venue,travel:String(travel.valueAsNumber),privateAddress:undefined,done:[]}
+      const leave=departure(draft)
+      for(const [label,time] of [['Previous departure',departure(plan)],['Leave by',leave],
+        ['Report by',Date.parse(plan.report+':00+05:30')]]){
+        const row=element('div','')
+        row.append(element('small',label),element('b',format(time)))
+        out.append(row)
+      }
+      if(leave<=Date.now())out.append(element('strong','Departure time has passed'))
+      if(overlaps(tripKey,draft,plans).length)out.append(element('strong','Schedule overlap'))
+      apply.disabled=!check.checked
+      return draft
+    }
+    pick.onchange=()=>{
+      const row=venues.find(v=>v[0]===pick.value)
+      address.textContent=row?row[0]+' · '+row[1]+', Jaipur':''
+      check.checked=false
+      travel.value=''
+      review()
+    }
+    pick.onchange()
+    travel.oninput=check.onchange=review
+    byId('moveForm').onsubmit=e=>{
+      e.preventDefault()
+      const draft=review()
+      if(!draft||apply.disabled)return
+      if(!future()){out.textContent='Choose a future reporting time.';return}
+      const next=new Map(plans)
+      next.delete(tripKey)
+      const id=next.has(draft.venue)?'trip-'+crypto.randomUUID():draft.venue
+      next.set(id,draft)
+      try{
+        if(recoveryMode||JSON.stringify(JSON.parse(localStorage.getItem(key)))!==JSON.stringify([...plans]))
+          throw Error('Storage changed')
+        storeTrips(localStorage,key,next)
+      }catch{
+        out.textContent='Centre unchanged. Check storage and reload your trips.'
+        return
+      }
+      plans.delete(tripKey)
+      plans.set(id,draft)
+      modal.close()
+      upcoming()
+      openPlan(id)
+      status.textContent='Centre changed. Review your return plan and replace old calendar reminders.'
+      status.scrollIntoView({block:'center'})
+      byId('moveTrip').focus({preventScroll:true})
+    }
+    modal.showModal()
+    modal.scrollTop=0
   }
   byId('another').onclick=()=>{
     const stored=plans.get(tripKey)

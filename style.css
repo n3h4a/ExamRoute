@@ -152,6 +152,17 @@ summary em{display:inline-block;font:500 12px system-ui;color:#346359;background
 nav .actions{align-items:center}
 #nextTrip small{color:#245448}
 #planner,#tool{overflow-wrap:anywhere}
+#relocate{overflow-wrap:anywhere}
+#moveTrip{display:block;margin-top:10px;color:#10483f}
+#moveTrip[hidden]{display:none}
+#moveFrom,#movePick{display:block;width:100%;margin:5px 0 14px}
+#movePick{padding:12px 7px;background:white;color:#163e34;border:1px solid #779a8b;border-radius:12px;font-size:16px}
+#moveAddress:not(:empty){padding:12px;border-left:4px solid #17715e;background:#eff6f1}
+#movePreview:not(:empty){margin:14px 0;padding:14px;border-radius:14px;color:#fff;background:#10483f;font-size:14px}
+#movePreview :is(small,strong){display:block;color:#ffe1b8;margin-top:6px}
+#moveForm .moveCheck{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px}
+#moveConfirm{width:20px;height:20px;flex:none;margin:0}
+#moveApply{width:100%}
 #tool label{display:block;font-weight:600}
 #tool select,textarea{display:block;width:100%;margin:8px 0 14px;font:inherit;font-weight:400}
 textarea{padding:13px;background:#fff;border:1px solid #abbfb9;border-radius:12px;resize:vertical}

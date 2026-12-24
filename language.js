@@ -295,7 +295,7 @@ function setupLanguage(){
     if(node.nodeType===3){
       const parent=node.parentElement
       if(!parent||!node.data.trim()||parent.closest('script,style,textarea,svg,#language,#planHeading,#dayVenue,#dayAddress,#familyVenue,.ticket,.tripRow:not(:has(small))'))return
-      if(parent.matches('#transferFrom,#transferTo,.tripRow,.card summary,#nextTrip h2,#matches strong,.card summary small,#campusPick option,#locality option[value]:not([value=""]),#metroStart option'))return
+      if(parent.matches('#moveFrom,#moveAddress,#movePick option,#transferFrom,#transferTo,.tripRow,.card summary,#nextTrip h2,#matches strong,.card summary small,#campusPick option,#locality option[value]:not([value=""]),#metroStart option'))return
       const old=originals.get(node)
       const source=old&&old.value===node.data?old.source:node.data
       const value=studentText(source)
@@ -480,5 +480,20 @@ for(const pair of [
   ['Latest exit with full buffer','पूरा अतिरिक्त समय बचाने के लिए अंतिम प्रस्थान'],
   ['Reporting margin','रिपोर्टिंग से अंतर'],['Time needed to restore buffer','पूरा अतिरिक्त समय पाने के लिए ज़रूरी समय'],
   ['Extra delay possible beyond buffer','अतिरिक्त समय बचाते हुए संभव देरी']
+])hindiText.set(...pair)
+for(const pair of [
+  ['Change exam centre','परीक्षा केंद्र बदलें'],['Current centre','वर्तमान केंद्र'],['New centre in Jaipur','जयपुर में नया केंद्र'],
+  ['This replaces your private address. Keep a separate copy if needed.','इससे आपका निजी पता बदल जाएगा। ज़रूरत हो तो पहले इसकी अलग प्रति रख लें।'],
+  ['New travel time (minutes)','नई यात्रा का समय (मिनट)'],['Choose a centre','केंद्र चुनें'],
+  ['Exam times, buffer, return plan and costs stay saved. All checklist items reset. Replace old calendar reminders and shared directions.','परीक्षा का समय, अतिरिक्त समय, वापसी और खर्च सहेजे रहेंगे। सभी कार्य दोबारा जाँचें। पुराने कैलेंडर रिमाइंडर और साझा किए गए रास्ते बदलें।'],
+  ['I checked the new address and gate against my latest official notice.','मैंने नवीनतम आधिकारिक सूचना से नया पता और गेट मिला लिया है।'],
+  ['Replace saved centre','सहेजा गया केंद्र बदलें'],['Previous departure','पहले निकलने का समय'],
+  ['Reload and check saved trips before changing centres.','केंद्र बदलने से पहले पेज दोबारा खोलकर सहेजी गई यात्राएँ जाँचें।'],
+  ['Reset the journey timer in Exam day view before changing centres.','केंद्र बदलने से पहले परीक्षा दिवस में यात्रा टाइमर रीसेट करें।'],
+  ['Save your edits before changing centres.','केंद्र बदलने से पहले अपने बदलाव सहेजें।'],
+  ['A trip already exists at this centre for the same reporting time.','इस केंद्र के लिए इसी रिपोर्टिंग समय पर यात्रा पहले से सहेजी गई है।'],
+  ['Enter 1 to 2880 whole minutes.','1 से 2880 तक पूरे मिनट दर्ज करें।'],
+  ['Centre unchanged. Check storage and reload your trips.','केंद्र नहीं बदला। स्टोरेज जाँचें और यात्राएँ दोबारा खोलें।'],
+  ['Centre changed. Review your return plan and replace old calendar reminders.','केंद्र बदल गया। वापसी की योजना जाँचें और पुराने कैलेंडर रिमाइंडर बदलें।']
 ])hindiText.set(...pair)
 setupLanguage()

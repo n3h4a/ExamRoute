@@ -36,6 +36,16 @@ On Android, use Chrome's **Add to Home screen** or **Install app**. On iPhone, u
 Select **Report a facility** on a public venue. Sign in with ChatGPT and report only what you personally observed. To withdraw, open [My reports](https://examroute-jaipur-reports.modestcondor4.chatgpt.site/mine). Reports remain private until approved. A public address correction follows a separate [GitHub process](../CONTRIBUTING.md).
 
 [How to read venue evidence](DATA.md) · [What stays on your device](../PRIVACY.md)
+## When your exam centre changes
+
+Open **My trips** and select the saved trip. Save any changes to your exam times first. Choose **Change exam centre** and select the new Jaipur listing. Enter a fresh travel estimate including the final walk. Compare both departure times and review any schedule warnings.
+
+Check the address and gate against the latest official notice before choosing **Replace saved centre**. Some listings only identify a locality. If the listing is unclear, close the window to keep your original plan.
+
+The change replaces the destination, including any private address, and clears all checklist ticks. Exam details, buffer, return plan and costs stay saved. Recheck return transport and replace old calendar events, driver cards and messages yourself. Other trips and bookmarks stay unchanged.
+
+This works offline for future trips. A recorded journey must be reset first, which removes its timer and arrival record. If you already have a trip for the new venue and reporting time, open it separately to compare the plans. ExamRoute will not merge them.
+
 ## Getting from one exam to the next
 
 Open **My trips → Can I reach my next exam?** Select two consecutive exams, ordered by reporting time in IST. The second exam must still be ahead. The first can be in progress or have finished within the past 24 hours. If its finish is missing, the 24 hours start at reporting.
