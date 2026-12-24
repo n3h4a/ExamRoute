@@ -138,7 +138,7 @@ Travel (minutes)|यात्रा (मिनट)
 Extra time (min)|अतिरिक्त समय (मिनट)
 Include the walk to the gate. Overlap checks run from departure until finish, or reporting if finish is blank. Calendar reminders require import. No live traffic.|गेट तक पैदल जाने का समय जोड़ें। टकराव की जाँच निकलने से परीक्षा समाप्ति तक होगी। समाप्ति खाली हो तो रिपोर्टिंग तक होगी। रिमाइंडर के लिए कैलेंडर में फ़ाइल जोड़ें। लाइव ट्रैफ़िक उपलब्ध नहीं है।
 Enter the reporting time and journey duration.|रिपोर्टिंग समय और यात्रा की अवधि भरें।
-Complete the reporting time and travel details below.|नीचे रिपोर्टिंग समय और यात्रा का विवरण भरें।
+Complete the reporting time and travel details.|रिपोर्टिंग समय और यात्रा का विवरण भरें।
 Test your travel buffer|अतिरिक्त समय जाँचें
 Combine possible delays. Include only time beyond your usual travel estimate.|संभावित देर जोड़ें। केवल सामान्य यात्रा से अधिक समय गिनें।
 Traffic|ट्रैफ़िक
@@ -323,7 +323,7 @@ function setupLanguage(){
   function apply(lang){
     document.documentElement.lang=lang
     toggle.lang=lang==='hi'?'en':'hi'
-    toggle.textContent=lang==='hi'?'English':'हिन्दी'
+    toggle.lastChild.textContent=lang==='hi'?'English':'हिन्दी'
     translate(document.querySelector('title'))
     translate(document.body)
   }
@@ -500,5 +500,10 @@ for(const pair of [
   ['Exam-week pack','परीक्षा सप्ताह की योजना'],['Gate and pickup notes','गेट और वापसी के नोट्स'],
   ['Confirm your gate on the admit card.','प्रवेश पत्र से गेट की पुष्टि करें।'],
   ['Select upcoming trips. Each page includes the address. Keep printed copies private and check official instructions before carrying paper inside.','आगामी यात्राएँ चुनें। हर पन्ने पर पता होगा। प्रति निजी रखें। अंदर कागज़ ले जाने से पहले आधिकारिक निर्देश जाँचें।']
+])hindiText.set(...pair)
+for(const pair of [
+  ['Popular','लोकप्रिय'],['Scan admit card','प्रवेश पत्र स्कैन करें'],['PDF · Photo · Text','PDF · फ़ोटो · टेक्स्ट'],
+  ['Explore offline map','ऑफ़लाइन नक्शा देखें'],['Route preferences','यात्रा के विकल्प'],
+  ['Venue, area, PIN or code','केंद्र, क्षेत्र, पिन या कोड']
 ])hindiText.set(...pair)
 setupLanguage()

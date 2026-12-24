@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 const root = path.resolve(__dirname, '..')
 const guides=require('./discovery.cjs').build()
-const types = { mjs:'text/javascript', gz:'application/gzip', js: 'text/javascript', html: 'text/html', css: 'text/css', png: 'image/png', webmanifest: 'application/manifest+json' }
+const types = { svg:'image/svg+xml', mjs:'text/javascript', gz:'application/gzip', js: 'text/javascript', html: 'text/html', css: 'text/css', png: 'image/png', webmanifest: 'application/manifest+json' }
 const assets = new Set(['sw.js', ...Array.from(fs.readFileSync(path.join(root, 'sw.js'), 'utf8')
   .matchAll(/'\.\/((?:vendor\/)?[\w.-]+)'/g), match => match[1])])
 const server = http.createServer((req, res) => {

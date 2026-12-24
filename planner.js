@@ -111,7 +111,7 @@ function initPlanner(){
     const valid=form.checkValidity()&&Number.isFinite(departure(draft))
     const result=preparation(draft,valid,valid&&overlaps(tripKey,draft,plans).length,
       labels.length-pending.length,labels.length,Date.now())
-    const issues=valid?result.failed:['Complete the reporting time and travel details below.']
+    const issues=valid?result.failed:['Complete the reporting time and travel details.']
     const venue=privateAddress?null:venues.find(v=>v[0]===current)
     if(privateAddress)issues.unshift('Private address. Verify the entrance against your admit card.')
     if(venue?.[8])issues.unshift(venue[4])
@@ -390,6 +390,7 @@ function initPlanner(){
     resetFilters()
     byId('query').value=i===3?'':['Sitapura','Mansarovar','Kukas'][i]
     render()
+    jumpResults()
   })
   byId('results').addEventListener('click',async e=>{
     const button=e.target.closest('.share,.plan,.driver')
@@ -560,6 +561,11 @@ function initPlanner(){
     count.scrollIntoView({block:'start'})
   }
   const icons={
+    install:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+    language:'M3 5h11M8 2v3m4 0Q11 14 3 17m2-9q2 5 6 7m1 6 5-13 5 13m-8-4h6',
+    readCard:'M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M2 12h20M8 8h8M8 16h5',
+    explore:'M5 15V7Q5 3 12 3t7 4v8q0 3-3 3H8q-3 0-3-3ZM5 11h14M5 7h14M9 18l-3 3m9-3 3 3M8 14.5h1m6 0h1',
+    custom:'M18 14q-2 3-6 7Q4 14 4 10a8 8 0 0 1 16 0M9 10h6m-3-3v6',
     homeLink:'M3 10L12 3L21 10V21H15V14H9V21H3Z',
     findLink:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21',
     scanLink:'M3 8V4H7M17 4H21V8M21 16V20H17M7 20H3V16M3 12H21M8 8H16M8 16H13',

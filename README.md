@@ -22,6 +22,11 @@
 
 # ExamRoute
 
+<p align="center">
+  <a href="https://n3h4a.github.io/ExamRoute/"><img src="docs/assets/directory-desktop.png" width="73%" alt="Jaipur centre search, admit card scanner, metro shortcuts and listing filters"></a>
+  <a href="docs/assets/directory-mobile.png"><img src="docs/assets/directory-mobile.png" width="23%" alt="Phone view with centre search and bottom navigation"></a>
+</p>
+
 [Directory quality dashboard](https://n3h4a.github.io/ExamRoute/quality/) · [How weekly checks work](docs/DATA.md#weekly-source-monitoring)
 
 [Browse Jaipur centres by area](https://n3h4a.github.io/ExamRoute/venues/) · [Check exam instructions](https://n3h4a.github.io/ExamRoute/exams/) · [Sitapura example](https://n3h4a.github.io/ExamRoute/venues/ion-digital-zone-idz-sitapura-2/)

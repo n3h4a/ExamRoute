@@ -27,7 +27,7 @@ async function test(){
     await p.click('#giveFeedback')
     await fits('#poll')
     await p.click('#closePoll')
-    await p.click('.chips button:nth-child(3)')
+    await p.locator('.chips button').nth(2).click()
     assert.equal(await p.locator('.card').count(),4)
     await p.fill('#query','41683')
     await p.selectOption('#origin','Jaipur Junction')

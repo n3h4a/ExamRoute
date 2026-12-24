@@ -2,6 +2,10 @@
 
 # Run, test and maintain ExamRoute
 
+The development server uses readable source files. The release packager uses Terser to shorten local JavaScript names while keeping shared globals intact. The offline shell also includes the original [Jaipur skyline](../jaipur.svg). The size checks run on the files shipped to browsers.
+
+Run `node tests/layout-browser.cjs` to check the directory and planner in English and Hindi after an offline reload. Pass the deployed URL with its trailing slash to repeat the checks against the public build.
+
 Use Git and Node.js 24. Run commands from the repository root. Node's built-in SQLite module powers the database tests. The public directory needs no dependency install.
 
 ```sh

@@ -10,7 +10,7 @@ const read=name=>fs.readFileSync(path.join(root,name))
 const sw=read('sw.js').toString()
 const paths=line=>Array.from(sw.split('\n').find(s=>s.startsWith('const '+line+' ')).matchAll(/'\.\/([^']+)'/g),m=>m[1])
 const shell=paths('shell'),optional=paths('optional')
-const allowed=new Set(['index.html','style.css','manifest.webmanifest','icon-192.png','icon-512.png','sw.js'])
+const allowed=new Set(['index.html','style.css','jaipur.svg','manifest.webmanifest','icon-192.png','icon-512.png','sw.js'])
 const html=read('index.html').toString()
 for(const [,src] of html.matchAll(/<script src="([a-z-]+\.js)"/g)){
   assert(shell.includes(src),'Missing offline script '+src)
@@ -26,13 +26,18 @@ function copy(name){
 }
 for(const name of [...shell,'sw.js']){
   assert(allowed.has(name),'Unexpected shell path '+name)
-  const data=copy(name)
+  // Each classic script shares globals with its neighbours. Only shorten local names.
+  const data=name.endsWith('.js')&&name!=='sw.js'
+    ?Buffer.from(require('terser').minify_sync(read(name).toString(),{compress:false}).code)
+    :read(name)
+  fs.writeFileSync(path.join(dest,name),data)
   size+=data.length
   gzip+=Math.min(data.length,zlib.gzipSync(data).length)
 }
 fs.mkdirSync(path.join(dest,'vendor'))
 fs.mkdirSync(path.join(dest,'docs/assets'),{recursive:true})
 copy('docs/assets/planner.png')
+copy('docs/assets/directory-desktop.png')
 const quality=require('./quality.cjs')
 const audit=quality.report(process.env.EXAMROUTE_SCAN==='yes'?JSON.parse(read('.local/sources.json')):undefined)
 fs.mkdirSync(path.join(dest,'quality'))

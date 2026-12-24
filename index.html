@@ -8,7 +8,7 @@
 <link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta property="og:title" content="ExamRoute · When should you leave for your Jaipur exam?">
 <meta property="og:description" content="Try a delay, check your reporting buffer and plan a trip offline. Free in English and Hindi.">
-<meta property="og:image" content="https://n3h4a.github.io/ExamRoute/docs/assets/planner.png">
+<meta property="og:image" content="https://n3h4a.github.io/ExamRoute/docs/assets/directory-desktop.png">
 <meta name="theme-color" content="#10483f">
 <meta name="description" content="Search Jaipur exam centres, plan when to leave and save your exam-day checklist offline.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="style.css">
 <a id="skip" href="#query">Skip to centre search</a>
 <main>
-<header><b><i aria-hidden="true">↗</i> ExamRoute</b>
+<header><b class="brand"><svg viewBox="0 0 40 44" aria-hidden="true"><path fill="#10584e" d="M20 43C16 38 2 24 2 18a18 18 0 1 1 36 0c0 7-14 21-18 25"/><path fill="#fff" d="M9 25 17 9h14l-2 4H20l-1 2h9l-2 4h-9l-1 2h6l-2 4z"/><circle fill="#ffaf67" cx="25" cy="24" r="3"/></svg>Exam<span>Route</span></b>
 <button id="language" lang="hi">हिन्दी</button>
 <div id="dock" role="navigation" aria-label="Main">
 <button id="homeLink">Home</button>
@@ -24,9 +24,8 @@
 <button id="scanLink" aria-haspopup="dialog">Admit card</button>
 <button id="saved" aria-pressed="false">Saved (0)</button>
 <button id="myTrips" aria-haspopup="dialog">My trips</button>
-</div></header>
-<div class="utility"><span id="network" role="status">Checking offline access…</span><button id="install">Install app</button></div>
-<div class="utility"><button id="tryDemo">Try a sample trip</button><button id="giveFeedback">Give feedback</button></div>
+</div><button id="install">Install app</button></header>
+
 <dialog id="demo" aria-labelledby="demoTitle">
 <div class="dialogTop"><strong>JAIPUR · IST</strong><button id="closeDemo">Close</button></div>
 <h2 id="demoTitle">Can you reach the gate by 09:00?</h2>
@@ -60,26 +59,25 @@
 <a id="reviewPoll" class="action" target="_blank" rel="noopener noreferrer" hidden>Review on GitHub</a>
 </dialog>
 <div id="nextTrip" tabindex="-1" hidden></div>
-<section>
-<svg viewBox="0 0 320 185" aria-hidden="true">
-<defs>
-<g id="tower"><path fill="#ed9675" d="M0 0v-61h36V0z"/><path fill="#ffcc99" d="M-3-61h42v-5H-3zm4-7q0-12 17-21 17 9 17 21z"/><path fill="#87483f" d="M10-34v-13q8-15 16 0v13zm0 29v-13q8-15 16 0v13z"/></g>
-</defs>
-<circle cx="199" cy="89" r="72" fill="#ffd293"/>
-<path d="M0 147Q42 83 113 133T320 68V185H0Z" fill="#277266"/>
-<use href="#tower" x="66" y="181"/><use href="#tower" x="104" y="157"/><use href="#tower" x="142" y="133"/><use href="#tower" x="180" y="112"/><use href="#tower" x="218" y="133"/><use href="#tower" x="256" y="157"/><use href="#tower" x="294" y="181"/>
-<path fill="#d77660" d="M97 185v-28h39v-24h124v24h40v28z"/><path fill="#10483f" d="M0 185q81-27 171-7v-14q27-49 54 0v14q60-14 95-7v14Z"/>
-<path stroke="#fff2c5" stroke-width="2" fill="none" d="M44 52l12 6 9-12m10-19 11 6 9-11"/>
-</svg>
-<small>JAIPUR &nbsp; / &nbsp; RAJASTHAN</small>
+<section class="hero">
+<div class="intro">
+<div class="sky" aria-hidden="true"></div>
+<small class="eyebrow">JAIPUR &nbsp; / &nbsp; RAJASTHAN</small>
 <h1>Find your exam centre</h1>
+<div id="coverage"></div>
+</div>
+<div class="lookup">
 <label for="query">Venue, locality, PIN or Uniraj college code</label>
-<input type="search" id="query" placeholder="Try कूकस, SKIT or 302022">
-<div class="chips"><button>Sitapura</button><button>Mansarovar</button><button>Kukas</button><button>All centres</button></div>
-<div class="filters"><select id="locality" aria-label="Filter by Jaipur area"></select><select id="kind" aria-label="Filter by listing type"><option value="">All sources</option><option value="rtu">RTU exam venues</option><option value="ru">Uniraj exam colleges</option><option value="rrb">RRB archive</option><option value="vm">VMOU archive</option><option value="other">Other listings</option></select></div>
-<div class="searchFoot"><small id="coverage"></small><button id="seeResults">View results ↓</button></div>
+<input type="search" id="query" placeholder="Venue, area, PIN or code">
+<button id="seeResults">Search</button></div>
+<div class="chips"><span>Popular</span><button>Sitapura</button><button>Mansarovar</button><button>Kukas</button><button>All centres</button></div>
 </section>
-<button id="readCard">Find my centre from an admit card <span>PDF · Photo · Text →</span></button>
+<div class="shortcuts">
+<button id="readCard">Scan admit card <span>PDF · Photo · Text</span></button>
+<button id="explore" aria-haspopup="dialog">Jaipur Metro &amp; campuses <span>Explore offline map</span></button>
+<button id="custom">Add your own centre <span>Plan from any Indian address</span></button>
+</div>
+
 <dialog id="reader" aria-labelledby="readerTitle">
 <button id="exitReader" aria-label="Close reader">×</button>
 <h2 id="readerTitle">Match your centre</h2>
@@ -114,13 +112,9 @@
 <div role="status" id="studyResult"></div>
 <a id="sendScore" hidden target="_blank" rel="noopener noreferrer">Review public GitHub post · सार्वजनिक पोस्ट देखें</a>
 </dialog>
-<div id="examHub">
-<label for="examChoice">Which exam are you taking?</label>
-<select id="examChoice"></select>
-<div id="examHelp" aria-live="polite"></div>
-</div>
-<div class="tools"><button id="compare">Compare with admit card <span>Check gate, phase and PIN</span></button><button id="custom">＋ Add your own centre <span>Plan from any Indian address</span></button></div>
-<button id="explore" aria-haspopup="dialog">Jaipur Metro &amp; campuses <span>Explore offline map →</span></button>
+
+
+
 <dialog id="atlas" aria-labelledby="atlasTitle">
 <div class="dialogTop"><strong>JAIPUR · OFFLINE GUIDE</strong><button class="close" aria-label="Close metro guide">×</button></div>
 <h2 id="atlasTitle">Metro to campus</h2>
@@ -157,26 +151,34 @@
 <div id="mapCredits"></div>
 <small>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> via Mapcarta · ODbL. Checked 18 Dec 2026.</small>
 </dialog>
+
+<div class="directory">
+<div class="side">
+<div id="examHub">
+<label for="examChoice">Which exam are you taking?</label>
+<select id="examChoice"></select>
+<div id="examHelp" aria-live="polite"></div>
+</div>
+<div class="routes"><h3>Route preferences</h3><div class="actions"><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label><select id="mode" aria-label="Travel mode"><option value="">Best route</option><option value="transit">Public transit</option><option value="walking">Walk</option><option value="driving">Drive</option></select></div></div>
+<button id="compare">Compare with admit card <span>Check gate, phase and PIN</span></button>
 <aside>Check your admit card. Past listings and map results may show a different gate.</aside>
-<nav><b id="count" role="status"></b><div class="actions"><label>From <select id="origin"><option value="">Current location</option><option>Jaipur Junction</option><option>Sindhi Camp Bus Stand</option><option>Jaipur Airport</option></select></label><select id="mode" aria-label="Travel mode"><option value="">Best route</option><option value="transit">Public transit</option><option value="walking">Walk</option><option value="driving">Drive</option></select></div></nav>
+<div class="utility"><span id="network" role="status">Checking offline access…</span></div>
+<div class="utility"><button id="tryDemo">Try a sample trip</button><button id="giveFeedback">Give feedback</button></div>
+</div>
+<div class="listings">
+<nav><b id="count" role="status"></b><div class="filters"><select id="locality" aria-label="Filter by Jaipur area"></select><select id="kind" aria-label="Filter by listing type"><option value="">All sources</option><option value="rtu">RTU exam venues</option><option value="ru">Uniraj exam colleges</option><option value="rrb">RRB archive</option><option value="vm">VMOU archive</option><option value="other">Other listings</option></select></div></nav>
 <div id="notice" role="status"></div><div id="results"></div>
+</div>
+</div>
 <dialog id="planner" aria-labelledby="planHeading">
 <div class="dialogTop"><strong>EXAM DAY · IST</strong><button class="close" aria-label="Close planner">×</button></div>
 <h2 id="planHeading">Plan your trip</h2>
 <p id="address"></p>
-<button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
+<div class="tripTools"><button id="driver">Show driver · ड्राइवर को दिखाएँ</button>
 <button id="moveTrip" hidden>Change exam centre</button>
 <button id="familyPlan" class="familyOpen" hidden>Return, costs &amp; family</button>
-<div id="readiness">
-<strong id="readyTitle" role="status"></strong>
-<progress id="readyMeter" max="100" aria-label="Preparation checks passed"></progress>
-<small>Each checklist item and timing check counts once. This measures preparation, not arrival odds.</small>
-<details><summary>How this is calculated</summary>
-<p>One point per checked task, plus one each for a future reporting time, a future departure, a positive buffer and no detected overlap. Timing points require a valid plan. Simulated delays only affect the score after you apply them. Venue warnings remain separate.</p>
-</details>
-<ul id="readyIssues"></ul>
-<button id="nextCheck" type="button">Go to next task ↓</button>
 </div>
+<div class="planGrid"><div>
 <form id="timing">
 <label>Exam guide<select id="tripExam"></select></label>
 <div id="tripGuide"></div>
@@ -190,6 +192,8 @@
 <p class="hint">Include the walk to the gate. Overlap checks run from departure until finish, or reporting if finish is blank. Calendar reminders require import. No live traffic.</p>
 <output id="leave"></output>
 <div id="clashes" role="status"></div>
+<button class="action">Save trip on device</button>
+<div id="planStatus" role="status"></div>
 <div id="scenario" hidden>
 <h3>Test your travel buffer</h3>
 <p>Combine possible delays. Include only time beyond your usual travel estimate.</p>
@@ -235,12 +239,23 @@
 </div>
 </details>
 </div>
-<button class="action">Save trip on device</button>
 </form>
-<div id="planStatus" role="status"></div>
 <div class="actions"><button id="calendar">Add to calendar</button><button id="printPlan">Print / PDF</button></div>
+</div>
+<div>
+<div id="readiness">
+<strong id="readyTitle" role="status"></strong>
+<progress id="readyMeter" max="100" aria-label="Preparation checks passed"></progress>
+<small>Each checklist item and timing check counts once. This measures preparation, not arrival odds.</small>
+<details><summary>How this is calculated</summary>
+<p>One point per checked task, plus one each for a future reporting time, a future departure, a positive buffer and no detected overlap. Timing points require a valid plan. Simulated delays only affect the score after you apply them. Venue warnings remain separate.</p>
+</details>
+<ul id="readyIssues"></ul>
+<button id="nextCheck" type="button">Go to next task ↓</button>
+</div>
 <h3>Before you leave <span id="progress"></span></h3>
 <div id="tasks"></div>
+</div></div>
 <button id="another" hidden>＋ Another exam at this centre</button>
 <button id="clearPlan">Clear this plan</button>
 </dialog>
