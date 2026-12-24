@@ -145,6 +145,51 @@ function initPlanner(){
       (+draft.buffer+extra>720?' This exceeds the 720 min buffer limit.':'')
     byId('protect').disabled=!canProtect
     byId('protect').textContent=extra?'Move departure '+extra+' min earlier':'Choose a delay above'
+    if(byId('riskLab').open)updateRisk()
+  }
+  function updateRisk(){
+    const limits=sliders.map(id=>byId(id).valueAsNumber)
+    const active=limits.some(n=>n>0)
+    byId('riskHint').hidden=active
+    byId('riskOutput').hidden=!active
+    if(!active||byId('scenario').hidden)return
+    const draft=read(),now=Date.now()
+    const {leave,spare}=simulateTrip(draft,[],now)
+    const result=sampleDelays(limits,byId('riskModel').value,+byId('riskTarget').value,spare)
+    const {runs,late,recovered,median,required}=result
+    const proposed={...draft,buffer:required}
+    const when=departure(proposed)
+    const warning=when<now?'This departure has passed. Check a faster route.':
+      required<=+draft.buffer?'Your current buffer already covers the target.':
+      overlaps(tripKey,proposed,plans).length?'Earlier departure overlaps another trip. Review your schedule.':''
+    byId('riskLate').textContent=late+' / '+runs+' · '+(late*100/runs).toFixed(2)+'%'
+    byId('riskBar').value=late
+    byId('riskBasis').textContent=leave<now?'Assumes leaving now, with whole minutes remaining.':'Assumes leaving as planned.'
+    byId('riskMedian').textContent=median+' '+studentText('minutes')
+    byId('riskRequired').textContent=required+' '+studentText('minutes')
+    byId('riskLeave').textContent=format(when)+' IST'
+    const factors=['Traffic','Pickup','Finding the gate']
+    byId('riskFactors').replaceChildren(...recovered.map((value,i)=>{
+      const row=element('div','')
+      const bar=element('progress','')
+      bar.max=late||1
+      bar.value=value
+      bar.setAttribute('aria-label',studentText(factors[i]))
+      row.append(element('span',studentText(factors[i])),bar,element('strong',String(value)))
+      return row
+    }))
+    byId('riskWarning').textContent=warning
+    byId('riskApply').disabled=!!warning
+    return warning?undefined:required
+  }
+  byId('riskLab').ontoggle=()=>{if(byId('riskLab').open)preview(true)}
+  byId('riskApply').onclick=()=>{
+    preview(true)
+    const required=updateRisk()
+    if(required===undefined)return
+    byId('buffer').value=required
+    preview()
+    byId('planStatus').textContent='Departure adjusted. Save your trip to keep this change.'
   }
   byId('tryDelays').onclick=()=>{setDelays([20,15,10]);updateScenario()}
   byId('resetDelays').onclick=()=>{setDelays([0,0,0]);updateScenario()}
@@ -169,6 +214,9 @@ function initPlanner(){
     const address=privateAddress||venues.find(v=>v[0]===name)[1]+', Jaipur'
     byId('address').textContent=address+'. Confirm the entrance on your admit card.'
     byId('driver').onclick=()=>driverCard(name,address)
+    byId('riskLab').open=false
+    byId('riskModel').value='short'
+    byId('riskTarget').value='95'
     setDelays([0,0,0])
     fields.forEach(f=>byId(f).value=plan[f]||'')
     byId('tripExam').value=plan.exam??byId('examChoice').value

@@ -1,4 +1,18 @@
 *{box-sizing:border-box}
+#riskLab{margin:16px 0 0;border-top:1px solid #a1bfb4}
+#riskLab summary{position:relative;padding:14px 0 12px 26px;color:#12594d}
+#riskLab summary:before{left:4px;top:5px}
+#riskLab [hidden]{display:none}
+#riskLab select{display:block;width:100%;min-width:0;margin:5px 0 14px;padding:10px;font-size:14px}
+#riskLab h4{margin:18px 0 0}
+.riskStats{background:#103e37;color:white;padding:15px;border-radius:14px}
+.riskStats small{display:block;color:white}
+#riskLate{display:block;color:#ffd096;font-size:21px;line-height:1.5}
+#riskLab progress{width:100%;min-width:0;accent-color:#136452}
+#riskBar{accent-color:#ffaa79!important}
+#riskFactors div{display:grid;grid-template-columns:1fr minmax(45px,1fr) 42px;align-items:center;gap:8px;font-size:14px;margin:8px 0}
+#riskFactors strong{text-align:right}
+#riskApply{width:100%;margin-bottom:8px}
 #matches summary{position:relative;padding:11px 6px 11px 26px;font-size:14px}
 #matches summary:before{left:5px;top:4px}
 .demoInputs{display:grid;grid-template-columns:1fr 1fr;gap:12px}

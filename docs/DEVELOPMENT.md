@@ -16,6 +16,8 @@ The preview uses real external links, including the hosted reporting service. Ke
 
 ## Test the project
 
+The strict type check also covers [the delay sampler](../risk.js). Run the [simulation checks](SIMULATION.md#reproduce-the-checks) when changing its assumptions.
+
 Run `npm run docs` to check relative links, image paths and heading anchors. This also runs during packaging. `npm run tour` captures the public demo in Chrome for the README. Review [the walkthrough](assets/tour.png) after layout changes.
 
 | Command | Checks |

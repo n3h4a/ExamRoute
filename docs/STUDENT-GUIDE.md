@@ -57,6 +57,8 @@ The next trip shows your planned departure and reporting times in IST. The progr
 
 ## Readiness and delay simulation
 
+Open **Simulate 4,096 journeys** below the delay controls. Use your sliders as maximum delays. Change how delays vary and choose the percentage of simulated journeys to cover. **Increase buffer to target** edits only the draft. Save the trip to keep it. The percentage applies to these scenarios only. [Example, assumptions and limits](SIMULATION.md)
+
 Open a trip to review the checklist and four timing checks. Each completed item earns one point. The percentage is rounded. Address warnings stay visible independently of the score. A complete checklist cannot verify the centre or predict arrival.
 
 Use the three sliders to add traffic, pickup and gate delays. With 70 minutes of travel, a 20-minute buffer and 45 minutes of delays, the original departure would put you 25 minutes late. Leaving 45 minutes earlier preserves your 20-minute buffer. If the original departure has passed, the estimate starts from now. All times use IST.

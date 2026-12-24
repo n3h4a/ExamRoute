@@ -60,6 +60,7 @@ console.log('Saved filter, persistence and removal passed')
 const {departure,calendarText}=require('../timing.js')
 const trip={report:'2030-01-01T00:30',travel:'70',buffer:'20'}
 const {simulateTrip,preparation}=require('../timing.js')
+require('./risk-test.cjs')
 const early=departure(trip)-60*60000
 const simulation=simulateTrip(trip,[20,15,10],early)
 assert.equal(simulation.extra,45)

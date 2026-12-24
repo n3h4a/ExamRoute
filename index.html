@@ -190,6 +190,35 @@
 <p id="recovery"></p>
 <button type="button" id="protect">Move departure earlier</button>
 <small id="simulationNote">Scenarios are temporary. Save the trip to keep a changed buffer.</small>
+<details id="riskLab">
+<summary>Simulate 4,096 journeys</summary>
+<p>Each slider above sets a maximum here. Delays range from zero to that limit. These are examples, not live traffic forecasts.</p>
+<label for="riskModel">How delays vary</label>
+<select id="riskModel">
+<option value="short">Mostly short · independent</option>
+<option value="uniform">Evenly spread · independent</option>
+<option value="linked">Evenly spread · rise together</option>
+</select>
+<label for="riskTarget">Aim to cover this share of simulations</label>
+<select id="riskTarget"><option value="80">80%</option><option value="90">90%</option><option value="95" selected>95%</option><option value="99">99%</option></select>
+<p id="riskHint">Set at least one delay above, or try the 45 minute example.</p>
+<div id="riskOutput" hidden>
+<div class="riskStats">
+<small>Late in this simulation</small><strong id="riskLate" role="status"></strong>
+<progress id="riskBar" max="4096" aria-label="Simulated late arrivals"></progress>
+<small id="riskBasis"></small>
+</div>
+<p><b>Median extra time</b> · <span id="riskMedian"></span></p>
+<p><b>Buffer for target</b> · <span id="riskRequired"></span></p>
+<p><b>Leave by for this target</b><br><span id="riskLeave"></span></p>
+<h4>What would help most?</h4>
+<p>Late journeys avoided by removing one delay at a time. Counts can overlap.</p>
+<div id="riskFactors"></div>
+<p id="riskWarning" role="status"></p>
+<button type="button" id="riskApply">Increase buffer to target</button>
+<small>Only the buffer changes. Save the trip to keep it.</small>
+</div>
+</details>
 </div>
 <button class="action">Save trip on device</button>
 </form>
@@ -289,6 +318,7 @@
 <script src="backup.js"></script>
 <script src="exams.js"></script>
 <script src="timing.js"></script>
+<script src="risk.js"></script>
 <script src="storage.js"></script>
 <script src="planner.js"></script>
 <script src="metro.js"></script>

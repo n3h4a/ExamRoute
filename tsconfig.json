@@ -8,5 +8,5 @@
     "module": "NodeNext",
     "types": []
   },
-  "files": ["timing.js"]
+  "files": ["timing.js", "risk.js"]
 }

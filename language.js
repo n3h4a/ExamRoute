@@ -430,4 +430,23 @@ for(const pair of [
   ['Name fragments and matching words support this suggestion. Check every number separately.','नाम के अंश और शब्द मिले हैं। हर संख्या अलग से जाँचें।'],
   ['Similar letter groups can recover missing spaces or spelling errors. Check every number separately.','मिलते अक्षरों से जुड़े शब्द या वर्तनी की गलती पहचान सकते हैं। हर संख्या अलग से जाँचें।']
 ])hindiText.set(...pair)
+for(const pair of [
+  ['Simulate 4,096 journeys','4,096 यात्राओं का अनुमान देखें'],
+  ['Each slider above sets a maximum here. Delays range from zero to that limit. These are examples, not live traffic forecasts.','ऊपर हर स्लाइडर देरी की अधिकतम सीमा तय करता है। देरी शून्य से उस सीमा तक हो सकती है। ये काल्पनिक उदाहरण हैं।'],
+  ['How delays vary','देरी का अनुमान'],['Mostly short · independent','अधिकतर कम · स्वतंत्र'],
+  ['Evenly spread · independent','सभी अवधि समान रूप से संभव · स्वतंत्र'],['Evenly spread · rise together','सभी अवधि समान रूप से संभव · साथ बढ़ें'],
+  ['Aim to cover this share of simulations','इतनी यात्राओं के लिए समय रखें'],
+  ['Set at least one delay above, or try the 45 minute example.','ऊपर कोई देरी चुनें या 45 मिनट का उदाहरण आज़माएँ।'],
+  ['Late in this simulation','इस अनुमान में देर से पहुँचे'],['Simulated late arrivals','अनुमानित देर से पहुँची यात्राएँ'],
+  ['Assumes leaving now, with whole minutes remaining.','अभी निकलने पर बचे हुए पूरे मिनट गिने गए हैं।'],
+  ['Assumes leaving as planned.','योजना के समय निकलने पर।'],
+  ['Median extra time','अतिरिक्त समय की माध्यिका'],['Buffer for target','लक्ष्य के लिए अतिरिक्त समय'],
+  ['Leave by for this target','लक्ष्य के लिए निकलने का समय'],['What would help most?','सबसे अधिक फायदा किससे होगा?'],
+  ['Late journeys avoided by removing one delay at a time. Counts can overlap.','एक बार में एक देरी हटाने पर समय से पहुँची यात्राएँ। एक यात्रा कई बार गिनी जा सकती है।'],
+  ['Increase buffer to target','लक्ष्य के अनुसार अतिरिक्त समय बढ़ाएँ'],['Only the buffer changes. Save the trip to keep it.','केवल अतिरिक्त समय बदलेगा। बदलाव रखने के लिए यात्रा सहेजें।'],
+  ['This departure has passed. Check a faster route.','निकलने का समय बीत चुका है। तेज़ रास्ता देखें।'],
+  ['Your current buffer already covers the target.','मौजूदा अतिरिक्त समय लक्ष्य के लिए पर्याप्त है।'],
+  ['Earlier departure overlaps another trip. Review your schedule.','पहले निकलने पर दूसरी यात्रा से समय टकराता है। समय जाँचें।'],
+  ['Traffic','यातायात'],['Pickup','पिकअप'],['Finding the gate','गेट ढूँढना'],['minutes','मिनट']
+])hindiText.set(...pair)
 setupLanguage()

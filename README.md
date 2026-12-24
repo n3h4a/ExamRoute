@@ -68,6 +68,8 @@ ExamRoute separates three decisions. **Which listing matches the notice? Which d
 
 ## How it works
 
+**[Simulate 4,096 journeys](docs/SIMULATION.md)** in the trip planner. Choose maximum delays for traffic, pickup and finding the gate. Compare three models, see which delays affect the most journeys and try a buffer that covers your chosen share of simulated arrivals. Results depend on your assumptions.
+
 ![Local search, OCR and trips stay on the device. A SQLite snapshot supplies the directory. A separate service handles moderated reports.](docs/assets/system.svg)
 
 | Decision | Why it fits | Cost |
@@ -93,7 +95,7 @@ The directory spans **35 area labels**. Ten listings share eight approximate cam
 | --- | --- |
 | [236 generated spelling variants](tests/matching-test.cjs) | The expected name ranks first for these regression cases. Real OCR accuracy remains unknown. |
 | [121 ordered station pairs](tests/metro-test.cjs) | Direction and stop calculations across the included line. No live timetable. |
-| [20 automated accessibility scans](tests/accessibility-test.cjs) | Ten interface states in each language. Physical TalkBack testing remains open. |
+| [22 automated accessibility scans](tests/accessibility-test.cjs) | Eleven interface states in each language. Physical TalkBack testing remains open. |
 | [Offline browser flows](tests/browser-test.cjs) | Saved trips, recovery, sharing and timing at phone and desktop widths. |
 | [Service tests](service/test.mjs) | Permissions, moderation, isolation and aggregate reporting against a test database. |
 
