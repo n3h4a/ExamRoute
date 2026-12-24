@@ -64,6 +64,8 @@ async function test(){
     assert.match(await p.innerText('#journeyLabel'),/शेष/)
     await p.keyboard.press('Escape')
     await p.click('#explore')
+    await p.click('#exitCompare summary')
+    assert.match(await p.innerText('#exitCompare'),/किराया/)
     await fits('#atlas')
     await p.keyboard.press('Escape')
     await p.click('#scanLink')

@@ -1,4 +1,14 @@
 *{box-sizing:border-box}
+#railExample{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;background:#103e37;color:white;border-radius:14px;padding:14px;margin:8px 0}
+#railExample span{font-weight:700;color:#ffd293}
+#railExample small{color:white}
+#exitCompare{border:1px solid #bccfc6;padding:12px;border-radius:14px;margin:12px 0}
+#exitCompare summary{position:relative;padding:8px 4px 8px 26px}
+#exitCompare summary:before{left:4px;top:1px}
+#routeChoices button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;width:100%;margin-top:8px;text-align:left}
+#routeChoices strong{width:100%}
+#routeChoices button[aria-pressed=true]{background:#103e37;color:white}
+#metroSteps:focus{outline:3px solid #105348}
 #riskLab{margin:16px 0 0;border-top:1px solid #a1bfb4}
 #riskLab summary{position:relative;padding:14px 0 12px 26px;color:#12594d}
 #riskLab summary:before{left:4px;top:5px}

@@ -96,6 +96,8 @@ These are design trade-offs for this implementation. The alternatives are engine
 
 ## Timing and state
 
+The [metro graph](METRO.md#comparing-exits-offline) uses Dijkstra for all exits and A* for a selected station pair. Fare limits and Pareto filtering compare rail cost, rail minutes and straight-line campus distance. The user estimates any onward road time separately.
+
 The [Monte Carlo buffer simulator](SIMULATION.md) compares three delay distributions offline. It uses paired simulations to count how many late arrivals each delay contributes to, and computes the minimum whole-minute buffer covering a selected share of runs. It uses assumed distributions without live traffic or observed journey data.
 
 [The timing functions](../timing.js) parse Indian wall-clock time with an explicit UTC+05:30 offset. The device may be set to another time zone. Calendar exports use UTC instants.

@@ -449,4 +449,14 @@ for(const pair of [
   ['Earlier departure overlaps another trip. Review your schedule.','पहले निकलने पर दूसरी यात्रा से समय टकराता है। समय जाँचें।'],
   ['Traffic','यातायात'],['Pickup','पिकअप'],['Finding the gate','गेट ढूँढना'],['minutes','मिनट']
 ])hindiText.set(...pair)
+for(const pair of [
+  ['Timetable example','समय सारणी का उदाहरण'],['First train','पहली मेट्रो'],['Last train','आखिरी मेट्रो'],
+  ['Compare metro exits','उतरने के स्टेशनों की तुलना करें'],
+  ['Trade off train time, fare and straight-line distance to campus. Exits that offer no improvement are hidden.','मेट्रो के समय, किराए और परिसर की सीधी दूरी की तुलना करें। जिन विकल्पों से कोई लाभ नहीं है, वे छिपे हैं।'],
+  ['Maximum metro fare','अधिकतम मेट्रो किराया'],['No metro ride','मेट्रो से यात्रा नहीं'],
+  ['Closest campus distance first. The first option may still need a long road journey.','परिसर से सबसे कम सीधी दूरी पहले। सड़क का रास्ता फिर भी लंबा हो सकता है।'],
+  ['JMRC examples only. Excludes waiting, road travel and onward fares. Confirm current service before leaving.','केवल JMRC के उदाहरण। प्रतीक्षा, सड़क यात्रा और आगे का किराया शामिल नहीं हैं। निकलने से पहले सेवा की जाँच करें।'],
+  ['Timetable · 2023 ↗','समय सारणी · 2023 ↗'],['Fare notice · 2025 ↗','किराया सूचना · 2025 ↗'],
+  ['Selected fare exceeds your comparison limit.','चुना गया किराया आपकी तय सीमा से अधिक है।']
+])hindiText.set(...pair)
 setupLanguage()

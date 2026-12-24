@@ -68,6 +68,8 @@ ExamRoute separates three decisions. **Which listing matches the notice? Which d
 
 ## How it works
 
+**[Compare metro exits](docs/METRO.md#comparing-exits-offline)** by rail minutes, standard fare and straight-line distance to campus. The offline planner uses dated JMRC timetable examples and a fare cap. Check the onward road route separately.
+
 **[Simulate 4,096 journeys](docs/SIMULATION.md)** in the trip planner. Choose maximum delays for traffic, pickup and finding the gate. Compare three models, see which delays affect the most journeys and try a buffer that covers your chosen share of simulated arrivals. Results depend on your assumptions.
 
 ![Local search, OCR and trips stay on the device. A SQLite snapshot supplies the directory. A separate service handles moderated reports.](docs/assets/system.svg)

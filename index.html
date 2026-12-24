@@ -136,7 +136,21 @@
 <select id="metroExit"></select>
 <label for="metroStart">Board at</label>
 <select id="metroStart"></select>
-<div id="metroSteps" aria-live="polite"></div>
+<label for="railMode">Timetable example</label>
+<select id="railMode"><option value="first">First train</option><option value="last">Last train</option></select>
+<div id="metroSteps" aria-live="polite" tabindex="-1"></div>
+<div id="railExample"></div>
+<details id="exitCompare">
+<summary>Compare metro exits</summary>
+<p>Trade off train time, fare and straight-line distance to campus. Exits that offer no improvement are hidden.</p>
+<label for="railBudget">Maximum metro fare</label>
+<select id="railBudget"><option value="30">₹30</option><option value="25">₹25</option><option value="15">₹15</option><option value="10">₹10</option></select>
+<small>Closest campus distance first. The first option may still need a long road journey.</small>
+<div id="routeChoices"></div>
+</details>
+<small>JMRC examples only. Excludes waiting, road travel and onward fares. Confirm current service before leaving.</small>
+<div class="actions"><a href="https://transport.rajasthan.gov.in/content/dam/transport/metro/Passenger%20Information/Metro%20time%20Table/current%20time%20table.pdf#page=2" target="_blank" rel="noopener noreferrer">Timetable · 2023 ↗</a>
+<a href="https://transport.rajasthan.gov.in/content/transportportal/en/metro/PassengerInformation/MetroFares.html" target="_blank" rel="noopener noreferrer">Fare notice · 2025 ↗</a></div>
 <div class="actions"><a class="action" id="lastMile" target="_blank" rel="noopener noreferrer">Check onward route ↗</a><button id="showCampus">View listing</button></div>
 <p>Directions send the selected station and destination to Google Maps. Check actual road access and the gate before you leave.</p>
 <a href="https://transport.rajasthan.gov.in/jmrc/" target="_blank" rel="noopener noreferrer">Jaipur Metro · check service and timings ↗</a>
@@ -321,6 +335,7 @@
 <script src="risk.js"></script>
 <script src="storage.js"></script>
 <script src="planner.js"></script>
+<script src="rail.js"></script>
 <script src="metro.js"></script>
 <script src="launch.js"></script>
 <script src="language.js"></script></html>

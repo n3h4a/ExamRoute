@@ -13,7 +13,7 @@ async function check(){
     await p.context().setOffline(true)
     await p.reload()
     await p.fill('#query','41683')
-    await p.click('summary')
+    await p.click('.card summary')
     await p.click('.plan')
     await p.fill('#report','2030-01-01T00:30')
     await p.fill('#travel','45')

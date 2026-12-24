@@ -17,6 +17,8 @@ Can't find the venue? Choose **Add your own centre**. Use a distinct label for e
 
 ## Before leaving
 
+In **Jaipur Metro & campuses**, select a mapped destination, boarding station and timetable example. Open **Compare metro exits** to limit the standard train fare. Choosing an option updates the direction, stop list and onward link. For an address-only venue, choose an exit manually. Check current service and allow for waiting and road travel. [Example and source dates](METRO.md#comparing-exits-offline)
+
 - Use the **reporting time** on your instructions. The app uses India time regardless of your phone's time zone.
 - Test a delay. A 20-minute buffer minus a 35-minute delay leaves you 15 minutes late. Save again after adjusting the plan.
 - **Add to calendar** downloads an event file. Import it and configure reminders yourself. ExamRoute has no background alarm or live traffic feed.

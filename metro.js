@@ -83,6 +83,29 @@ function drawMetro(point,exit,overview,pick){
 }
 let showMetro
 function setupMetro(){
+  const network=railNetwork(metroStops,distanceKm)
+  const mode=byId('railMode'),budget=byId('railBudget'),choices=byId('routeChoices')
+  const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
+  function compareExits(point,s,i){
+    byId('exitCompare').hidden=!point
+    choices.replaceChildren()
+    if(!point)return
+    const routes=network.compare(s,point,mode.value,+budget.value)
+    for(const option of routes){
+      const button=element('button','')
+      button.type='button'
+      button.setAttribute('aria-pressed',String(option.exit===i))
+      button.append(element('strong',metroStops[option.exit][0]),
+        element('span',option.minutes?option.minutes+' min · ₹'+option.fare:studentText('No metro ride')),
+        element('span',option.km.toFixed(1)+' km'))
+      button.onclick=()=>{
+        exit.value=String(option.exit)
+        display()
+        byId('metroSteps').focus()
+      }
+      choices.append(button)
+    }
+  }
   const dialog=byId('atlas'),campus=byId('campusPick'),exit=byId('metroExit'),start=byId('metroStart')
   const lookup=new Map()
   const mapped=element('optgroup',''),unmapped=element('optgroup','')
@@ -122,10 +145,20 @@ function setupMetro(){
       byId('distanceNote').textContent='No campus pin. No nearest station or distance is inferred. Confirm your exit and onward route separately.'
     }
     byId('lastMile').hidden=!exit.value
+    compareExits(point,s,i)
+    byId('railExample').replaceChildren()
+    byId('railExample').hidden=!exit.value||i===s
     byId('metroSteps').hidden=!exit.value
     byId('mapCredits').replaceChildren()
     if(!exit.value)return
-    const line=ride(s,i)
+    const route=network.paths(s,mode.value,i)
+    const line=route.path.map(index=>metroStops[index])
+    if(route.minutes){
+      const card=byId('railExample')
+      card.append(element('strong',time(route.board)+' → '+time(route.board+route.minutes)+' IST'),
+        element('span',route.minutes+' min · ₹'+route.fare))
+      if(point&&route.fare>+budget.value)card.append(element('small','Selected fare exceeds your comparison limit.'))
+    }
     const steps=byId('metroSteps')
     steps.replaceChildren(element('strong',s===i?'Already at your exit station':
       'Towards '+metroStops[s<i?metroStops.length-1:0][0]+' · '+(line.length-1)+' stop'+(line.length===2?'':'s')),
@@ -154,11 +187,12 @@ function setupMetro(){
     display()
   }
   campus.onchange=changeCampus
-  exit.onchange=start.onchange=display
+  mode.onchange=budget.onchange=exit.onchange=start.onchange=display
   byId('focusMap').onclick=()=>{overview=false;display()}
   byId('fullMap').onclick=()=>{overview=true;display()}
   showMetro=id=>{
     if(id)campus.value=id
+    byId('exitCompare').open=false
     changeCampus()
     dialog.showModal()
     dialog.scrollTop=0

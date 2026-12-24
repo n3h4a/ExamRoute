@@ -35,6 +35,7 @@ async function test(){
       await page.keyboard.press('Escape')
       for(const id of ['.plan','#scanLink','#explore','#myTrips','#backup','#tryDemo','#giveFeedback']){
         await page.click(id)
+        if(id==='#explore')await page.click('#exitCompare summary')
         await scan(lang+' '+id)
         await page.keyboard.press('Escape')
       }
