@@ -4,6 +4,8 @@
 
 You can search venues, compare an address and plan a trip without signing in.
 
+The [analytics page](docs/ANALYTICS.md) publishes totals from voluntary public GitHub feedback. The underlying issues remain public on GitHub. The page reads daily activity CSV files locally in your tab. Clearing the chart leaves the original download on your device.
+
 | Action | Where information goes |
 | --- | --- |
 | Search and compare | Text is processed in the browser. No admit card upload is needed. |

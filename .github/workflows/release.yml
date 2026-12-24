@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  issues: read
 
 jobs:
   verify:
@@ -35,6 +36,12 @@ jobs:
         env:
           EXAMROUTE_SCAN: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'yes' || 'no' }}
         run: npm run build
+      - name: Aggregate voluntary public feedback
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          FEEDBACK_TOKEN: ${{ github.token }}
+          RELEASE_DIR: ${{ steps.bundle.outputs.site }}
+        run: node scripts/publish-feedback.cjs
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

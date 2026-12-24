@@ -459,4 +459,5 @@ for(const pair of [
   ['Timetable · 2023 ↗','समय सारणी · 2023 ↗'],['Fare notice · 2025 ↗','किराया सूचना · 2025 ↗'],
   ['Selected fare exceeds your comparison limit.','चुना गया किराया आपकी तय सीमा से अधिक है।']
 ])hindiText.set(...pair)
+hindiText.set('Project analytics','परियोजना के आँकड़े')
 setupLanguage()

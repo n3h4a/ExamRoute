@@ -1,0 +1,55 @@
+{
+  "sizes": [
+    89,
+    89,
+    10,
+    20
+  ],
+  "methods": [
+    {
+      "name": "Original",
+      "values": [
+        58,
+        31,
+        0,
+        6
+      ]
+    },
+    {
+      "name": "BM25",
+      "values": [
+        52,
+        33,
+        10,
+        18
+      ]
+    },
+    {
+      "name": "TF-IDF trigrams",
+      "values": [
+        88,
+        0,
+        10,
+        19
+      ]
+    },
+    {
+      "name": "Logistic",
+      "values": [
+        59,
+        30,
+        10,
+        3
+      ]
+    },
+    {
+      "name": "Shipped",
+      "values": [
+        81,
+        8,
+        10,
+        3
+      ]
+    }
+  ]
+}

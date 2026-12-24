@@ -15,6 +15,8 @@
   <a href="https://n3h4a.github.io/ExamRoute/#demo"><b>Try the demo</b></a> ·
   <a href="docs/PLAYBOOK.md"><b>Complete project guide</b></a> ·
   <a href="docs/STUDENT-GUIDE.md">Student guide</a> ·
+  <a href="https://n3h4a.github.io/ExamRoute/analytics/">Analytics</a> ·
+  <a href="docs/ANALYTICS.md">Measurement guide</a> ·
   <a href="https://n3h4a.github.io/ExamRoute/#feedback">Feedback</a>
 </p>
 

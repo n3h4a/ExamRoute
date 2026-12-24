@@ -11,6 +11,15 @@ const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0]
   if (url === '/' || url === '/ExamRoute') return res.writeHead(302, { Location: '/ExamRoute/' }).end()
   const file = url.startsWith('/ExamRoute/') ? url.slice(11) || 'index.html' : ''
+  if(file==='analytics/feedback.json'){
+    res.writeHead(200,{'Content-Type':'application/json'})
+    return res.end('null')
+  }
+  if(['analytics/','analytics/style.css','analytics/metrics.js','analytics/dashboard.js','analytics/benchmark.json'].includes(file)){
+    const name=file==='analytics/'?'analytics/index.html':file
+    res.writeHead(200,{'Content-Type':(types[name.split('.').pop()]||'application/json')+'; charset=utf-8'})
+    return res.end(fs.readFileSync(path.join(root,name)))
+  }
   if(file==='quality/sources.json'){
     const snapshot=path.join(root,'.local/sources.json')
     const audit=require('./quality.cjs').report(fs.existsSync(snapshot)?JSON.parse(fs.readFileSync(snapshot)):undefined)

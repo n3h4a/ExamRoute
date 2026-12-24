@@ -22,16 +22,20 @@ function summarizeFeedback(issues){
   }
   return counts
 }
-async function report(){
+async function collect(){
   const issues=[]
   for(let page=1;;page++){
-    const response=await fetch('https://api.github.com/repos/n3h4a/ExamRoute/issues?state=all&sort=created&direction=asc&per_page=100&page='+page)
+    if(page>50)throw Error('Issue pagination limit reached')
+    const headers=process.env.FEEDBACK_TOKEN?{Authorization:'Bearer '+process.env.FEEDBACK_TOKEN}:{}
+    const response=await fetch('https://api.github.com/repos/n3h4a/ExamRoute/issues?state=all&sort=created&direction=asc&per_page=100&page='+page,
+      {headers,redirect:'error',signal:AbortSignal.timeout(12000)})
     if(!response.ok)throw Error('Issue read failed, HTTP '+response.status)
     const rows=await response.json()
     issues.push(...rows)
     if(rows.length<100)break
   }
-  console.log(JSON.stringify(summarizeFeedback(issues),null,2))
+  return summarizeFeedback(issues)
 }
-if(require.main===module)report().catch(error=>{console.error(error.message);process.exitCode=1})
+if(require.main===module)collect().then(result=>console.log(JSON.stringify(result,null,2))).catch(error=>{console.error(error.message);process.exitCode=1})
 module.exports=summarizeFeedback
+module.exports.collect=collect

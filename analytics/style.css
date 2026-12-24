@@ -1,0 +1,14 @@
+*{box-sizing:border-box}body{background:#f6f5ed;color:#103e37;font:16px/1.5 system-ui;margin:0}main{max-width:1100px;padding:clamp(14px,3vw,32px);margin:auto}
+nav,.controls,#cards,.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}nav{margin-bottom:22px}nav a:first-child{margin-right:auto;font-weight:800}
+a{color:#105b50;text-underline-offset:3px}header,section{border-radius:22px;padding:clamp(16px,3vw,32px);margin-bottom:18px;min-width:0}
+header{background:#103e37;color:white}header a,header small,header b{color:#ffd095}h1,h2{letter-spacing:-.035em;line-height:1.15;margin:8px 0 18px}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:28px}
+#cards{margin:24px 0}#cards div{flex:1;min-width:105px}b{display:block;font-size:30px;font-variant-numeric:tabular-nums}small{font-size:13px;font-weight:700;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}section{background:white;border:1px solid #d2e1d8}section p{color:#415751}
+label{display:block;font-weight:600;flex:1;min-width:min(200px,100%)}input,select,button{display:block;max-width:100%;padding:11px 12px;font:inherit;border:1px solid #86a59c;border-radius:12px;background:white;color:inherit}
+input,select{width:100%;margin:6px 0 12px}button{background:#10564c;color:white;cursor:pointer}button[hidden]{display:none}
+.line{justify-content:space-between;gap:4px;margin-top:12px}.line strong{font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:14px;accent-color:#146756}#state,.note{background:#e5f4ed;padding:12px;border-radius:12px;color:#103e37}
+#state.sample{background:#ffdfb9;color:#70340a;font-weight:700}
+svg{width:100%;max-height:240px;display:block;background:#f1f6ef;border-radius:14px}
+summary{cursor:pointer;font-weight:700;padding:10px 0}table{width:100%;border-collapse:collapse}th,td{padding:7px;text-align:left;border-bottom:1px solid #e1e9e2}td:last-child,th:last-child{text-align:right}
+footer{padding-bottom:24px}@media(max-width:740px){.grid{display:block}nav{font-size:14px;gap:10px}.controls label{flex-basis:100%}}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>ExamRoute · Project analytics</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<nav><a href="../">↗ ExamRoute</a><a href="#reader">Reader</a><a href="#feedback">Feedback</a><a href="#activity">Activity</a></nav>
+<header>
+<small>JAIPUR &nbsp; / &nbsp; DIRECTORY HEALTH</small>
+<h1>Project analytics</h1>
+<p id="asOf">Loading the directory snapshot…</p>
+<div id="cards"></div>
+<a href="../quality/">Inspect venue records →</a>
+</header>
+<div class="grid">
+<section id="reader">
+<small>01 &nbsp; / &nbsp; SYNTHETIC TESTS</small>
+<h2>Venue matching</h2>
+<label for="metric">Compare methods</label>
+<select id="metric"><option>Correct first result</option><option>No result</option><option>Hindi first result</option><option>Unwanted suggestion</option></select>
+<div id="models" aria-live="polite"></div>
+<p>All methods search the same directory. Test queries are generated or hand-written. Field accuracy remains unknown.</p>
+<a href="https://github.com/n3h4a/ExamRoute/blob/main/docs/BENCHMARK.md">Methods and errors →</a>
+</section>
+<section id="feedback">
+<small>02 &nbsp; / &nbsp; VOLUNTARY RESPONSES</small>
+<h2>Student feedback</h2>
+<label for="group">Show answers by</label>
+<select id="group"><option value="source">Discovery channel</option><option value="arrival">Recorded arrival</option><option value="difficulty">Biggest difficulty</option><option value="price">₹29 PDF interest</option></select>
+<div id="answers" aria-live="polite">Loading feedback…</div>
+<p>One valid response per GitHub account. Arrival is self-reported. Price interest is hypothetical. Skips are excluded from percentages.</p>
+<a href="../#feedback">Give feedback →</a>
+</section></div>
+<section id="activity">
+<small>03 &nbsp; / &nbsp; LOCAL ANALYSIS</small>
+<h2>Daily activity</h2>
+<p>Open a daily CSV from the <a target="_blank" rel="noopener noreferrer" href="https://examroute-jaipur-reports.modestcondor4.chatgpt.site/dashboard">owner dashboard</a> or try a sample. Files stay in this tab. No uploads or saved copies.</p>
+<div class="controls"><label>Owner CSV<input type="file" id="file" accept=".csv,text/csv"></label><button id="sample">Try sample data</button><button id="clear" hidden>Clear data</button></div>
+<p id="state" role="status">No activity data loaded.</p>
+<div id="chart" hidden>
+<div class="controls"><label>Event<select id="event"></select></label><label>Days ending on last CSV date<select id="days"><option>7</option><option>30</option><option>90</option></select></label></div>
+<div id="trend" aria-live="polite"></div>
+<details><summary>Daily values</summary><table><thead><tr><th>Date (IST)</th><th id="measure">Count</th></tr></thead><tbody id="daily"></tbody></table></details>
+<p>Event totals can include repeat actions. The final day may be partial. Only full-length windows are compared. Activity counts are opt-in. Reports count facility answers.</p>
+</div></section>
+<footer><a href="../">Back to planner</a> · <a href="https://github.com/n3h4a/ExamRoute/blob/main/docs/ANALYTICS.md">Measurement guide</a></footer>
+</main><script src="metrics.js"></script><script src="dashboard.js"></script></html>
