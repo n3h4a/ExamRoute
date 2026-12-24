@@ -12,7 +12,7 @@ for(const [route,html] of pages){
     if(dest.origin!==new URL(base).origin)continue
     assert(dest.href.startsWith(base))
     const key=dest.pathname.slice(new URL(base).pathname.length)
-    assert(!key||key==='demo/'||pages.has(key),href)
+    assert(!key||key==='demo/'||key==='quality/'||pages.has(key),href)
   }
 }
 for(const row of venues){

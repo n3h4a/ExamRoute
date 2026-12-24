@@ -15,6 +15,16 @@ async function check(){
     }
     await visit('exams/')
     assert.equal(await page.locator('article').count(),16)
+    await visit('quality/')
+    await page.waitForSelector('#rows article')
+    assert.equal(await page.locator('#rows article').count(),59)
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    await page.selectOption('#reason','PIN conflict')
+    assert.equal(await page.locator('#rows article').count(),3)
+    await page.fill('#query','research centre')
+    assert.match(await page.innerText('#rows'),/Engineering College/)
+    if(process.argv[2])assert.match(await page.innerText('#stats'),/\/29/)
+    console.log('Quality dashboard, filters and mobile width passed')
     await visit('venues/')
     const id='ion-digital-zone-idz-sitapura-2'
     await page.click('a[href="'+id+'/"]')

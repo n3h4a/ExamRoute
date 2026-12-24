@@ -11,6 +11,16 @@ const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0]
   if (url === '/' || url === '/ExamRoute') return res.writeHead(302, { Location: '/ExamRoute/' }).end()
   const file = url.startsWith('/ExamRoute/') ? url.slice(11) || 'index.html' : ''
+  if(file==='quality/sources.json'){
+    const snapshot=path.join(root,'.local/sources.json')
+    const audit=require('./quality.cjs').report(fs.existsSync(snapshot)?JSON.parse(fs.readFileSync(snapshot)):undefined)
+    res.writeHead(200,{'Content-Type':'application/json'})
+    return res.end(JSON.stringify(audit))
+  }
+  if(file==='quality/'||file==='quality/dashboard.js'){
+    res.writeHead(200,{'Content-Type':file==='quality/'?'text/html; charset=utf-8':'text/javascript'})
+    return res.end(fs.readFileSync(path.join(root,file==='quality/'?'quality/index.html':file)))
+  }
   if(guides.has(file)){
     const type=file.endsWith('.xml')?'application/xml':'text/html'
     res.writeHead(200,{'Content-Type':type+'; charset=utf-8'})

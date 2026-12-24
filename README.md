@@ -20,6 +20,8 @@
 
 # ExamRoute
 
+[Directory quality dashboard](https://n3h4a.github.io/ExamRoute/quality/) · [How weekly checks work](docs/DATA.md#weekly-source-monitoring)
+
 [Browse Jaipur centres by area](https://n3h4a.github.io/ExamRoute/venues/) · [Check exam instructions](https://n3h4a.github.io/ExamRoute/exams/) · [Sitapura example](https://n3h4a.github.io/ExamRoute/venues/ion-digital-zone-idz-sitapura-2/)
 
 <p align="center">

@@ -2,6 +2,16 @@
 
 # What a listing tells you
 
+## Weekly source monitoring
+
+The [review dashboard](https://n3h4a.github.io/ExamRoute/quality/) groups flags by listing. The release workflow runs on main and on Mondays at 01:23 UTC. The [monitor](../scripts/monitor.cjs) checks each distinct public source URL once per run, ignoring page fragments. It runs up to four hosts in parallel and serialises requests per host. Redirects, responses over 12 MiB, unexpected PDF headers and failures go to review. Each request has a 12 second timeout.
+
+The build reads the preceding public snapshot and compares SHA-256 fingerprints. A failed fetch preserves the last known fingerprint where available. If the snapshot is unavailable the run establishes a new baseline. A detected change after the manual review day stays flagged until the catalogue review date catches up. Same-day changes, dynamic HTML and temporary network errors need human judgement. Only fingerprints, public catalogue fields, outcomes and timestamps are retained. The published queue is refreshed on successful deployment. GitHub Actions shows warnings and counts in the run summary.
+
+Address completeness counts locality, detail beyond locality, an undisputed PIN and a numbered gate equally. A score measures field presence. It cannot establish correctness. Review dates age independently of fetches, with a 90-day reminder. Similar normalised name prefixes and identical non-locality addresses trigger comparisons. Never merge automatically.
+
+Run `npm run monitor` then `npm start` and open [the local queue](http://127.0.0.1:4173/ExamRoute/quality/). For each alert, compare the document to the actual campus, preserve conflicts and record a new review date only on the relevant catalogue row. Follow [the rebuild process](DEVELOPMENT.md#update-the-directory). No automated check rewrites venue data.
+
 Three questions matter when choosing a destination. Where is the campus? Has an authority used it for this exam? Were **you** assigned there? A campus website can answer the first, a dated notice can support the second, and only your current exam documents answer the third.
 
 ## Jaipur directory

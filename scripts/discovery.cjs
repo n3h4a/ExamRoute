@@ -43,7 +43,7 @@ function build(){
 <link rel="icon" href="${root}icon-192.png"><style>${css}</style>
 <main><nav><strong>↗ ExamRoute</strong><a href="${root}venues/">All centres</a><a href="${root}exams/">Exam guides</a></nav>
 ${content}
-<footer>Independent Jaipur student project. Confirm your assigned venue and reporting time with your exam authority.
+<footer><a href="${root}quality/">Directory quality and source checks</a> · Independent Jaipur student project. Confirm your assigned venue and reporting time with your exam authority.
 <p lang="hi">अपने प्रवेश पत्र पर केंद्र, गेट और रिपोर्टिंग समय ज़रूर मिलाएँ।</p>
 <div class="actions"><a href="${root}">Open planner</a><a href="${root}demo/">Watch the tour</a><a href="${root}#feedback">Give feedback</a></div></footer></main></html>`)
  }

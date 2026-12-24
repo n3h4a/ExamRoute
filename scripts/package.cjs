@@ -33,6 +33,12 @@ for(const name of [...shell,'sw.js']){
 fs.mkdirSync(path.join(dest,'vendor'))
 fs.mkdirSync(path.join(dest,'docs/assets'),{recursive:true})
 copy('docs/assets/planner.png')
+const quality=require('./quality.cjs')
+const audit=quality.report(process.env.EXAMROUTE_SCAN==='yes'?JSON.parse(read('.local/sources.json')):undefined)
+fs.mkdirSync(path.join(dest,'quality'))
+for(const file of ['index.html','dashboard.js'])copy('quality/'+file)
+fs.writeFileSync(path.join(dest,'quality/sources.json'),JSON.stringify(audit))
+quality.writeSummary(audit)
 for(const [route,html] of require('./discovery.cjs').build()){
   const file=path.join(dest,route,route.endsWith('/')?'index.html':'')
   fs.mkdirSync(path.dirname(file),{recursive:true})

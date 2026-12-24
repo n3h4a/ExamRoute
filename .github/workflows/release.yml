@@ -4,6 +4,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: '23 1 * * 1'
 
 permissions:
   contents: read
@@ -25,7 +27,12 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run test:browser
+      - name: Check public directory sources
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: node scripts/monitor.cjs
       - id: bundle
+        env:
+          EXAMROUTE_SCAN: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'yes' || 'no' }}
         run: npm run build
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
