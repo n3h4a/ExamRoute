@@ -12,6 +12,22 @@ permissions:
   issues: read
 
 jobs:
+  reporting:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check hosted reporting database and signed-out access
+        run: node service/check-live.mjs
   verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 15

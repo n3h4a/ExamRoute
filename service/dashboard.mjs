@@ -38,7 +38,7 @@ async function dashboard(db,url){
     all('SELECT day,event,venue,total FROM daily_activity WHERE day BETWEEN ? AND ?',start,end),
     all('SELECT created day,status,venue,facility,count(*) total FROM observations WHERE created BETWEEN ? AND ? GROUP BY created,status,venue,facility',start,end),
     all('SELECT count(DISTINCT author) total FROM observations WHERE created BETWEEN ? AND ?',start,end),
-    all("SELECT count(*) total FROM observations WHERE status=?", 'pending'),
+    all("SELECT count(*) total,min(created) oldest,count(CASE WHEN observed<? THEN 1 END) expired FROM observations WHERE status='pending'",dayAgo(90)),
     all("SELECT count(DISTINCT venue) total FROM observations WHERE status='approved' AND observed BETWEEN ? AND ?",dayAgo(90),end)
   ])
   const days=Array.from({length:period},(_,i)=>({day:dayAgo(period-i-1),load:0,view:0,route:0,plan:0,reports:0}))
@@ -96,6 +96,7 @@ async function dashboard(db,url){
   <div class="grid"><section><div class="row"><h2>Most viewed centres</h2><span class="badge">${top.length} of ${Object.keys(venues).length} viewed</span></div>
   ${top.slice(0,8).map(([id,n])=>`<div class="rank"><a href="${home}#${id}">${escape(venues[id])}</a><b>${number(n)}</b></div><div class="track"><div style="width:${100*n/top[0][1]}%"></div></div>`).join('')||'<p>No centre views shared in this period. Rankings appear when visitors opt in and open a centre.</p>'}
   </section><section><div class="row"><h2>Community</h2><a class="queue" href="/admin">${queue[0].total} pending overall</a></div>
+  ${queue[0].total?'<p>Oldest pending submission · '+escape(queue[0].oldest)+' IST. Outside the review window · '+queue[0].expired+'.</p>':''}
   <div class="stats">${stat('Contributors',people[0].total)+stat('Facilities reported',types.size)}</div>
   <p>Current status of reports submitted in this period</p>
   ${Object.entries(statuses).map(([s,n])=>'<div class="rank"><span>'+s[0].toUpperCase()+s.slice(1)+'</span><b>'+n+'</b></div>').join('')}

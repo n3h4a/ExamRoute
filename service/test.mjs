@@ -4,10 +4,12 @@ import {DatabaseSync} from 'node:sqlite'
 const catalog=JSON.parse(fs.readFileSync('directory.js','utf8').slice('const publicDirectory='.length))
 const venues=Object.fromEntries(catalog.venues.map(v=>[v[9],v[0]]))
 import code from './build.cjs'
+import facilities from '../facilities.js'
 const worker=(await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'))).default
 const db=new DatabaseSync(':memory:')
 db.exec(fs.readFileSync('service/0001.sql','utf8'))
 db.exec(fs.readFileSync('service/0002.sql','utf8'))
+db.exec(fs.readFileSync('service/0003.sql','utf8'))
 const env={REVIEWER_EMAIL:'owner@example.test',DB:{prepare(sql){const query=db.prepare(sql);return {bind(...args){return {all:()=>({results:query.all(...args)}),run:()=>({meta:query.run(...args)})}},all:()=>({results:query.all()})}}}}
 const site='https://example.test'
 function call(path,user,values,origin=site){
@@ -72,10 +74,13 @@ assert.equal((await call('/submit','d',submit)).status,303)
 await approve(5)
 const water=async()=>(await summary()).filter(r=>r.facility==='water')
 assert.deepEqual((await water()).map(r=>r.accounts),[1,1])
+assert.equal(facilities.facilityStatus(await water(),submit.observed),'Conflicting reports')
 assert.equal((await call('/decision','c',{id:4,status:'withdrawn'})).status,303)
 assert.deepEqual((await water()).map(r=>r.accounts),[2])
+assert.equal(facilities.facilityStatus(await water(),submit.observed),'Reported available')
 db.exec("UPDATE observations SET observed='"+daysAgo(91)+"' WHERE facility='bags'")
 assert.equal((await summary()).find(r=>r.facility==='bags').accounts,0)
+assert.equal(facilities.facilityStatus((await summary()).filter(r=>r.facility==='bags'),submit.observed),'Out of date')
 const full={...visit,toilets:'available',parking:'available',waiting:'available',stepfree:'unavailable'}
 assert.equal((await call('/submit','e',full)).status,303)
 assert.equal((await call('/submit','e',{...full,observed:daysAgo(2)})).status,303)
@@ -91,3 +96,55 @@ assert.match(await (await call('/?lang=hi&venue='+submit.venue)).text(),/lang%3D
 assert.equal((await call('/submit?lang=hi','h',submit)).headers.get('Location'),'/mine?lang=hi')
 assert.match(await (await call('/mine?lang=hi','h')).text(),/लंबित/)
 console.log('Hindi sign-in, report form and account flow passed')
+
+const receipt=(await (await call('/','retry')).text()).match(/name="receipt" value="([^"]+)"/)[1]
+const payload={...visit,receipt}
+const before=db.prepare('SELECT count(*) n FROM observations').get().n
+for(const response of await Promise.all(Array.from({length:8},()=>call('/submit','retry',payload)))){
+  assert.equal(response.status,303)
+  assert.equal(response.headers.get('Location'),'/mine')
+}
+assert.equal(db.prepare('SELECT count(*) n FROM observations').get().n,before+2)
+assert.equal((await call('/submit','retry',{...payload,water:'unavailable'})).status,409)
+assert.equal((await call('/submit','retry',{...payload,parking:'available'})).status,409)
+assert.equal((await call('/submit','retry',{...payload,receipt:'x'})).status,400)
+assert.equal((await call('/submit','separate',payload)).status,303)
+const id=before+1
+for(const values of [{id,status:'approved',other:'x'},[['id',id],['status','approved'],['status','withdrawn']],{id:'0'+id,status:'approved'}])
+  assert.equal((await call('/decision','owner',values)).status,400)
+await approve(id)
+assert.equal((await call('/decision','owner',{id,status:'rejected'})).status,409)
+assert.equal((await call('/decision','retry',{id,status:'withdrawn'})).status,303)
+assert.equal((await call('/submit','retry',payload)).status,303)
+assert.equal((await call('/decision','owner',{id,status:'approved'})).status,409)
+const row=db.prepare('SELECT * FROM observations WHERE id=?').get(id)
+assert.equal(row.status,'withdrawn')
+assert.equal(row.withdrawn_by,'author')
+assert.equal(row.withdrawn_on,submit.observed)
+assert.equal(row.reviewed,submit.observed)
+const mine=await (await call('/mine?lang=hi','retry')).text()
+assert.match(mine,/वापस लिया गया/)
+assert(!mine.includes(receipt)&&!mine.includes(row.author))
+const decisionFor=(id,status)=>call('/decision','owner',{id,status})
+assert.equal((await decisionFor(id+1,'withdrawn')).status,303)
+assert.equal(db.prepare('SELECT withdrawn_by FROM observations WHERE id=?').get(id+1).withdrawn_by,'reviewer')
+assert.equal((await call('/submit','owner',submit)).status,303)
+const last=()=>db.prepare('SELECT max(id) id FROM observations').get().id
+assert.equal((await decisionFor(last(),'approved')).status,409)
+assert.equal((await decisionFor(last(),'rejected')).status,303)
+assert.equal((await call('/submit','boundary',{...submit,observed:daysAgo(90)})).status,303)
+await approve(last())
+assert.equal((await call('/submit','old',submit)).status,303)
+db.prepare('UPDATE observations SET observed=? WHERE id=?').run(daysAgo(91),last())
+assert.equal((await decisionFor(last(),'approved')).status,409)
+assert.match(await (await call('/dashboard','owner')).text(),/Outside the review window · 1/)
+assert.equal((await decisionFor(last(),'rejected')).status,303)
+for(const r of await summary())assert.deepEqual(Object.keys(r).sort(),['accounts','facility','observation','observed','reviewed','venue'])
+assert.deepEqual(await (await call('/health')).json(),{status:'ok'})
+const down={DB:{prepare(){throw Error('private database error')}}}
+for(const path of ['/health','/summary']){
+  const res=await worker.fetch(new Request(site+path),down)
+  assert.equal(res.status,503)
+  assert(!(await res.text()).includes('private database error'))
+}
+console.log('Receipt retries, stale moderation, self-approval, withdrawal history and failure handling passed')

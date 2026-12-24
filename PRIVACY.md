@@ -14,7 +14,7 @@ The [analytics page](docs/ANALYTICS.md) publishes totals from voluntary public G
 | Save a trip or centre | Your browser profile keeps bookmarks, private destinations, times and checklist progress. Anyone using that profile may be able to read them. |
 | Share or export | A venue link contains its public identifier. A downloaded driver card includes the address. A calendar file includes timing and the trip label. |
 | Open a map | Google receives the location query and selected route details. Its own privacy terms apply. |
-| Submit a facility report | The reporting site uses ChatGPT sign-in. Its database records a hashed account identifier, venue, facility, observation, dates and review status. |
+| Submit a facility report | The reporting site uses ChatGPT sign-in. Its database records a hashed account identifier, venue, facility, observation, dates and review status. A random form receipt links answers from one submission to handle retries. New withdrawals record the day and whether the author or reviewer withdrew the answer. |
 | Flag an address on GitHub | Submitting an issue publishes the text and GitHub username. Do not include private details. |
 
 ## Your controls

@@ -136,6 +136,7 @@ The public app and the hosted [Worker](../service/worker.mjs) deploy independent
 | Route | Access | Purpose |
 | --- | --- | --- |
 | `GET /summary` | Public | Grouped approved observations, dates and account counts |
+| `GET /health` | Public | Database read check with no report data |
 | `POST /count` | Public client with origin and field checks | Increment a daily aggregate |
 | `GET /?venue=…` | Signed-in visitor | Enter observations for a public venue |
 | `POST /submit` | Signed-in visitor | Submit a dated visit with up to six facility answers |
@@ -143,6 +144,8 @@ The public app and the hosted [Worker](../service/worker.mjs) deploy independent
 | `POST /decision` | Author for eligible withdrawals, owner for moderation | Change the status of a report |
 | `GET /admin` | Owner | Review queue |
 | `GET /dashboard` | Owner | View aggregates or request `?download=csv` |
+
+See the [database operations guide](../service/README.md) for retries, withdrawal history, live checks and the isolated recovery drill.
 
 A submission starts pending. Each answer is reviewed separately. A daily limit of 12 answers applies. A new pending observation leaves the previous approved answer visible. The latest approved answer per account and facility contributes within the 90-day window. Withdrawal can reveal an earlier approved observation. One positive and three negative accounts still produce a conflict. Multiple accounts cannot establish independent visits or today's rules.
 

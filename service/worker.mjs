@@ -19,20 +19,29 @@ const fail=(code,message)=>page('Request unavailable',`<p>${message}</p><a href=
 async function handle(req,env){
   const url=new URL(req.url),path=url.pathname
   const db=env.DB
+  const day=today()
+  const cutoff=new Date(Date.parse(day)-90*86400000).toISOString().slice(0,10)
   if(path==='/count')return recordAction(req,db)
+  if(path==='/health'&&req.method==='GET'){
+    // Check both tables and the latest columns without returning any report data.
+    await db.prepare('SELECT EXISTS(SELECT receipt,withdrawn_by,withdrawn_on FROM observations),EXISTS(SELECT total FROM daily_activity)').all()
+    return Response.json({status:'ok'},{headers})
+  }
   if(path==='/summary'&&req.method==='GET'){
     const {results}=await db.prepare(`WITH ranked AS (
       SELECT venue,facility,observation,observed,reviewed,
         ROW_NUMBER() OVER (PARTITION BY author,venue,facility ORDER BY observed DESC,id DESC) AS pos
-      FROM observations WHERE status='approved' AND observed<=?
+      FROM observations WHERE status='approved' AND observed<=? AND reviewed BETWEEN observed AND ?
     ) SELECT venue,facility,observation,MAX(observed) AS observed,MAX(reviewed) AS reviewed,
       SUM(CASE WHEN observed>=date(?,'-90 days') THEN 1 ELSE 0 END) AS accounts
-      FROM ranked WHERE pos=1 GROUP BY venue,facility,observation ORDER BY observed DESC`).bind(today(),today()).all()
-    return Response.json(results,{headers:{...headers,'Access-Control-Allow-Origin':'https://n3h4a.github.io'}})
+      FROM ranked WHERE pos=1 GROUP BY venue,facility,observation ORDER BY observed DESC,venue,facility,observation`).bind(day,day,day).all()
+    const active=results.filter(r=>Object.hasOwn(venues,r.venue)&&Object.hasOwn(facilities,r.facility))
+    return Response.json(active,{headers:{...headers,'Access-Control-Allow-Origin':'https://n3h4a.github.io'}})
   }
   if(!['/','/admin','/dashboard','/mine','/submit','/decision'].includes(path))return fail(404,'Page not found.')
   const id=req.headers.get('oai-authenticated-user-id')
-  const admin=!!id && !!env.REVIEWER_EMAIL && req.headers.get('oai-authenticated-user-email')?.toLowerCase()===env.REVIEWER_EMAIL
+  const reviewer=env.REVIEWER_EMAIL?.trim().toLowerCase()
+  const admin=!!id && !!reviewer && req.headers.get('oai-authenticated-user-email')?.toLowerCase()===reviewer
   const selected=url.searchParams.get('venue')
   if(!id){
     if(req.method!=='GET')return fail(401,'Sign in first.')
@@ -46,35 +55,46 @@ async function handle(req,env){
   const nav=`<nav><a href="/">Report a visit</a><a href="/mine">My reports</a>${admin?'<a href="/dashboard">Analytics</a><a href="/admin">Review queue</a>':''}<a target="_top" href="/signout-with-chatgpt?return_to=/">Sign out</a></nav>`
   if(req.method==='POST'){
     if(req.headers.get('origin')!==url.origin||req.headers.get('content-type')?.split(';')[0]!=='application/x-www-form-urlencoded')return fail(403,'Submit directly from the reporting page.')
-    if(Number(req.headers.get('content-length')||Infinity)>2048)return fail(413,'Invalid form size.')
-    const form=new URLSearchParams(await req.text())
+    const length=Number(req.headers.get('content-length'))
+    if(!Number.isInteger(length)||length<1||length>2048)return fail(413,'Invalid form size.')
+    const bytes=await req.arrayBuffer()
+    if(bytes.byteLength>2048)return fail(413,'Invalid form size.')
+    const form=new URLSearchParams(new TextDecoder().decode(bytes))
     if(path==='/submit'){
       const venue=form.get('venue'),observed=form.get('observed')
       const legacy=form.has('facility')||form.has('observation')
-      const allowed=['venue','observed',...(legacy?['facility','observation']:Object.keys(facilities))]
+      const receipt=form.get('receipt')
+      if(receipt!==null&&!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(receipt))return fail(400,'Invalid visit form.')
+      const allowed=['venue','observed','receipt',...(legacy?['facility','observation']:Object.keys(facilities))]
       if([...form.keys()].some(k=>!allowed.includes(k)||form.getAll(k).length!==1))return fail(400,'Invalid visit form.')
       const entries=legacy?[[form.get('facility'),form.get('observation')]]:
         Object.keys(facilities).filter(k=>form.get(k)).map(k=>[k,form.get(k)])
       if(!Object.hasOwn(venues,venue)||!entries.length||entries.some(([f,o])=>!Object.hasOwn(facilities,f)||!['available','unavailable'].includes(o))||
         !/^\d{4}-\d{2}-\d{2}$/.test(observed)||!Number.isFinite(Date.parse(observed))||new Date(observed).toISOString().slice(0,10)!==observed||
-        observed>today()||Date.parse(today())-Date.parse(observed)>90*86400000)return fail(400,'Check the venue and enter a real date in the past 90 days.')
-      const day=today()
+        observed>day||observed<cutoff)return fail(400,'Check the venue and enter a real date in the past 90 days.')
       const result=await db.prepare(`WITH visit(facility,observation) AS (VALUES ${entries.map(()=>'(?,?)').join(',')})
-        INSERT INTO observations(author,venue,facility,observation,observed,created)
-        SELECT ?,?,facility,observation,?,? FROM visit
+        INSERT INTO observations(author,venue,facility,observation,observed,created,receipt)
+        SELECT ?,?,facility,observation,?,?,? FROM visit
         WHERE (SELECT count(*) FROM observations WHERE author=? AND created=?)+?<=12
+        AND NOT EXISTS (SELECT 1 FROM observations WHERE author=? AND receipt=?)
         AND NOT EXISTS (SELECT 1 FROM observations WHERE author=? AND venue=? AND observed=? AND facility IN (SELECT facility FROM visit))`)
-        .bind(...entries.flat(),author,venue,observed,day,author,day,entries.length,author,venue,observed).run()
+        .bind(...entries.flat(),author,venue,observed,day,receipt,author,day,entries.length,author,receipt,author,venue,observed).run()
+      if(!result.meta.changes&&receipt){
+        const {results}=await db.prepare('SELECT venue,observed,facility,observation FROM observations WHERE author=? AND receipt=?').bind(author,receipt).all()
+        if(results.length===entries.length&&results.every(r=>r.venue===venue&&r.observed===observed&&entries.some(([f,o])=>f===r.facility&&o===r.observation)))
+          return new Response(null,{status:303,headers:{...headers,Location:'/mine'}})
+        if(results.length)return fail(409,'This form was already used. Open a new report.')
+      }
       if(!result.meta.changes)return fail(409,'Nothing submitted. A facility was already reported for that date or this visit exceeds 12 answers today. Check My reports and skip duplicates.')
     }else if(path==='/decision'){
       const decision=form.get('status'),number=Number(form.get('id'))
-      if(!Number.isSafeInteger(number)||number<1)return fail(400,'Invalid report.')
+      if(form.size!==2||!decision||!Number.isSafeInteger(number)||number<1||String(number)!==form.get('id'))return fail(400,'Invalid report.')
       let change
       if(decision==='withdrawn'){
-        change=await db.prepare("UPDATE observations SET status='withdrawn' WHERE id=? AND status IN ('pending','approved') AND (author=? OR ?=1)").bind(number,author,admin?1:0).run()
+        change=await db.prepare("UPDATE observations SET status='withdrawn',withdrawn_on=?,withdrawn_by=CASE WHEN author=? THEN 'author' ELSE 'reviewer' END WHERE id=? AND status IN ('pending','approved') AND (author=? OR ?=1)").bind(day,author,number,author,admin?1:0).run()
       }else{
         if(!admin||!['approved','rejected'].includes(decision))return fail(403,'Owner access required.')
-        change=await db.prepare("UPDATE observations SET status=?,reviewed=? WHERE id=? AND status='pending'").bind(decision,today(),number).run()
+        change=await db.prepare("UPDATE observations SET status=?,reviewed=? WHERE id=? AND status='pending' AND (?='rejected' OR (author<>? AND observed BETWEEN ? AND ?))").bind(decision,day,number,decision,author,cutoff,day).run()
       }
       if(!change.meta.changes)return fail(409,'No eligible report found.')
     }else return fail(405,'Invalid request.')
@@ -83,8 +103,9 @@ async function handle(req,env){
   if(req.method!=='GET')return fail(405,'Invalid request.')
   if(path==='/'){
     return page('What did you find?',nav+`<section><form action="/submit" method="post">
+    <input type="hidden" name="receipt" value="${crypto.randomUUID()}">
     <label>Exam centre<select name="venue" required><option value="">Select centre</option>${opts(venues,selected)}</select></label>
-    <label>Date observed (India)<input type="date" min="${new Date(Date.parse(today())-90*86400000).toISOString().slice(0,10)}" max="${today()}" required name="observed"></label>
+    <label>Date observed (India)<input type="date" min="${cutoff}" max="${day}" required name="observed"></label>
     <p>Confirm or dispute a listing with your own visit. Choose at least one answer. Skip anything you did not check. Each answer is reviewed separately. Limit 12 answers per day.</p>
     ${Object.entries(facilities).map(([key,label])=>'<label>'+escape(label)+'<select name="'+key+'"><option value="">Skip · did not check</option><option value="available">Available</option><option value="unavailable">Unavailable</option></select></label>').join('')}
     <p>Submit only what you observed in the last 90 days. The app stores a hashed account identifier for access control. Pending reports are private to you and the reviewer. Approved venue, facility, availability and dates become public. You can withdraw a report from My reports.</p>
@@ -93,15 +114,27 @@ async function handle(req,env){
   if(!['/mine','/admin'].includes(path))return fail(405,'Open the report form first.')
   const managing=path==='/admin'
   const offset=Math.max(0,Math.min(1000000,parseInt(url.searchParams.get('offset'))||0))
-  const sql="SELECT id,venue,facility,observation,observed,status FROM observations WHERE "+(managing?"status IN ('pending','approved')":"author=?")+" ORDER BY (status='pending') DESC,id DESC LIMIT 31 OFFSET ?"
-  const {results}=await db.prepare(sql).bind(...(managing?[offset]:[author,offset])).all()
+  const sql="SELECT id,venue,facility,observation,observed,status,created,reviewed,withdrawn_on,author=? AS own FROM observations WHERE "+
+    (managing?"status IN ('pending','approved') ORDER BY (status='pending') DESC, CASE WHEN status='pending' THEN id ELSE -id END":"author=? ORDER BY id DESC")+" LIMIT 31 OFFSET ?"
+  const {results}=await db.prepare(sql).bind(author,...(managing?[offset]:[author,offset])).all()
   const items=results.slice(0,30).map(r=>{
-    const actions=managing&&r.status==='pending'?[['approved','Approve'],['rejected','Reject']]:['pending','approved'].includes(r.status)?[['withdrawn','Withdraw']]:[]
-    return `<section><span>${escape(r.status)}</span><h2>${escape(venues[r.venue])}</h2><p>${escape(facilities[r.facility])} · ${escape(r.observation)} · ${escape(r.observed)}</p><form method="post" action="/decision"><input type="hidden" name="id" value="${r.id}">${actions.map(([value,text])=>'<button name="status" value="'+value+'">'+text+'</button>').join('')}</form></section>`
+    const expired=r.observed<cutoff
+    const actions=managing&&r.status==='pending'?[...(!expired&&!r.own?[['approved','Approve']]:[]),['rejected','Reject']]:['pending','approved'].includes(r.status)?[['withdrawn','Withdraw']]:[]
+    const timeline=[['Submitted',r.created],['Reviewed',r.reviewed],['Withdrawn',r.withdrawn_on]]
+      .filter(([,date])=>date).map(([label,date])=>'<small>'+label+' · '+escape(date)+'</small>').join('<br>')
+    return `<section><span>${escape(r.status)}</span><h2>${escape(venues[r.venue]||'Archived centre')}</h2>
+      <p>${escape(facilities[r.facility])} · ${escape(r.observation)} · ${escape(r.observed)}</p>${timeline}
+      ${expired?'<p>Outside the 90-day window.</p>':''}
+      ${managing&&r.own?'<p>You cannot approve your own report.</p>':''}
+      <form method="post" action="/decision"><input type="hidden" name="id" value="${r.id}">${actions.map(([value,text])=>'<button name="status" value="'+value+'">'+text+'</button>').join('')}</form></section>`
   }).join('')
   return page(managing?'Review queue':'My reports',nav+(managing?'<p>Approve only corroborated observations. Reject uncertain reports. A single visit cannot establish an exam policy.</p>':'')+(items||'<section>No reports yet.</section>')+(offset?'<a href="?offset='+Math.max(0,offset-30)+'">Previous</a> ':'')+(results.length>30?'<a href="?offset='+(offset+30)+'">Next</a>':''))
 }
 const hindiLabels={
+  'Submitted':'भेजा गया','Reviewed':'समीक्षा हुई','Withdrawn':'वापस लिया गया','Archived centre':'पुराना केंद्र',
+  'Outside the 90-day window.':'90 दिन से पुरानी रिपोर्ट।',
+  'This form was already used. Open a new report.':'यह फ़ॉर्म पहले ही भेजा जा चुका है। नई रिपोर्ट खोलें।',
+  'Invalid report.':'रिपोर्ट सही नहीं है।','Invalid form size.':'फ़ॉर्म का आकार सही नहीं है।',
   'Back to directory':'सूची पर लौटें','Exam centre reports':'परीक्षा केंद्र की रिपोर्ट','Sign in with ChatGPT':'ChatGPT से साइन इन करें',
   'Sign in to submit an observation or manage your reports. The reviewer sees the venue, facility, availability and date. Approved observations are public without a profile or name.':'रिपोर्ट भेजने या देखने के लिए साइन इन करें। समीक्षक केंद्र, सुविधा, उपलब्धता और तारीख देखेंगे। स्वीकृत जानकारी बिना नाम या प्रोफ़ाइल के सार्वजनिक होगी।',
   'What did you find?':'केंद्र पर क्या मिला?','Report a visit':'अनुभव साझा करें','My reports':'मेरी रिपोर्ट','Sign out':'साइन आउट',
