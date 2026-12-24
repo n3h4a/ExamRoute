@@ -20,6 +20,8 @@
 
 # ExamRoute
 
+[Browse Jaipur centres by area](https://n3h4a.github.io/ExamRoute/venues/) · [Check exam instructions](https://n3h4a.github.io/ExamRoute/exams/) · [Sitapura example](https://n3h4a.github.io/ExamRoute/venues/ion-digital-zone-idz-sitapura-2/)
+
 <p align="center">
   <a href="https://n3h4a.github.io/ExamRoute/demo/"><img src="demo/quick-demo.gif" width="800" alt="A 30-minute delay changes arrival from 08:40 to 09:10. Leaving earlier restores the buffer."></a>
   <br>

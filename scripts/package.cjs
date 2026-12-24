@@ -33,6 +33,11 @@ for(const name of [...shell,'sw.js']){
 fs.mkdirSync(path.join(dest,'vendor'))
 fs.mkdirSync(path.join(dest,'docs/assets'),{recursive:true})
 copy('docs/assets/planner.png')
+for(const [route,html] of require('./discovery.cjs').build()){
+  const file=path.join(dest,route,route.endsWith('/')?'index.html':'')
+  fs.mkdirSync(path.dirname(file),{recursive:true})
+  fs.writeFileSync(file,html)
+}
 // Keep the optional video out of the offline shell and first-load budget.
 fs.mkdirSync(path.join(dest,'demo'))
 for(const file of ['index.html','poster.jpg','demo-video.mp4','captions.vtt'])copy('demo/'+file)

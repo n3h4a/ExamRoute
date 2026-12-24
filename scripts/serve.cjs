@@ -3,6 +3,7 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 const root = path.resolve(__dirname, '..')
+const guides=require('./discovery.cjs').build()
 const types = { mjs:'text/javascript', gz:'application/gzip', js: 'text/javascript', html: 'text/html', css: 'text/css', png: 'image/png', webmanifest: 'application/manifest+json' }
 const assets = new Set(['sw.js', ...Array.from(fs.readFileSync(path.join(root, 'sw.js'), 'utf8')
   .matchAll(/'\.\/((?:vendor\/)?[\w.-]+)'/g), match => match[1])])
@@ -10,6 +11,16 @@ const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0]
   if (url === '/' || url === '/ExamRoute') return res.writeHead(302, { Location: '/ExamRoute/' }).end()
   const file = url.startsWith('/ExamRoute/') ? url.slice(11) || 'index.html' : ''
+  if(guides.has(file)){
+    const type=file.endsWith('.xml')?'application/xml':'text/html'
+    res.writeHead(200,{'Content-Type':type+'; charset=utf-8'})
+    return res.end(guides.get(file))
+  }
+  if(['demo/','demo/demo-video.mp4','demo/captions.vtt','demo/poster.jpg'].includes(file)){
+    const mime={'demo/':'text/html','demo/demo-video.mp4':'video/mp4','demo/captions.vtt':'text/vtt','demo/poster.jpg':'image/jpeg'}
+    res.writeHead(200,{'Content-Type':mime[file]})
+    return fs.createReadStream(path.join(root,file==='demo/'?'demo/index.html':file)).pipe(res)
+  }
   if (!assets.has(file)) return res.writeHead(404).end()
   res.writeHead(200, { 'Content-Type': types[file.split('.').pop()], 'Cache-Control': 'no-store' })
   res.end(fs.readFileSync(path.join(root, file)))

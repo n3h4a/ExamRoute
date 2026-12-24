@@ -79,6 +79,8 @@ function guidePanel(panel,id){
   }
 }
 
+if(typeof module!=='undefined')module.exports=examGuides
+else {
 for(const select of [byId('examChoice'),byId('tripExam')]){
   select.add(new Option('Select an exam (optional)',''))
   for(const [id,guide] of examGuides)select.add(new Option(guide[0],id))
@@ -87,4 +89,5 @@ byId('examChoice').onchange=()=>{
   byId('kind').value=''
   guidePanel(byId('examHelp'),byId('examChoice').value)
   render()
+}
 }

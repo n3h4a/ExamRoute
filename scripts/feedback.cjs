@@ -4,7 +4,7 @@ function summarizeFeedback(issues){
   const counts={responses:0,excluded:0,difficulty:{},price:{},arrival:{}}
   for(const issue of issues){
     if(issue.pull_request||issue.title!=='ExamRoute feedback')continue
-    const match=/^ERL1\ndifficulty=(none|search|scan|time|route|other)\nprice=(skip|yes|maybe|no)\narrival=(skip|on-time|late)$/.exec((issue.body||'').replaceAll('\r','').trim())
+    const match=/^ERL1\ndifficulty=(none|search|scan|time|route|other)\nprice=(skip|yes|maybe|no)\narrival=(skip|on-time|late)(?:\nsource=(search|whatsapp|linkedin|telegram|reddit|friend|other))?$/.exec((issue.body||'').replaceAll('\r','').trim())
     const id=issue.user?.id
     if(!match||!id||issue.user.type!=='User'||seen.has(id)){
       counts.excluded++
@@ -12,6 +12,10 @@ function summarizeFeedback(issues){
     }
     seen.add(id)
     counts.responses++
+    if(match[4]){
+      counts.source??={}
+      counts.source[match[4]]=(counts.source[match[4]]||0)+1
+    }
     for(const [key,value] of [['difficulty',match[1]],['price',match[2]],['arrival',match[3]]]){
       counts[key][value]=(counts[key][value]||0)+1
     }

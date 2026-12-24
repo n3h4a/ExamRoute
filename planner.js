@@ -262,7 +262,7 @@ function initPlanner(){
     const [name,area]=venues[card.dataset.id]
     if(button.classList.contains('driver'))return driverCard(name,area+', Jaipur')
     if(button.classList.contains('plan'))return openPlan(name)
-    const link=location.protocol.startsWith('http')?location.href.split('#')[0]+'#'+slug(name):''
+    const link='https://n3h4a.github.io/ExamRoute/venues/'+venues[card.dataset.id][9]+'/'
     const text=name+' — '+area+', Jaipur. Confirm the gate on your admit card. '+link
     const status=card.querySelector('.feedback')
     try{

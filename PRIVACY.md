@@ -25,6 +25,8 @@ Approved summaries include the public venue, facility, availability and dates. A
 
 ## Demo and feedback
 
+The optional discovery question adds a category you choose to your public feedback draft. Skipping it leaves the field out. No campaign cookie or automatic referrer tracking is used. A venue's WhatsApp link sends its public name and canonical URL to WhatsApp when opened. It excludes private plans, search text and incoming query parameters.
+
 The demo uses a fixed reporting time and adjustable travel estimates. The feedback form creates a draft with a difficulty category, optional price preference and, only if selected after marking arrival, an on-time or late label. The reader study separately offers a score code. Opening either GitHub link sends those draft fields to GitHub in the URL, which may remain in browser history. Posting makes your answers and GitHub username public. Avoid personal details and attachments. Neither form requires activity counting.
 
 ## Optional activity counts

@@ -43,6 +43,8 @@ async function check(){
       await page.selectOption('#friction','search')
       await page.selectOption('#price','no')
       assert.equal(await page.innerText('#pollPreview'),'ERL1\ndifficulty=search\nprice=no\narrival=skip')
+      await page.selectOption('#discovery','linkedin')
+      assert.match(await page.innerText('#pollPreview'),/source=linkedin$/)
       await page.click('#closePoll')
       await page.goto(base)
       await page.click('#findLink')

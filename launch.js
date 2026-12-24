@@ -5,6 +5,7 @@ function openPoll(outcome='skip'){
     include.checked=false
     friction.value=preview.textContent=''
     price.value='skip'
+    byId('discovery').value=''
     link.hidden=true
     link.removeAttribute('href')
   }
@@ -16,8 +17,9 @@ function openPoll(outcome='skip'){
       return
     }
     const body=['ERL1','difficulty='+friction.value,'price='+price.value,'arrival='+(include.checked?outcome:'skip')].join('\n')
-    preview.textContent=body
-    link.href='https://github.com/n3h4a/ExamRoute/issues/new?title=ExamRoute%20feedback&body='+encodeURIComponent(body)
+    const source=byId('discovery').value
+    preview.textContent=body+(source?'\nsource='+source:'')
+    link.href='https://github.com/n3h4a/ExamRoute/issues/new?title=ExamRoute%20feedback&body='+encodeURIComponent(preview.textContent)
   }
   reset()
   byId('outcomeRow').hidden=outcome==='skip'

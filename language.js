@@ -420,4 +420,7 @@ for(const entry of [
   ['For adults only. GitHub will show your username and answers publicly if you submit. Never add personal details.','केवल वयस्कों के लिए। भेजने पर GitHub पर आपका उपयोगकर्ता नाम और उत्तर सार्वजनिक होंगे। निजी जानकारी न जोड़ें।'],
   ['Review on GitHub','GitHub पर जाँचें']
 ])hindiText.set(...entry)
+for(const pair of [['Jaipur venue directory','जयपुर केंद्र सूची'],['Exam checklists','परीक्षा जाँच सूची'],
+  ['How did you find ExamRoute? (optional)','आपको ExamRoute के बारे में कैसे पता चला? (वैकल्पिक)'],
+  ['Web search','वेब खोज'],['Friend or classmate','दोस्त या सहपाठी']])hindiText.set(...pair)
 setupLanguage()

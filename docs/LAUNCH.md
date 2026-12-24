@@ -1,5 +1,13 @@
 # Jaipur public beta
 
+## Phase 1 · Public discovery
+
+Use the [area directory](https://n3h4a.github.io/ExamRoute/venues/) for general enquiries, the [exam guide](https://n3h4a.github.io/ExamRoute/exams/) for exam-specific reminders and a venue page for specific location questions. Share only where permitted. A WhatsApp link opens a draft. No messages are sent automatically.
+
+The [generator](../scripts/discovery.cjs) builds venue URLs from stable public IDs. Each page links to the source and opens the matching app listing. Locality-only pages remain available with a noindex directive. The [sitemap](https://n3h4a.github.io/ExamRoute/sitemap.xml) includes detailed listings and the main entry points. Search engine discovery and ranking are separate from deployment.
+
+When reviewing feedback, report source counts only for volunteered answers. The difference between total responses and those with a source is the skipped count. These are self-reported channels among respondents. They cannot establish traffic volume, unique users or conversion rates.
+
 [Try the demo](https://n3h4a.github.io/ExamRoute/#demo) · [Leave feedback](https://n3h4a.github.io/ExamRoute/#feedback) · [Reader study](STUDY.md)
 
 ## Online invitation

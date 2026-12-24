@@ -1,6 +1,8 @@
 const assert=require('node:assert/strict')
 const feedback=require('../scripts/feedback.cjs')
 const issue={title:'ExamRoute feedback',user:{id:1,type:'User'},body:'ERL1\r\ndifficulty=route\r\nprice=skip\r\narrival=late'}
+assert.deepEqual(feedback([{...issue,body:issue.body+'\nsource=linkedin'}]).source,{linkedin:1})
+assert.equal(feedback([{...issue,body:issue.body+'\nsource=unexpected'}]).responses,0)
 assert.deepEqual(feedback([issue,issue,{...issue,body:'withdrawn'},{...issue,pull_request:{}}]),
   {responses:1,excluded:2,difficulty:{route:1},price:{skip:1},arrival:{late:1}})
 const rank=require('../study.js'),summarize=require('../scripts/study.cjs')

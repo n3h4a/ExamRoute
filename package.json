@@ -7,8 +7,8 @@
     "start": "node scripts/serve.cjs",
     "test": "node tests/test.cjs && node tests/storage-test.cjs && node tests/matching-test.cjs && node tests/metro-test.cjs && node tests/family-test.cjs && node tests/backup-test.cjs && node data/test.cjs && node data/audit.cjs --check && node service/test.mjs",
     "typecheck": "tsc -p tsconfig.json",
-    "test:browser": "node tests/browser-test.cjs && node tests/hindi-test.cjs && node tests/reader-test.cjs && node tests/accessibility-test.cjs",
-    "build": "node scripts/docs.cjs && node scripts/package.cjs",
+    "test:browser": "node tests/discovery-browser.cjs && node tests/browser-test.cjs && node tests/hindi-test.cjs && node tests/reader-test.cjs && node tests/accessibility-test.cjs",
+    "build": "node scripts/docs.cjs && node tests/discovery-test.cjs && node scripts/package.cjs",
     "check": "npm run typecheck && npm test && npm run build",
     "docs": "node scripts/docs.cjs",
     "tour": "node scripts/tour.cjs"
