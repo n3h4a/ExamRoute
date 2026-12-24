@@ -25,6 +25,20 @@ function dayTiming(plan,now,minutes){
   return {arrival,margin:Math.floor((report-arrival)/60000),
     label:now>=report?'Reporting time reached':left>0?duration+' to departure':'Departure time reached'}
 }
+/** @param {Trip} plan @param {number} now @param {number} minutes */
+function gateTimeline(plan,now,minutes){
+  const journey=journeyState(plan,now)
+  const report=Date.parse(plan.report+':00+05:30')
+  const leave=departure(plan)
+  const planned=!journey&&now<leave
+  const stale=journey&&!journey.arrived&&journey.minutes<=0
+  const invalid=!journey&&(!Number.isInteger(minutes)||minutes<0||minutes>2880)
+  const arrival=stale||invalid?null:journey?.arrival??Math.max(now,leave)+minutes*60000
+  const margin=arrival===null?null:Math.floor((report-arrival)/60000)
+  const phase=journey?.arrived?'arrived':stale?'expired':invalid?'invalid':journey?'moving':planned?'planned':'due'
+  return {phase,arrival,margin,report,leave,started:journey?plan.journey?.start:undefined,
+    low:margin!==null&&(margin<=0||margin<Number(plan.buffer))}
+}
 /** @param {Trip} plan */
 function endTime(plan){
   return Date.parse((plan.finish||plan.report)+':00+05:30')
@@ -93,4 +107,4 @@ function preparation(plan,valid,conflicts,done,total,now){
   const passed=done+checks.length-failed.length
   return {failed,passed,total:total+checks.length,score:Math.round(100*passed/(total+checks.length))}
 }
-if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming,journeyState,simulateTrip,preparation}
+if(typeof module!=='undefined')module.exports={departure,calendarText,agendaText,overlaps,dayTiming,journeyState,simulateTrip,preparation,gateTimeline}

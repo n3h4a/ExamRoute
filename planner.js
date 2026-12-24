@@ -343,8 +343,35 @@ function initPlanner(){
     byId('dayVenue').textContent=name
     byId('dayAddress').textContent=address
     byId('dayExam').textContent=guide?.[0]||'Saved trip'
-    byId('dayLeave').textContent='Leave by '+format(departure(plan))
-    byId('dayReport').textContent='Report by '+format(Date.parse(plan.report+':00+05:30'))
+    function timeline(now){
+      const t=gateTimeline(plan,now,input.valueAsNumber)
+      const row=(id,label,time,active)=>{
+        const item=byId(id)
+        item.classList.toggle('current',active)
+        item.replaceChildren(element('small',label),element('b',time==null?'—':format(time)))
+      }
+      row('dayLeave',t.started?'Left at':'Leave by',t.started??t.leave,!t.started)
+      row('dayGate',t.phase==='arrived'?'Recorded arrival':t.phase==='planned'?'Gate if leaving on schedule':'Estimated arrival',t.arrival,!!t.started&&t.phase!=='arrived')
+      row('dayReport','Report by',t.report,t.phase==='arrived'&&now<t.report)
+      byId('dayFinish').hidden=!plan.finish
+      if(plan.finish)row('dayFinish','Exam ends',endTime(plan),t.phase==='arrived'&&now>=t.report&&now<endTime(plan))
+      byId('gateSlack').classList.toggle('low',t.low||t.margin===null)
+      byId('gateMargin').textContent=t.margin===null?'Update travel time':t.margin<0?-t.margin+' min late':
+        t.margin===0?'Less than a minute to spare':t.margin+' min before reporting'
+      byId('gateTarget').textContent=plan.buffer+' min buffer'
+      const next=byId('dayNext')
+      const pending=byId('dayTasks').querySelector('input:not(:checked)')
+      const [label,target]=t.phase==='arrived'?['Return, costs & family',byId('familyDay')]:
+        t.phase==='invalid'||t.phase==='expired'?['Update travel time',input]:
+        t.phase==='moving'?['Journey controls',delay]:
+        t.phase==='planned'&&pending?['Next unchecked task',pending]:['Review departure',input]
+      next.textContent=label
+      next.onclick=()=>{
+        if(target===byId('familyDay'))return target.click()
+        target.focus({preventScroll:true})
+        target.scrollIntoView({block:'center'})
+      }
+    }
     byId('dayMap').href='https://www.google.com/maps/dir/?'+new URLSearchParams({
       api:1,destination:plan.privateAddress||name+', '+address
     })
@@ -374,6 +401,7 @@ function initPlanner(){
     function tick(){
       const now=Date.now(),j=journeyState(plan,now)
       const state=dayTiming(plan,now,input.valueAsNumber)
+      timeline(now)
       byId('countdown').textContent=j?(j.arrived?'Arrived at gate':'Journey in progress'):state.label
       byId('journeyPanel').hidden=reset.hidden=!j
       delay.hidden=arrive.hidden=!j||j.arrived
@@ -420,6 +448,7 @@ function initPlanner(){
         persist('Checklist saved on this device.')
         byId('dayStatus').textContent=byId('planStatus').textContent
         update()
+        tick()
       }
       label.append(check,text)
       return label

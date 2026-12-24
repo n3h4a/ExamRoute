@@ -1,4 +1,16 @@
-# ExamRoute 2.0 · Ten steps
+# ExamRoute 3.0 · Published upgrades
+
+| Phase | Release |
+| --- | --- |
+| 1 | [Public discovery and venue pages](LAUNCH.md) |
+| 2 | [Directory monitoring and review](COVERAGE.md) |
+| 3 | [Venue matching benchmark](BENCHMARK.md) |
+| 4 | [Delay simulation](SIMULATION.md) |
+| 5 | [Metro exit comparison](METRO.md) |
+| 6 | [Interactive analytics](ANALYTICS.md) |
+| 7 | [Offline exam-day timeline and next actions](STUDENT-GUIDE.md#exam-day-view) |
+
+## ExamRoute 2.0 · Ten steps
 
 **Step 10 — [public beta and feedback](LAUNCH.md).** The demo and optional survey are available. Field accuracy, journey outcomes, prioritisation and price interest need real responses.
 

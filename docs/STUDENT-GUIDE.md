@@ -69,6 +69,12 @@ Use the three sliders to add traffic, pickup and gate delays. With 70 minutes of
 
 ## Exam day view
 
+Read the timeline from departure to reporting and, if saved, exam finish. Before departure it shows when you would reach the gate **if you leave on schedule**. The separate arrival check estimates what would happen if you left now. After departure time passes, both use the current time until you start the journey.
+
+For example, a 9:00 reporting time with 45 minutes of travel and a 20-minute buffer gives a 7:55 departure and an 8:40 gate arrival. Start at 7:55 and add a 10-minute delay to see the remaining cushion drop to 10 minutes. An expired estimate shows a dash until you update it or confirm arrival.
+
+Use the shortcut below the buffer to jump to the next unchecked task, review your timing, reach the journey controls or open the return plan after arrival. The timeline works after **Offline ready** appears. External directions still require a connection.
+
 Open **Exam day view** from the next trip banner or any timed entry under **My trips**. The countdown uses the device clock and displays the trip in Indian Standard Time. Check your phone clock and verify the gate and time against the latest official instructions.
 
 Enter your estimated **remaining** journey in minutes, including the walk from the drop-off point. Tap **Start journey** when you leave. The countdown resumes after a reload using your device clock. It cannot detect actual movement or traffic. Use **+10 min delay** or enter a fresh estimate and tap **Update remaining time**. Neither changes your saved travel allowance.

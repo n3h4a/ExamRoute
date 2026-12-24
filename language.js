@@ -460,4 +460,10 @@ for(const pair of [
   ['Selected fare exceeds your comparison limit.','चुना गया किराया आपकी तय सीमा से अधिक है।']
 ])hindiText.set(...pair)
 hindiText.set('Project analytics','परियोजना के आँकड़े')
+for(const pair of [
+  ['Left at','निकलने का समय'],['Gate if leaving on schedule','तय समय पर निकलने पर गेट पहुँचेंगे'],
+  ['Exam ends','परीक्षा समाप्त'],['Update travel time','यात्रा का समय बदलें'],
+  ['Journey controls','यात्रा के विकल्प'],['Next unchecked task','अगला अधूरा काम'],
+  ['Review departure','निकलने का समय जाँचें']
+])hindiText.set(...pair)
 setupLanguage()

@@ -80,6 +80,26 @@ assert.match(calendarText('LBS',trip),/DTSTART:20291231T173000Z/)
 assert.match(calendarText('LBS',trip),/DTEND:20291231T190000Z/)
 console.log('IST midnight crossover and calendar export passed')
 const {dayTiming}=require('../timing.js')
+{
+  const {gateTimeline}=require('../timing.js')
+  const plan={report:'2030-01-01T00:30',travel:45,buffer:20}
+  const leave=Date.parse('2029-12-31T23:25:00+05:30')
+  const minute=60000
+  const early=gateTimeline(plan,leave-60*minute,45)
+  assert.equal(early.phase,'planned')
+  assert.equal(early.arrival,leave+45*minute)
+  assert.equal(early.margin,20)
+  assert.equal(early.low,false)
+  assert.equal(gateTimeline(plan,leave,45).phase,'due')
+  assert.equal(gateTimeline(plan,leave+minute,45).low,true)
+  assert.equal(gateTimeline(plan,leave,NaN).margin,null)
+  const journey={start:leave,eta:leave+70*minute}
+  assert.equal(gateTimeline({...plan,journey},leave,NaN).margin,-5)
+  assert.equal(gateTimeline({...plan,journey},journey.eta,0).arrival,null)
+  const recorded=gateTimeline({...plan,journey:{...journey,end:leave+60*minute}},journey.eta,NaN)
+  assert.equal(recorded.phase,'arrived')
+  assert.equal(recorded.margin,5)
+}
 const {journeyState}=require('../timing.js')
 {
 const start=departure(trip)
