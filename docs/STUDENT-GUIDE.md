@@ -41,7 +41,7 @@ Select **Report a facility** on a public venue. Sign in with ChatGPT and report 
 1. Save your trips with future reporting times. Open **My trips → Exam-week pack**. No trip is selected by default.
 2. Select the trips to include. Pages follow departure order in IST, even when the departure falls on the previous day. Check each address and gate against the latest official notice. The directory may list only a locality.
 3. Review the schedule, checklist and any return times. Resolve overlap warnings before you leave. The page includes space to write gate and pickup details by hand.
-4. Choose **Print / PDF**. Use A4 portrait and check the browser preview. Choose **Save as PDF** if available or use a trusted printer. Turn off browser headers and footers if you want to omit the page URL.
+4. Choose **Print / PDF**. Use A4 portrait and check the browser preview. Hindi printing needs a Devanagari font on the device. If the preview shows boxes or missing text, use a device with Hindi support or switch to English. Choose **Save as PDF** if available or use a trusted printer. Turn off browser headers and footers if you want to omit the page URL.
 
 The pack works after **Offline ready**. Printed copies contain the selected addresses, including private ones. Expenses and recorded journey history stay out. Closing the pack clears your selection. After editing a trip, generate a fresh copy.
 
