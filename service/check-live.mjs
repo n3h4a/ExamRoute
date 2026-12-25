@@ -10,6 +10,8 @@ async function read(path){
   const r=await fetch(base+path,{redirect:'error',signal:AbortSignal.timeout(15000)})
   assert.equal(r.status,200,path+' returned HTTP '+r.status)
   assert(r.headers.get('cache-control')?.includes('no-store'),path+' missing no-store')
+  assert(/^[a-f0-9-]{36}$/.test(r.headers.get('x-request-id')),path+' missing request reference')
+  assert(r.headers.get('permissions-policy')?.includes('geolocation=()'),path+' missing permission restrictions')
   return r
 }
 const health=await (await read('/health')).json()
@@ -35,3 +37,9 @@ for(const path of ['/','/mine','/admin','/dashboard','/dashboard?download=csv'])
   assert(res.headers.get('content-type')?.includes('text/html')&&body.includes('/signin-with-chatgpt?')&&!body.includes('<form'),path+' expected sign-in')
 }
 console.log('Signed-out report, moderation, dashboard and CSV checks passed')
+for(const path of ['/submit','/decision','/count']){
+  const r=await fetch(base+path,{redirect:'error',signal:AbortSignal.timeout(15000)})
+  assert.equal(r.status,405)
+  assert.equal(r.headers.get('allow'),'POST')
+}
+console.log('Read-only probes confirmed write endpoints require POST')

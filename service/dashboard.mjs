@@ -1,15 +1,16 @@
 const metrics={load:'Directory loads',view:'Centre views',route:'Direction clicks',plan:'Trip saves',reports:'Reports received'}
 async function recordAction(req,db){
   const origin=new URL(home).origin
-  if(req.method!=='POST'||req.headers.get('origin')!==origin||
-    req.headers.get('content-type')?.split(';')[0]!=='application/x-www-form-urlencoded'||
-    Number(req.headers.get('content-length')||Infinity)>200)return new Response(null,{status:403})
-  const body=new URLSearchParams(await req.text())
+  if(req.headers.get('origin')!==origin||
+    req.headers.get('content-type')?.split(';')[0]!=='application/x-www-form-urlencoded')return apiError(403,'invalid_source')
+  if(req.headers.get('sec-gpc')==='1')return new Response(null,{status:204,headers})
+  const body=await readForm(req,200)
+  if(!body)return apiError(413,'invalid_size')
   const event=body.get('event'),venue=body.get('venue')
   if([...body].length!==2||!['load','view','route','plan'].includes(event)||
-    (event==='load'?venue!=='':!Object.hasOwn(venues,venue)))return new Response(null,{status:400})
+    (event==='load'?venue!=='':!Object.hasOwn(venues,venue)))return apiError(400,'invalid_event')
   await db.prepare('INSERT INTO daily_activity(day,event,venue) VALUES(?,?,?) ON CONFLICT(day,event,venue) DO UPDATE SET total=total+1').bind(today(),event,venue).run()
-  return new Response(null,{status:204,headers:{'Access-Control-Allow-Origin':origin}})
+  return new Response(null,{status:204,headers})
 }
 const number=n=>n.toLocaleString('en-IN')
 const shortDay=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})
@@ -33,37 +34,39 @@ async function dashboard(db,url){
   const end=today()
   const dayAgo=n=>new Date(Date.parse(end)-86400000*n).toISOString().slice(0,10)
   const start=dayAgo(period-1)
-  const all=async(sql,...params)=>(await db.prepare(sql).bind(...params).all()).results
-  const [events,reports,people,queue,coverage]=await Promise.all([
-    all('SELECT day,event,venue,total FROM daily_activity WHERE day BETWEEN ? AND ?',start,end),
-    all('SELECT created day,status,venue,facility,count(*) total FROM observations WHERE created BETWEEN ? AND ? GROUP BY created,status,venue,facility',start,end),
-    all('SELECT count(DISTINCT author) total FROM observations WHERE created BETWEEN ? AND ?',start,end),
-    all("SELECT count(*) total,min(created) oldest,count(CASE WHEN observed<? THEN 1 END) expired FROM observations WHERE status='pending'",dayAgo(90)),
-    all("SELECT count(DISTINCT venue) total FROM observations WHERE status='approved' AND observed BETWEEN ? AND ?",dayAgo(90),end)
-  ])
+  const csvOnly=query.get('download')==='csv'
+  const queryFor=(sql,...params)=>db.prepare(sql).bind(...params)
+  const statements=[
+    queryFor('SELECT day,event,sum(total) total FROM daily_activity WHERE day BETWEEN ? AND ? GROUP BY day,event',start,end),
+    queryFor('SELECT created day,count(*) total FROM observations WHERE created BETWEEN ? AND ? GROUP BY created',start,end)
+  ]
+  if(!csvOnly)statements.push(
+    queryFor("SELECT venue,sum(total) total FROM daily_activity WHERE event='view' AND day BETWEEN ? AND ? GROUP BY venue ORDER BY total DESC,venue",start,end),
+    queryFor('SELECT status,facility,count(*) total FROM observations WHERE created BETWEEN ? AND ? GROUP BY status,facility',start,end),
+    queryFor('SELECT count(DISTINCT author) total FROM observations WHERE created BETWEEN ? AND ?',start,end),
+    queryFor("SELECT count(*) total,min(created) oldest,count(CASE WHEN observed<? THEN 1 END) expired FROM observations WHERE status='pending'",dayAgo(90)),
+    queryFor("SELECT count(DISTINCT venue) total FROM observations WHERE status='approved' AND observed BETWEEN ? AND ? AND reviewed BETWEEN observed AND ?",dayAgo(90),end,end)
+  )
+  const [events,daily,views,reports,people,queue,coverage]=(await db.batch(statements)).map(r=>r.results)
   const days=Array.from({length:period},(_,i)=>({day:dayAgo(period-i-1),load:0,view:0,route:0,plan:0,reports:0}))
   const byDay=new Map(days.map(d=>[d.day,d]))
-  const ranking=new Map()
-  const statuses={pending:0,approved:0,rejected:0,withdrawn:0}
-  const types=new Map()
-  for(const r of events){
-    byDay.get(r.day)[r.event]+=r.total
-    if(r.event==='view')ranking.set(r.venue,(ranking.get(r.venue)||0)+r.total)
-  }
-  for(const r of reports){
-    byDay.get(r.day).reports+=r.total
-    statuses[r.status]+=r.total
-    types.set(r.facility,(types.get(r.facility)||0)+r.total)
-  }
+  for(const r of events)byDay.get(r.day)[r.event]=r.total
+  for(const r of daily)byDay.get(r.day).reports=r.total
   const rows=days.filter(d=>d.day>=activityStart)
   const keys=Object.keys(metrics)
-  if(query.get('download')==='csv'){
+  if(csvOnly){
     const csv=['Date (IST),'+Object.values(metrics).join(','),...rows.map(d=>[d.day,...keys.map(k=>d[k])].join(','))].join('\r\n')
     return new Response(csv,{headers:{...headers,'Content-Type':'text/csv; charset=utf-8','Content-Disposition':'attachment; filename="examroute-'+end+'-'+period+'d.csv"'}})
   }
   const total=k=>rows.reduce((sum,d)=>sum+d[k],0)
   const link=(p,m)=>'/dashboard?days='+p+'&amp;metric='+m
-  const top=[...ranking].sort((a,b)=>b[1]-a[1])
+  const statuses={pending:0,approved:0,rejected:0,withdrawn:0}
+  const types=new Set()
+  for(const r of reports){
+    statuses[r.status]+=r.total
+    types.add(r.facility)
+  }
+  const top=views.filter(r=>Object.hasOwn(venues,r.venue)).map(r=>[r.venue,r.total])
   const stat=(title,value)=>'<div><small>'+title+'</small><strong>'+number(value)+'</strong></div>'
   const content=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Analytics · ExamRoute</title><style>

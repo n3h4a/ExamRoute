@@ -21,6 +21,18 @@ Use `node service/test.mjs` from the project root. Never use live reports as fix
 
 ## Checks and recovery
 
+### Request handling
+
+Read routes accept GET. The three write routes accept POST. Other methods receive 405 with an Allow header. Form reads stop at 2,048 bytes for reports or decisions and 200 bytes for activity. Counts require the directory origin and a known event and destination. The server ignores activity when the browser sends Global Privacy Control. These counters measure actions and can include repeats. They cannot verify a unique person.
+
+The dashboard batches grouped queries for a consistent view. CSV downloads request only the two daily series. The owner queue opens on the oldest pending entries. Choose approved, rejected or withdrawn to review previous decisions. Next uses the last visible report ID within the selected state so resolving items on earlier pages does not shift the next page. Return to the first page to see new entries.
+
+### Diagnosing failures
+
+The service generates a fresh `X-Request-Id` per request. For responses taking at least two seconds and server failures, the application logs that random reference, the route name, HTTP status and elapsed milliseconds. It excludes query strings, account details, request bodies and exception text. Search the hosting logs by the request reference to investigate a failure.
+
+During a service failure, JSON endpoints return HTTP 503 and `Retry-After: 30`. Wait before retrying. A missing summary means availability is unknown. Never treat a network failure as evidence that a facility is unavailable. After a failed submission check My reports before resending the same form.
+
 | Command | Scope |
 | --- | --- |
 | `node service/test.mjs` | Isolated Worker tests with simulated platform identities and real SQL, including what the directory displays |

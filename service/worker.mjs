@@ -16,8 +16,44 @@ async function identity(id){
 }
 const opts=(list,selected)=>Object.entries(list).map(([id,label])=>`<option value="${id}" ${selected===id?'selected':''}>${escape(label)}</option>`).join('')
 const fail=(code,message)=>page('Request unavailable',`<p>${message}</p><a href="/">Return to reports</a>`,code)
+const routes=new Map([
+  ...['/','/mine','/admin','/dashboard','/summary','/health'].map(path=>[path,'GET']),
+  ...['/submit','/decision','/count'].map(path=>[path,'POST'])
+])
+const api=new Set(['/health','/summary','/count'])
+function apiError(status,error,extra={}){
+  return Response.json({error},{status,headers:{...headers,...extra}})
+}
+async function readForm(req,limit){
+  const declared=req.headers.get('content-length')
+  if(!req.body||(declared!==null&&(!/^\d+$/.test(declared)||Number(declared)>limit)))return null
+  const reader=req.body.getReader()
+  const bytes=new Uint8Array(limit)
+  let size=0
+  try{
+    while(true){
+      const {value,done}=await reader.read()
+      if(done)break
+      if(size+value.byteLength>limit){
+        await reader.cancel()
+        return null
+      }
+      bytes.set(value,size)
+      size+=value.byteLength
+    }
+  }finally{reader.releaseLock()}
+  if(!size||(declared!==null&&size!==Number(declared)))return null
+  return new URLSearchParams(new TextDecoder().decode(bytes.subarray(0,size)))
+}
 async function handle(req,env){
   const url=new URL(req.url),path=url.pathname
+  const method=routes.get(path)
+  if(!method)return fail(404,'Page not found.')
+  if(req.method!==method){
+    const response=api.has(path)?apiError(405,'method_not_allowed'):fail(405,'Invalid request.')
+    response.headers.set('Allow',method)
+    return response
+  }
   const db=env.DB
   const day=today()
   const cutoff=new Date(Date.parse(day)-90*86400000).toISOString().slice(0,10)
@@ -38,7 +74,6 @@ async function handle(req,env){
     const active=results.filter(r=>Object.hasOwn(venues,r.venue)&&Object.hasOwn(facilities,r.facility))
     return Response.json(active,{headers:{...headers,'Access-Control-Allow-Origin':'https://n3h4a.github.io'}})
   }
-  if(!['/','/admin','/dashboard','/mine','/submit','/decision'].includes(path))return fail(404,'Page not found.')
   const id=req.headers.get('oai-authenticated-user-id')
   const reviewer=env.REVIEWER_EMAIL?.trim().toLowerCase()
   const admin=!!id && !!reviewer && req.headers.get('oai-authenticated-user-email')?.toLowerCase()===reviewer
@@ -50,16 +85,13 @@ async function handle(req,env){
     return page('Exam centre reports',`<section><p>Sign in to submit an observation or manage your reports. The reviewer sees the venue, facility, availability and date. Approved observations are public without a profile or name.</p><a class="cta" target="_top" href="/signin-with-chatgpt?return_to=${encodeURIComponent(target)}">Sign in with ChatGPT</a></section>`)
   }
   if((path==='/admin'||path==='/dashboard')&&!admin)return fail(403,'Owner access required.')
-  if(path==='/dashboard')return req.method==='GET'?dashboard(db,url):fail(405,'Read only.')
+  if(path==='/dashboard')return dashboard(db,url)
   const author=await identity(id)
   const nav=`<nav><a href="/">Report a visit</a><a href="/mine">My reports</a>${admin?'<a href="/dashboard">Analytics</a><a href="/admin">Review queue</a>':''}<a target="_top" href="/signout-with-chatgpt?return_to=/">Sign out</a></nav>`
   if(req.method==='POST'){
     if(req.headers.get('origin')!==url.origin||req.headers.get('content-type')?.split(';')[0]!=='application/x-www-form-urlencoded')return fail(403,'Submit directly from the reporting page.')
-    const length=Number(req.headers.get('content-length'))
-    if(!Number.isInteger(length)||length<1||length>2048)return fail(413,'Invalid form size.')
-    const bytes=await req.arrayBuffer()
-    if(bytes.byteLength>2048)return fail(413,'Invalid form size.')
-    const form=new URLSearchParams(new TextDecoder().decode(bytes))
+    const form=await readForm(req,2048)
+    if(!form)return fail(413,'Invalid form size.')
     if(path==='/submit'){
       const venue=form.get('venue'),observed=form.get('observed')
       const legacy=form.has('facility')||form.has('observation')
@@ -88,7 +120,7 @@ async function handle(req,env){
       if(!result.meta.changes)return fail(409,'Nothing submitted. A facility was already reported for that date or this visit exceeds 12 answers today. Check My reports and skip duplicates.')
     }else if(path==='/decision'){
       const decision=form.get('status'),number=Number(form.get('id'))
-      if(form.size!==2||!decision||!Number.isSafeInteger(number)||number<1||String(number)!==form.get('id'))return fail(400,'Invalid report.')
+      if([...form].length!==2||!decision||!Number.isSafeInteger(number)||number<1||String(number)!==form.get('id'))return fail(400,'Invalid report.')
       let change
       if(decision==='withdrawn'){
         change=await db.prepare("UPDATE observations SET status='withdrawn',withdrawn_on=?,withdrawn_by=CASE WHEN author=? THEN 'author' ELSE 'reviewer' END WHERE id=? AND status IN ('pending','approved') AND (author=? OR ?=1)").bind(day,author,number,author,admin?1:0).run()
@@ -113,10 +145,18 @@ async function handle(req,env){
   }
   if(!['/mine','/admin'].includes(path))return fail(405,'Open the report form first.')
   const managing=path==='/admin'
-  const offset=Math.max(0,Math.min(1000000,parseInt(url.searchParams.get('offset'))||0))
-  const sql="SELECT id,venue,facility,observation,observed,status,created,reviewed,withdrawn_on,author=? AS own FROM observations WHERE "+
-    (managing?"status IN ('pending','approved') ORDER BY (status='pending') DESC, CASE WHEN status='pending' THEN id ELSE -id END":"author=? ORDER BY id DESC")+" LIMIT 31 OFFSET ?"
-  const {results}=await db.prepare(sql).bind(author,...(managing?[offset]:[author,offset])).all()
+  const states=['pending','approved','rejected','withdrawn']
+  const state=managing?(url.searchParams.get('state')??'pending'):null
+  const cursor=url.searchParams.get('cursor')
+  if((managing&&!states.includes(state))||(cursor!==null&&(!/^[1-9]\d*$/.test(cursor)||!Number.isSafeInteger(Number(cursor)))))
+    return fail(400,'Invalid report.')
+  const oldest=state==='pending'
+  const order=oldest?'ASC':'DESC'
+  const filter=managing?'status=?':'author=?'
+  const after=cursor?' AND id'+(oldest?'>':'<')+'?':''
+  const sql='SELECT id,venue,facility,observation,observed,status,created,reviewed,withdrawn_on,author=? AS own FROM observations WHERE '+
+    filter+after+' ORDER BY id '+order+' LIMIT 31'
+  const {results}=await db.prepare(sql).bind(author,state??author,...(cursor?[Number(cursor)]:[])).all()
   const items=results.slice(0,30).map(r=>{
     const expired=r.observed<cutoff
     const actions=managing&&r.status==='pending'?[...(!expired&&!r.own?[['approved','Approve']]:[]),['rejected','Reject']]:['pending','approved'].includes(r.status)?[['withdrawn','Withdraw']]:[]
@@ -128,9 +168,16 @@ async function handle(req,env){
       ${managing&&r.own?'<p>You cannot approve your own report.</p>':''}
       <form method="post" action="/decision"><input type="hidden" name="id" value="${r.id}">${actions.map(([value,text])=>'<button name="status" value="'+value+'">'+text+'</button>').join('')}</form></section>`
   }).join('')
-  return page(managing?'Review queue':'My reports',nav+(managing?'<p>Approve only corroborated observations. Reject uncertain reports. A single visit cannot establish an exam policy.</p>':'')+(items||'<section>No reports yet.</section>')+(offset?'<a href="?offset='+Math.max(0,offset-30)+'">Previous</a> ':'')+(results.length>30?'<a href="?offset='+(offset+30)+'">Next</a>':''))
+  const filters=managing?'<nav>'+states.map(s=>s===state?'<b>'+s+'</b>':'<a href="?state='+s+'">'+s+'</a>').join('')+'</nav>':''
+  const first=managing?'?state='+state:'?page=first'
+  const links=(cursor?'<a href="'+first+'">First page</a> ':'')+
+    (results.length>30?'<a href="'+first+'&amp;cursor='+results[29].id+'">Next</a>':'')
+  return page(managing?'Review queue':'My reports',nav+filters+
+    (managing?'<p>Approve only corroborated observations. Reject uncertain reports. A single visit cannot establish an exam policy.</p>':'')+
+    (items||'<section>No reports yet.</section>')+links)
 }
 const hindiLabels={
+  'First page':'पहला पन्ना',
   'Submitted':'भेजा गया','Reviewed':'समीक्षा हुई','Withdrawn':'वापस लिया गया','Archived centre':'पुराना केंद्र',
   'Outside the 90-day window.':'90 दिन से पुरानी रिपोर्ट।',
   'This form was already used. Open a new report.':'यह फ़ॉर्म पहले ही भेजा जा चुका है। नई रिपोर्ट खोलें।',
@@ -161,10 +208,27 @@ async function languageResponse(req,response){
     .replace(/>([^<>]+)</g,(_,text)=>'>'+text.split(' · ').map(s=>translate(s==='available'?'Available':s==='unavailable'?'Unavailable':s)).join(' · ')+'<')
     .replaceAll('Skip · did not check',hindiLabels['Skip · did not check'])
     .replace(/(action|href)="(\/(?:mine|submit|decision)?)"/g,'$1="$2?lang=hi"')
-    .replaceAll('href="?offset=','href="?lang=hi&amp;offset=')
+    .replaceAll('href="?page=','href="?lang=hi&amp;page=')
   return new Response(html,{status:response.status,headers:response.headers})
 }
 export default {async fetch(req,env){
-  try{return await languageResponse(req,await handle(req,env))}
-  catch{return languageResponse(req,fail(503,'Service unavailable. Please retry later.'))}
+  const path=new URL(req.url).pathname,start=Date.now(),requestId=crypto.randomUUID()
+  let response
+  try{response=await languageResponse(req,await handle(req,env))}
+  catch{
+    response=api.has(path)?apiError(503,'temporarily_unavailable'):
+      await languageResponse(req,fail(503,'Service unavailable. Please retry later.'))
+    response.headers.set('Retry-After','30')
+  }
+  const elapsed=Date.now()-start
+  if(response.status>=500||elapsed>=2000){
+    console.warn(JSON.stringify({requestId,route:routes.has(path)?path:'unknown',status:response.status,elapsed}))
+  }
+  response.headers.set('X-Request-Id',requestId)
+  response.headers.set('Permissions-Policy','camera=(), microphone=(), geolocation=()')
+  if(path==='/summary'||path==='/count'){
+    response.headers.set('Access-Control-Allow-Origin',new URL(home).origin)
+    response.headers.set('Access-Control-Expose-Headers','Retry-After, X-Request-Id')
+  }
+  return response
 }}

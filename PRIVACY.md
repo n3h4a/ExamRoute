@@ -2,6 +2,8 @@
 
 # What happens to your information?
 
+The reporting service assigns a random reference to each request. For slow or failed server responses, its diagnostic log contains the reference, route name, response status and elapsed time. The application excludes form contents and account identities from those entries. The reference changes with every request.
+
 You can search venues, compare an address and plan a trip without signing in.
 
 The [exam-week pack](docs/STUDENT-GUIDE.md#print-an-exam-week-pack) prepares selected trips on your device. It includes their addresses, schedules, checklist progress and any valid return times. Your browser handles printing and PDF saving. Keep files and printouts private. Clearing ExamRoute data does not delete exported copies.

@@ -12,6 +12,7 @@ db.exec(fs.readFileSync('service/0002.sql','utf8'))
 db.exec(fs.readFileSync('service/0003.sql','utf8'))
 const env={REVIEWER_EMAIL:'owner@example.test',DB:{prepare(sql){const query=db.prepare(sql);return {bind(...args){return {all:()=>({results:query.all(...args)}),run:()=>({meta:query.run(...args)})}},all:()=>({results:query.all()})}}}}
 const site='https://example.test'
+env.DB.batch=statements=>statements.map(statement=>statement.all())
 function call(path,user,values,origin=site){
   const body=values?new URLSearchParams(values):null
   const headers={origin}
@@ -148,3 +149,39 @@ for(const path of ['/health','/summary']){
   assert(!(await res.text()).includes('private database error'))
 }
 console.log('Receipt retries, stale moderation, self-approval, withdrawal history and failure handling passed')
+
+for(const path of ['/health','/summary','/mine','/admin','/dashboard','/','/count','/submit','/decision']){
+  const wrong=await worker.fetch(new Request(site+path,{method:'PATCH'}),env)
+  assert.equal(wrong.status,405)
+  assert.equal(wrong.headers.get('allow'),['/count','/submit','/decision'].includes(path)?'POST':'GET')
+  assert.match(wrong.headers.get('cache-control'),/no-store/)
+  assert.match(wrong.headers.get('x-request-id'),/^[0-9a-f-]{36}$/)
+}
+const raw=(body,headers={})=>worker.fetch(new Request(site+'/count',{method:'POST',body,headers:{
+  origin,'content-type':'application/x-www-form-urlencoded',...headers}}),env)
+const count=()=>db.prepare('SELECT sum(total) n FROM daily_activity').get().n
+const n=count()
+assert.equal((await raw('event=load&venue=',{'sec-gpc':'1'})).status,204)
+assert.equal(count(),n)
+assert.equal((await raw('event=load&venue='+'a'.repeat(300))).status,413)
+assert.equal((await raw('event=load&venue=',{'content-length':'1'})).status,413)
+assert.equal((await raw('event=load&venue=')).status,204)
+assert.equal(count(),n+1)
+const firstId=last()+1
+for(let i=0;i<36;i++)assert.equal((await call('/submit','queue'+i,submit)).status,303)
+const firstPage=await (await call('/admin','owner')).text()
+const nextPage=firstPage.match(/href="(\?state=pending&amp;cursor=\d+)"/)[1].replace('&amp;','&')
+const edge=Number(nextPage.split('=').at(-1))
+await approve(firstId)
+const secondPage=await (await call('/admin'+nextPage,'owner')).text()
+assert(secondPage.includes('name="id" value="'+(edge+1)+'"'))
+assert(!secondPage.includes('name="id" value="'+edge+'"'))
+assert.equal((await call('/admin?cursor=0','owner')).status,400)
+assert.equal((await call('/admin?state=invalid','owner')).status,400)
+assert.equal((await call('/admin?state=approved','a')).status,403)
+assert.match(await (await call('/admin?state=approved','owner')).text(),/Withdraw/)
+const err=await worker.fetch(new Request(site+'/summary'),down)
+assert.equal(err.headers.get('retry-after'),'30')
+assert.deepEqual(await err.json(),{error:'temporarily_unavailable'})
+assert.equal(err.headers.get('access-control-allow-origin'),origin)
+console.log('HTTP methods, bounded bodies, privacy signal, queue continuity and outage contract passed')
